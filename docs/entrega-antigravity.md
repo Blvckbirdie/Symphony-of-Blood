@@ -573,3 +573,22 @@ Checklist completo em `docs/umbra25d/05-checklist-aceite-antigravity.md`
 | `andamento/` | Análise de andamento do projeto |
 | `prompts/` | Regras globais + prompts 00–12 da fatia vertical |
 | `dados/` + `ferramentas/` | CSV editáveis, conversor CSV→JSON e validador |
+
+## Adendo (2026-12-24) — histórias, controles, movimentações e double jump
+
+### História e característica de cada herói
+- **Alaric von Kreiger** — filho de Drácula e Mary; cabelo branco; espada longa e fina que cresce até +30% conforme ele fica mais forte; aura vermelha; olhar frio e calmo, fardo silencioso; busca o pai acreditando ser um homem honrado e descobre a verdade.
+- **Roderick Arthurion** — amigo de infância de Alaric, herdeiro do trono da Rússia que perdeu o pai; dois machados como o Draven; aura azul; magia que pode chegar a poderes de gelo; seriedade e raiva contida; é quem conta a verdade a Alaric.
+- **Morgana Salem** — bruxa de Salem, América, de um reino de bruxas; sem chapéu; espada, magia e chicote; aura roxa densa; olhar penetrante, conhece segredos que ninguém mais sabe; recrutada no caminho.
+- **Calenor Silvanthir** — elfa (mulher) de um mundo paralelo, reino élfico; espada, arco e magia; aura verde; serena mas alerta.
+- **Borin Stonefist** — anão do reino dos anões; machado pesado; aura amarela; golpes lentos de força bruta altíssima; rosto duro de veterano. Seraphina não entra no elenco.
+
+### Enredo
+Mary, humana que aprendeu ciência com Drácula, foi acusada de bruxaria; Drácula, já vampiro mas ainda sem poder para protegê-la, mandou-a fugir para um ponto de encontro; perseguida, ela nunca chegou e ele a julgou morta — estava grávida em segredo. O filho, meio homem meio vampiro e mais forte que o pai, foi criado longe; Mary morreu de doença da época 19 anos depois. Por ódio à humanidade, Drácula buscou poder e planeja o ritual para trazer Lúcifer à Terra e transformar o mundo em inferno. Alaric, Roderick, Morgana, Calenor e Borin atravessam os 5 estágios para impedi-lo: Drácula na fase 150, Lúcifer na 151.
+
+### Controles, movimentações e mecânicas
+- Controles: teclado/gamepad no PC; botões touch configuráveis no mobile.
+- Movimentação singular por personagem; golpes: neutro N-N-N, cima (lançador), frente (investida), baixo (esmagamento), pós-dash, pós-esquiva/backdash com i-frames, pulando e caindo, Slots 1–4 (Ultimate gasta a barra de aura).
+- **Double jump (pulo duplo)** faz parte da movimentação, junto de coyote time 83 ms, jump buffer 100 ms, jump cut 0,45 e apex hang 0,75.
+- Gravidade Castlevania assimétrica: subida −36 m/s², descida −52 m/s², física determinística 120 Hz, hitstop 100 ms.
+- Combos longos de **mais de 200 hits** (meta 200–300), janela de combo 1,6 s, slow-mo, dano localizado por força/ângulo/ponto de impacto com ferida e sangue no local do golpe.
