@@ -55,3 +55,13 @@ Morgana, Calenor e Borin (todos os movimentos); Alaric e Roderick restantes
 (idle/conversação, dash, esquiva, direcionais, pós-dash/esquiva, aéreos,
 Slots, dano, morte, respawn, entrada). Total da folha: 20 movimentos ×
 5 heróis = 100 GIFs.
+
+## Análise Shadow Hunter: Lost World — movimentações que faltavam (2026-12-24)
+Referências públicas do jogo (guias de chefões e descrições de combate): o combate dele é ataque normal + 3 habilidades equipadas + esquiva + pulo duplo + **dash aéreo**. Comparando com nossa folha de 20 movimentos, faltavam/adicionar:
+- **Dash aéreo** (air dash) e permanecer no ar atacando para evitar ataques de chão (espinhos/fogo no solo).
+- **Dash através do chefe** para as costas dele, abrindo janela de punição; esquiva perfeita seguida de contra-ataque.
+- **Golpe de recuo** (atacar afastando-se) e **blink slash** (teleportar para trás do alvo) como variantes de movimentação ofensiva.
+- Habilidades com efeitos extras: escudo ao segurar, invencibilidade breve ao conjurar, marca elemental que o próximo golpe detona.
+- Janela de **stagger/atordoamento** do chefe como recompensa de leitura de padrão; telegrafia vermelha dos ataques dos chefões.
+- Pose de vitória/resultado, coleta de item/alma e despertar de arma como animações de progressão.
+Nossa folha já supera em: 4 Slots + Ultimate, golpes direcionais completos, pós-dash/pós-esquiva, dano localizado, combos 200–300 e movimentação singular por herói. Meta registrada: ultrapassar a animação de combate dele, sem copiar movimentos.
