@@ -53,7 +53,11 @@
   entrada primária no mobile (gamepad Bluetooth opcional), teclado e
   gamepad remapeáveis no PC (mouse opcional só em menus) · 60 fps ·
   base 1920×1080 responsiva com áreas seguras · arte **gótica
-  desenhada à mão**, traço Demon Slayer / dark cartoon · fatia vertical =
+  desenhada à mão**, traço Demon Slayer / dark cartoon, com **2XKO e
+  Arcane como referências de traço do autor (2026-12-24)** — leitura de
+  silhueta em luta, impacto, poses-chave, pintura estilizada/à mão sobre
+  2.5D, textura pictórica e iluminação dramática, **sem copiar identidade
+  visual de LoL** (detalhe na ficha estética §1) · fatia vertical =
   **fases 1–10 com Alaric**, com portão do autor antes de escalar.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
   frente = investida, baixo = esmagamento. Janela de combo fixa de

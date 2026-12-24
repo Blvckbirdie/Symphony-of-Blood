@@ -1,6 +1,6 @@
 # Blood Song — Ficha Técnica Estética
 
-**Issue:** nº 2 de `Blvckbirdie/Symphony-of-Blood` · **Versão:** 1.0 — 2026-12-24
+**Issue:** nº 2 de `Blvckbirdie/Symphony-of-Blood` · **Versão:** 1.1 — 2026-12-24 (acrescenta 2XKO e Arcane como referência de traço do autor, §1)
 **Destino no repositório:** `referencias-design/ficha-tecnica/` (a PR é do coordenador; este arquivo é a entrega local)
 **Base de preenchimento:** delegação do autor em 2026-12-24 — *"a ficha estética você pode se basear nos próprios documentos já gerados do jogo"*. Nenhum conceito foi inventado fora dos documentos: cada decisão cita a fonte; divergência ou falta está marcada **PROPOSTA** com recomendação, aguardando ratificação do autor.
 **Estrutura:** segue as 9 seções de `referencias-design/ficha-tecnica/MODELO-FICHA-TECNICA.md`, precedidas de identificação/autoridade (§0) e seguidas de especificações técnicas de produção (§10), critérios de aceite e revisão de incongruência (§11) e consumo pelos agentes de design (§12) — seções acrescentadas porque sem elas a revisão não tem contra o que conferir (sugestão já registrada em `retomada/05-arte-animacao-ui.md` §b).
@@ -29,7 +29,29 @@
   - **Demon Slayer** — o traço aprovado: tinta forte e auras elementais desenhadas em fitas [TRAVADO — `referencias-design/README.md` estado 2026-12-24; `referencias-design/animacao/movimentos/MANIFESTO.md`]. Copia-se o comportamento da linha e da aura, não personagens nem composição.
   - **Castlevania (Symphony of the Night)** — pulos e gravidade assimétrica, sensação de movimento no ar [TRAVADO — `animacao-lab/README.md`; `docs/animacao-combate.md`]. É referência de física/sensação, não de traço.
   - **Shadow Hunter: Lost World** — régua de fluidez de combate a **ultrapassar**, sem copiar movimentos [TRAVADO — `animacao-lab/README.md` meta declarada; `docs/movimentacoes-gifs.md` análise comparativa]. Dele aproveitam-se apenas lacunas de repertório já incorporadas à folha (dash aéreo, esquiva perfeita com contra-ataque, stagger de chefão, telegrafia), nunca desenho ou golpe idêntico.
+  - **2XKO (jogo de luta do LoL) e Arcane (série Netflix do LoL)** — referências de traço acrescentadas pelo autor em 2026-12-24: leitura de silhueta em luta, impacto, poses-chave e pintura estilizada (2XKO); pintura à mão sobre 2.5D, textura pictórica, iluminação dramática e personagens expressivos (Arcane). Detalhe e limites na subseção logo abaixo [TRAVADO — ordem do autor, 2026-12-24 20:05 -03].
   - **Alucard / Draven** — referências pontuais de arma: espada longa e fina do Alaric "como a do Alucard"; dois machados do Roderick "como o Draven" [TRAVADO — `docs/fichas-personagens.md`].
+### Referências de traço acrescentadas pelo autor — 2XKO e Arcane (2026-12-24)
+
+**[TRAVADO — referência do autor em 2026-12-24, 20:05 -03]** Nas palavras dele: *"tem um jogo de luta do LoL que é interessante também a gente ter como referência no sentido de traços, é bacana. Até mesmo a série na Netflix do LoL."* Entram como referência de traço, **ao lado** do já estipulado — desenho gótico feito à mão, traço Demon Slayer, dark cartoon/anime e fidelidade total à imagem aprovada — sem apagar nem substituir esse cânone:
+
+- **2XKO (jogo de luta do League of Legends) — o que aproveitar:**
+  - **Leitura de silhueta em luta:** personagem reconhecível em qualquer pose de combate, mesmo em tamanho real de jogo e no meio de efeitos — reforça a regra "silhueta primeiro" da §2 e o aceite da §11.
+  - **Impacto:** quadro de impacto exagerado e legível (pose, smear pintado e rastro contam o golpe antes do número de dano), casando com antecipação/impacto/recuperação da §5 e com o hitstop/slow-mo já calibrados.
+  - **Poses-chave fortes:** cada golpe tem uma pose-assinatura que se lê congelada; os quadros intermediários (micromovimentos) servem à pose-chave, não o contrário.
+  - **Pintura estilizada:** volumes pintados com pincelada visível e sombra desenhada (não degradê digital suave), na mesma direção da aguada/hachura da §2.
+- **Arcane (série Netflix do League of Legends) — o que aproveitar:**
+  - **Pintura à mão sobre base 3D/2.5D:** textura pictórica e pincelada manual sobre estrutura com profundidade — conversa direto com o Umbra25D (jogo 2D com visuais em 3D) e com o parallax pintado da §6: a profundidade vem da estrutura, a alma vem da mão.
+  - **Textura pictórica:** superfície nunca lisa nem plástica; grão, pincelada e imperfeição controlada em personagem e cenário, unindo os dois planos (reforça a textura da §2 e a proibição de brilho plástico da §9).
+  - **Iluminação dramática:** uma fonte de luz principal por cena, contraste forte, rim light separando personagem do fundo e trevas com intenção — reforça a luz de recorte e a régua das trevas das §3/§6.
+  - **Personagens expressivos:** rosto e postura contam personalidade mesmo sem diálogo; no Blood Song isso vale dentro do registro já travado (rostos sérios e firmes, §2) — expressão no olhar e na pose, não careta exagerada.
+- **O que NÃO copiar (limite da referência):**
+  - **Nada de identidade visual de League of Legends:** nenhum personagem, figurino, arma, cenário, símbolo, paleta-assinatura ou composição reconhecível de LoL/2XKO/Arcane entra no Blood Song.
+  - **Traço não vira cópia:** 2XKO e Arcane são régua de qualidade de leitura, impacto e pintura — o desenho continua sendo o **gótico à mão próprio** do Blood Song, com tinta forte e auras em fitas do traço Demon Slayer aprovado. Se uma arte "parecer LoL", ela reprova na revisão de incongruência (§11) como desvio de identidade.
+  - **Fidelidade total à imagem aprovada continua vencendo:** onde a referência nova sugerir algo diferente da imagem aprovada do personagem, vale a imagem aprovada; a referência ajusta leitura/impacto/pintura, nunca redesenha o sujeito.
+
+**Na prática, por frente:** *personagens* — silhueta e pose-assinatura legíveis em luta, pintura estilizada sobre o traço gótico; *animação* — pose-chave e impacto mais fortes dentro da folha de 12 quadros e dos micromovimentos já travados, sem mudar timing canônico; *cenários* — pintura à mão com textura pictórica e iluminação dramática sobre a estrutura 2.5D/parallax, textura viva e régua das trevas intactas. Nenhum GIF já aprovado precisa ser refeito por causa desta referência; ela vale como critério de revisão e de geração nova.
+
 - **O que o visual transmite, em ordem:** ação legível em combate primeiro (silhueta, aura e rastro sempre lidos), depois o gótico melancólico do mundo (base escura dessaturada, brilho vindo de auras, fogo e olhos), com terror concentrado nos chefões e nas trevas crescentes das fases finais [DOC — `docs/04` §1.2 e §1.3; ordenação é síntese desta ficha a partir do guia, ratificável pelo autor]. **[PROPOSTA]** Se o autor quiser outra ordem (ex.: terror antes de beleza), corrigir aqui — ela decide desempates de revisão na §11.
 - **Fidelidade total à imagem aprovada:** concept, sprite e GIF nascem da imagem aprovada do personagem, sem redesenho livre; desvio de identidade é defeito bloqueante na revisão [TRAVADO — cânone delegado; `retomada/05` §d.1 critérios de revisão].
 
