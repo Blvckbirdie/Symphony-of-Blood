@@ -6,10 +6,10 @@ Fonte: documento fornecido pelo Alexsandro em 2026-12-24.
 
 | Personagem | Origem | Aura | Armas | Estilo | Personalidade |
 |---|---|---|---|---|---|
-| Alaric von Kreiger | Londres, século V d.C. | Vermelha | Espada | Equilibrado; golpes precisos e golpe elemental de grande alcance | Olhar frio e calmo; carrega um fardo silencioso |
-| Roderick Arthurion | Reino vasto da Rússia | Azul | Dois machados pequenos de mão e magia | Ataques rápidos alternando os dois machados | Seriedade e raiva contida; herdeiro do trono que perdeu o pai |
+| Alaric von Kreiger | Londres, século V d.C. | Vermelha | Espada | Equilibrado; golpes precisos e golpe elemental de grande alcance; espada longa e fina, como a do Alucard; filho do Drácula | Olhar frio e calmo; carrega um fardo silencioso |
+| Roderick Arthurion | Reino vasto da Rússia | Azul | Dois machados pequenos de mão e magia | Ataques rápidos alternando os dois machados, como o Draven; a magia dele pode chegar a usar poderes de gelo | Seriedade e raiva contida; herdeiro do trono que perdeu o pai |
 | Morgana Salem | Salem, continente americano | Roxa densa | Espada, magia e chicote | Alterna curto alcance, longo alcance e magia | Olhar penetrante e misteriosa; conhece segredos que ninguém mais sabe |
-| Calenor Silvanthir | Continente proibido, reino élfico | Verde | Espada, arco e flecha e poderes mágicos | Mistura combate corpo a corpo com ataques à distância | Serena, mas alerta; vigia tudo ao redor |
+| Calenor Silvanthir | Mundo paralelo, reino élfico (elfa, mulher) | Verde | Espada, arco e flecha e poderes mágicos | Mistura combate corpo a corpo com ataques à distância | Serena, mas alerta; vigia tudo ao redor |
 | Borin Stonefist | Continente proibido, reino dos anões | Amarela | Machado pesado | Golpes lentos, porém com força bruta altíssima | Rosto duro e resistente; veterano de muitas batalhas |
 
 ## Estágio 1 — Floresta e Pântano
@@ -160,4 +160,4 @@ Fonte: documento fornecido pelo Alexsandro em 2026-12-24.
 - Para economia de arte, agrupar até 4 personagens por imagem em composição 2 × 2.
 - Agrupar até 4 cenários por imagem.
 - Os números de vida, dano, velocidade, cooldown e telegrafia não constam desta ficha e devem permanecer pendentes até serem definidos por balanceamento.
-- O gênero de Calenor Silvanthir, a cronologia das origens e os destinos narrativos de Drácula e Lúcifer permanecem decisões em aberto.
+- Calenor Silvanthir é uma elfa (mulher) de um mundo paralelo — decisão do Alexsandro em 2026-12-24. Seraphina não entra no elenco; o quinto herói é Borin Stonefist. A cronologia das origens e os destinos narrativos de Drácula e Lúcifer permanecem em aberto.
