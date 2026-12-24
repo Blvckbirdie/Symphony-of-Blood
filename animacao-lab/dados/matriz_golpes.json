@@ -1,0 +1,454 @@
+{
+  "versao": 1,
+  "status": "proposta_inicial_para_aprovacao_do_alexsandro",
+  "contextos": {
+    "neutro_1": {
+      "rotulo": "Normal 1 (N)",
+      "fase_ensino": 1
+    },
+    "neutro_2": {
+      "rotulo": "Normal 2 (N-N)",
+      "fase_ensino": 1
+    },
+    "neutro_3": {
+      "rotulo": "Normal 3 (N-N-N)",
+      "fase_ensino": 1
+    },
+    "cima_lancador": {
+      "rotulo": "Cima / lançador",
+      "fase_ensino": 3
+    },
+    "frente_investida": {
+      "rotulo": "Frente / investida",
+      "fase_ensino": 2
+    },
+    "baixo_esmagamento": {
+      "rotulo": "Baixo / esmagamento",
+      "fase_ensino": 4
+    },
+    "pos_dash": {
+      "rotulo": "Pós-dash",
+      "fase_ensino": null
+    },
+    "pos_esquiva": {
+      "rotulo": "Pós-esquiva/backdash",
+      "fase_ensino": null
+    },
+    "pulando": {
+      "rotulo": "Pulando (subida)",
+      "fase_ensino": null
+    },
+    "caindo": {
+      "rotulo": "Caindo (descida)",
+      "fase_ensino": null
+    },
+    "slot_1": {
+      "rotulo": "Slot 1",
+      "fase_ensino": 5
+    },
+    "slot_2": {
+      "rotulo": "Slot 2",
+      "fase_ensino": 6
+    },
+    "slot_3": {
+      "rotulo": "Slot 3",
+      "fase_ensino": 7
+    },
+    "slot_4_ultimate": {
+      "rotulo": "Slot 4 / Ultimate",
+      "fase_ensino": 8
+    }
+  },
+  "herois": {
+    "alaric": {
+      "nome": "Alaric von Kreiger",
+      "aura": "vermelha",
+      "arma": "espada",
+      "identidade_movimento": "Precisão fria: cortes retos e econômicos, lâmina sempre alinhada ao olhar; aura vermelha só aparece na ponta do arco, como fio.",
+      "golpes": {
+        "neutro_1": {
+          "nome": "Corte de Sentença",
+          "descricao": "Corte horizontal curto da direita para a esquerda, sem girar o tronco; para seco no fim.",
+          "assinatura": "arco_reto_curto_para_no_fim"
+        },
+        "neutro_2": {
+          "nome": "Retorno do Juiz",
+          "descricao": "A lâmina volta pelo mesmo caminho, um palmo mais alta, desenhando um X fino com o primeiro corte.",
+          "assinatura": "retorno_mesma_linha_x_fino"
+        },
+        "neutro_3": {
+          "nome": "Veredito",
+          "descricao": "Estocada longa com passo curto; fio de aura vermelha projeta a ponta além da lâmina.",
+          "assinatura": "estocada_longa_fio_de_aura"
+        },
+        "cima_lancador": {
+          "nome": "Guilhotina Invertida",
+          "descricao": "Corte ascendente de baixo para cima colado ao corpo, lançando o alvo na vertical sem sair do lugar.",
+          "assinatura": "ascendente_colado_ao_corpo"
+        },
+        "frente_investida": {
+          "nome": "Passo do Carrasco",
+          "descricao": "Dash curto terminando em corte diagonal descendente; o corpo atravessa o alvo.",
+          "assinatura": "dash_atravessa_corte_diagonal"
+        },
+        "baixo_esmagamento": {
+          "nome": "Prego de Prata",
+          "descricao": "Salto mínimo e crava a ponta da espada no chão; onda vermelha fina corre pelo piso.",
+          "assinatura": "crava_ponta_onda_fina_piso"
+        },
+        "pos_dash": {
+          "nome": "Corte do Eco",
+          "descricao": "Ao sair do dash, corte atrasado: o corpo para, a lâmina chega um instante depois.",
+          "assinatura": "corte_atrasado_pos_dash"
+        },
+        "pos_esquiva": {
+          "nome": "Contragolpe do Filho",
+          "descricao": "Backdash e retorno imediato com estocada baixa na altura do joelho do alvo.",
+          "assinatura": "backdash_retorno_estocada_baixa"
+        },
+        "pulando": {
+          "nome": "Lua Fina",
+          "descricao": "No ar, meia-lua descendente estreita, mantendo o corpo ereto e frio.",
+          "assinatura": "meia_lua_estreita_corpo_ereto"
+        },
+        "caindo": {
+          "nome": "Estaca Descendente",
+          "descricao": "Caindo, ponta para baixo em linha reta, sem girar; perfura e finca no chão.",
+          "assinatura": "queda_reta_ponta_para_baixo"
+        },
+        "slot_1": {
+          "nome": "Círculo de Lâminas Frias",
+          "descricao": "Giro único de 360 graus com a espada estendida, arco perfeito e sem exagero.",
+          "assinatura": "giro_unico_arco_perfeito"
+        },
+        "slot_2": {
+          "nome": "Investida Carmesim",
+          "descricao": "Dash longo envolto em aura vermelha, terminando em corte cruzado.",
+          "assinatura": "dash_longo_aura_corte_cruzado"
+        },
+        "slot_3": {
+          "nome": "Lâmina Projetada",
+          "descricao": "Projétil em forma de lâmina fina de aura vermelha, reto e rápido.",
+          "assinatura": "projetil_lamina_fina_reta"
+        },
+        "slot_4_ultimate": {
+          "nome": "A Canção do Sangue",
+          "descricao": "Sequência de cortes invisíveis de tão rápidos ao redor; termina com um único corte lento e definitivo.",
+          "assinatura": "cortes_invisiveis_corte_final_lento"
+        }
+      }
+    },
+    "roderick": {
+      "nome": "Roderick Arthurion",
+      "aura": "azul",
+      "arma": "dois machados pequenos de mão + magia",
+      "identidade_movimento": "Alternância furiosa contida: os machados nunca param ao mesmo tempo; magia azul costura um golpe no outro.",
+      "golpes": {
+        "neutro_1": {
+          "nome": "Machado da Herança",
+          "descricao": "Machado direito desce em arco curto; o esquerdo já sobe atrás das costas.",
+          "assinatura": "direito_desce_esquerdo_sobe_costas"
+        },
+        "neutro_2": {
+          "nome": "Machado do Luto",
+          "descricao": "Machado esquerdo cruza na frente do peito; faísca azul onde as lâminas se cruzam.",
+          "assinatura": "esquerdo_cruza_faisca_azul"
+        },
+        "neutro_3": {
+          "nome": "Dois Tronos",
+          "descricao": "Os dois machados descem juntos em V invertido, cravando o alvo para baixo.",
+          "assinatura": "ambos_descem_v_invertido"
+        },
+        "cima_lancador": {
+          "nome": "Chifre do Norte",
+          "descricao": "Os dois machados sobem por fora, como chifres, lançando o alvo girando.",
+          "assinatura": "ambos_sobem_por_fora_girando"
+        },
+        "frente_investida": {
+          "nome": "Avalanche Curta",
+          "descricao": "Corrida de três passos girando os machados como moinho baixo.",
+          "assinatura": "moinho_baixo_correndo"
+        },
+        "baixo_esmagamento": {
+          "nome": "Quebra-Gelo",
+          "descricao": "Salta e crava os dois machados no chão; rachadura azul se espalha.",
+          "assinatura": "crava_ambos_rachadura_azul"
+        },
+        "pos_dash": {
+          "nome": "Troca de Guarda",
+          "descricao": "Sai do dash trocando os machados de mão no ar e corta com o que era o de trás.",
+          "assinatura": "troca_machados_no_ar"
+        },
+        "pos_esquiva": {
+          "nome": "Recuo do Herdeiro",
+          "descricao": "Backdash lançando um machado girando que volta à mão (proposta: bumerangue curto).",
+          "assinatura": "machado_arremessado_retorna"
+        },
+        "pulando": {
+          "nome": "Moinho Aéreo",
+          "descricao": "No ar, gira o corpo uma vez com os machados abertos como hélice.",
+          "assinatura": "giro_corpo_helice_machados"
+        },
+        "caindo": {
+          "nome": "Âncora do Norte",
+          "descricao": "Caindo, os dois machados para baixo puxam o corpo mais rápido que a gravidade.",
+          "assinatura": "queda_acelerada_ambos_para_baixo"
+        },
+        "slot_1": {
+          "nome": "Redemoinho de Lâminas",
+          "descricao": "Giro contínuo de três voltas avançando devagar, machados alternando alturas.",
+          "assinatura": "giro_tres_voltas_alturas_alternadas"
+        },
+        "slot_2": {
+          "nome": "Ponte de Gelo",
+          "descricao": "Magia azul cria degraus no ar e ele avança cortando de cima (proposta visual).",
+          "assinatura": "degraus_magicos_avanco_alto"
+        },
+        "slot_3": {
+          "nome": "Machado Espectral",
+          "descricao": "Arremessa cópia espectral azul de um machado em linha reta.",
+          "assinatura": "copia_espectral_arremessada"
+        },
+        "slot_4_ultimate": {
+          "nome": "Inverno do Trono Perdido",
+          "descricao": "Tempestade de machados espectrais caindo em leque; termina cravando os reais no chão.",
+          "assinatura": "leque_machados_espectrais"
+        }
+      }
+    },
+    "morgana": {
+      "nome": "Morgana Salem",
+      "aura": "roxa densa",
+      "arma": "espada, magia e chicote",
+      "identidade_movimento": "Três alcances, um corpo só: chicote desenha curvas largas, espada corta curto, magia roxa preenche os intervalos; ela nunca parece ter pressa.",
+      "golpes": {
+        "neutro_1": {
+          "nome": "Chicote da Primeira Palavra",
+          "descricao": "Chicotada horizontal larga que estala no fim do arco.",
+          "assinatura": "chicotada_larga_estalo_final"
+        },
+        "neutro_2": {
+          "nome": "Espada da Segunda Palavra",
+          "descricao": "Passo para dentro e corte curto de espada por baixo do chicote ainda no ar.",
+          "assinatura": "corte_curto_sob_chicote"
+        },
+        "neutro_3": {
+          "nome": "Terceira Palavra",
+          "descricao": "Magia roxa densa explode em anel curto ao redor dela, empurrando o alvo.",
+          "assinatura": "anel_magico_curto_roxo"
+        },
+        "cima_lancador": {
+          "nome": "Laço do Enforcado",
+          "descricao": "O chicote enlaça e puxa o alvo para cima, soltando no topo.",
+          "assinatura": "laco_chicote_puxa_para_cima"
+        },
+        "frente_investida": {
+          "nome": "Véu Cortante",
+          "descricao": "Avança envolta em véu roxo e corta ao atravessar o alvo.",
+          "assinatura": "avanco_velado_atravessa"
+        },
+        "baixo_esmagamento": {
+          "nome": "Raiz de Salem",
+          "descricao": "Cravar a espada no chão faz raízes roxas irromperem em cone à frente.",
+          "assinatura": "raizes_roxas_cone_frente"
+        },
+        "pos_dash": {
+          "nome": "Sussurro Atrás",
+          "descricao": "Sai do dash atrás do alvo e chicoteia as costas dele.",
+          "assinatura": "dash_para_atras_chicote_costas"
+        },
+        "pos_esquiva": {
+          "nome": "Recuo da Bruxa",
+          "descricao": "Backdash deixando uma cópia de névoa roxa que explode (proposta).",
+          "assinatura": "copia_nevoa_explode"
+        },
+        "pulando": {
+          "nome": "Espiral Roxa",
+          "descricao": "No ar, o chicote desenha espiral descendente ao redor do corpo.",
+          "assinatura": "espiral_chicote_descendente"
+        },
+        "caindo": {
+          "nome": "Chuva de Agulhas",
+          "descricao": "Caindo, dispara agulhas de magia roxa em leque para baixo.",
+          "assinatura": "leque_agulhas_magicas_baixo"
+        },
+        "slot_1": {
+          "nome": "Dança dos Três Alcances",
+          "descricao": "Chicote, espada e magia em sequência rápida sem sair do lugar.",
+          "assinatura": "sequencia_tres_armas_parada"
+        },
+        "slot_2": {
+          "nome": "Portal Curto",
+          "descricao": "Some em névoa roxa e reaparece do outro lado cortando (proposta).",
+          "assinatura": "teleporte_nevoa_corte"
+        },
+        "slot_3": {
+          "nome": "Esfera Densa",
+          "descricao": "Esfera de magia roxa densa que avança devagar e puxa inimigos próximos.",
+          "assinatura": "esfera_lenta_atrai"
+        },
+        "slot_4_ultimate": {
+          "nome": "O Julgamento de Salem",
+          "descricao": "Chicote gigante de magia varre a tela em arco; espada crava o centro no fim.",
+          "assinatura": "chicote_gigante_varre_tela"
+        }
+      }
+    },
+    "calenor": {
+      "nome": "Calenor Silvanthir",
+      "aura": "verde",
+      "arma": "espada, arco e flecha, magia",
+      "identidade_movimento": "Fluidez élfica: cada golpe é também um passo de dança; arco e espada trocam de mão sem pausa, aura verde como folhas ao vento.",
+      "golpes": {
+        "neutro_1": {
+          "nome": "Folha que Cai",
+          "descricao": "Corte descendente leve, lâmina descendo como folha em espiral curta.",
+          "assinatura": "corte_descendente_espiral_folha"
+        },
+        "neutro_2": {
+          "nome": "Galho que Volta",
+          "descricao": "Corte ascendente de retorno, corpo girando meia-volta.",
+          "assinatura": "ascendente_giro_meia_volta"
+        },
+        "neutro_3": {
+          "nome": "Flecha Sem Arco",
+          "descricao": "Estocada tão rápida que a ponta deixa rastro verde de flecha.",
+          "assinatura": "estocada_rastro_flecha_verde"
+        },
+        "cima_lancador": {
+          "nome": "Ramo que Ergue",
+          "descricao": "Corte ascendente amplo com salto curto, lançando alvo e folhas juntos.",
+          "assinatura": "ascendente_amplo_salto_curto"
+        },
+        "frente_investida": {
+          "nome": "Vento entre Árvores",
+          "descricao": "Avança em zigue-zague curto e corta no último passo.",
+          "assinatura": "ziguezague_corte_final"
+        },
+        "baixo_esmagamento": {
+          "nome": "Raiz que Rompe",
+          "descricao": "Cravar a espada faz um ramo grosso irromper sob o alvo, lançando-o.",
+          "assinatura": "ramo_irrompe_sob_alvo"
+        },
+        "pos_dash": {
+          "nome": "Tiro de Saída",
+          "descricao": "Sai do dash já atirando uma flecha para trás, sem olhar.",
+          "assinatura": "flecha_para_tras_sem_olhar"
+        },
+        "pos_esquiva": {
+          "nome": "Salto do Vigilante",
+          "descricao": "Backdash virando salto mortal curto com tiro no topo.",
+          "assinatura": "mortal_curto_tiro_no_topo"
+        },
+        "pulando": {
+          "nome": "Chuva de Três Flechas",
+          "descricao": "No ar, três flechas em leque rápido para baixo.",
+          "assinatura": "tres_flechas_leque_aereo"
+        },
+        "caindo": {
+          "nome": "Mergulho da Águia",
+          "descricao": "Caindo em diagonal com a espada à frente, como mergulho de ave.",
+          "assinatura": "mergulho_diagonal_espada_frente"
+        },
+        "slot_1": {
+          "nome": "Leque de Flechas",
+          "descricao": "Cinco flechas em leque horizontal de uma vez.",
+          "assinatura": "cinco_flechas_leque_horizontal"
+        },
+        "slot_2": {
+          "nome": "Passo da Floresta",
+          "descricao": "Dash longo deixando rastro de folhas; corta ao chegar.",
+          "assinatura": "dash_rastro_folhas"
+        },
+        "slot_3": {
+          "nome": "Flecha Guia",
+          "descricao": "Flecha verde que curva levemente em direção ao alvo mais próximo (proposta).",
+          "assinatura": "flecha_curva_guiada"
+        },
+        "slot_4_ultimate": {
+          "nome": "A Floresta Acorda",
+          "descricao": "Dezenas de flechas caem como chuva sobre a área; ela atira a última, dourada-esverdeada, no centro.",
+          "assinatura": "chuva_flechas_final_centro"
+        }
+      }
+    },
+    "borin": {
+      "nome": "Borin Stonefist",
+      "aura": "amarela",
+      "arma": "machado pesado",
+      "identidade_movimento": "Peso e teimosia: cada golpe demora para nascer e nenhum alvo fica de pé depois; o chão participa de todos os golpes.",
+      "golpes": {
+        "neutro_1": {
+          "nome": "Pancada de Pedreira",
+          "descricao": "Machado desce em arco enorme e lento; o impacto treme o chão.",
+          "assinatura": "arco_enorme_treme_chao"
+        },
+        "neutro_2": {
+          "nome": "Arrasto de Montanha",
+          "descricao": "Arrasta a lâmina pelo chão levantando faíscas e acerta subindo.",
+          "assinatura": "arrasto_chao_faiscas_sobe"
+        },
+        "neutro_3": {
+          "nome": "Martelo sem Martelo",
+          "descricao": "Gira o machado e bate com o lado chato, lançando o alvo longe.",
+          "assinatura": "lado_chato_lanca_longe"
+        },
+        "cima_lancador": {
+          "nome": "Pá de Anão",
+          "descricao": "Enfia a lâmina sob o alvo e o levanta como pá, jogando para cima.",
+          "assinatura": "pazada_levanta_alvo"
+        },
+        "frente_investida": {
+          "nome": "Avalanche de um Homem",
+          "descricao": "Corre de ombro baixo e termina com pancada horizontal total.",
+          "assinatura": "corrida_ombro_pancada_total"
+        },
+        "baixo_esmagamento": {
+          "nome": "Terremoto Curto",
+          "descricao": "Salto curto e crava o machado; onda de pedra em cone à frente.",
+          "assinatura": "crava_onda_pedra_cone"
+        },
+        "pos_dash": {
+          "nome": "Freio de Pedra",
+          "descricao": "Sai do dash cravando o machado no chão para frear; a onda acerta à frente.",
+          "assinatura": "freia_cravando_onda_frente"
+        },
+        "pos_esquiva": {
+          "nome": "Recuo da Muralha",
+          "descricao": "Backdash curto (ele quase não recua) e contra-pancada imediata.",
+          "assinatura": "backdash_curto_contra_pancada"
+        },
+        "pulando": {
+          "nome": "Lua de Ferro",
+          "descricao": "No ar, giro lento de 360 graus com o machado estendido.",
+          "assinatura": "giro_lento_aereo_machado"
+        },
+        "caindo": {
+          "nome": "Meteoro Anão",
+          "descricao": "Caindo com o machado sobre a cabeça; impacto em área ao pousar.",
+          "assinatura": "queda_machado_sobre_cabeca_area"
+        },
+        "slot_1": {
+          "nome": "Giro da Forja",
+          "descricao": "Dois giros completos avançando um passo por giro, faíscas amarelas.",
+          "assinatura": "dois_giros_passo_por_giro"
+        },
+        "slot_2": {
+          "nome": "Carga da Montanha",
+          "descricao": "Investida longa de ombro que atravessa inimigos menores (proposta).",
+          "assinatura": "carga_ombro_atravessa"
+        },
+        "slot_3": {
+          "nome": "Pedra Lançada",
+          "descricao": "Arranca um pedaço do chão e arremessa em arco (proposta).",
+          "assinatura": "arremesso_pedra_arco"
+        },
+        "slot_4_ultimate": {
+          "nome": "A Montanha Cai",
+          "descricao": "Salta alto e desce com o machado; o chão racha em cruz amarela pela tela.",
+          "assinatura": "salto_alto_racha_chao_cruz"
+        }
+      }
+    }
+  }
+}
