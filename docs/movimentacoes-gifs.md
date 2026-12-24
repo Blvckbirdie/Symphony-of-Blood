@@ -87,3 +87,13 @@ Drácula humano garra. Faltam os demais movimentos de cada herói
 direcionais, pós-dash/esquiva, aéreos, Slots 1–4, dano, morte, respawn,
 entrada, vitória) e Drácula monstro, Lúcifer humano e Lúcifer demônio,
 a produzir nas próximas rodadas pelo limite de imagens.
+
+## Estrutura de diretório de movimentos (2026-12-24)
+Produção organizada em `referencias-design/animacao/movimentos/`:
+`principais/` (9: 5 heróis + Drácula humano/monstro + Lúcifer humano/demônio,
+folha completa 20+), `chefes/` (14, ~8 movimentos cada) e `lacaios/`
+(45, 5 movimentos cada). Hierarquia, regras e estado feito/falta em
+`referencias-design/animacao/movimentos/MANIFESTO.md`. GIFs existentes
+copiados para as pastas certas (originais mantidos em `gifs/`).
+Novos nesta rodada: Drácula monstro (garra), Lúcifer humano (espada),
+Lúcifer demônio (esmagamento) e Alaric dash aéreo.
