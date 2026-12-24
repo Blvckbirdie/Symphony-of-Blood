@@ -1,6 +1,17 @@
-# Blood Song — Validação do retorno no motor: `games/umbra_descent/` (issue nº 1)
+# Blood Song — Auditoria da demonstração do motor: `games/umbra_descent/` (issue nº 1)
 
-> Frente 1 — validar o retorno no motor, 2026-12-24.
+> Frente 1 — auditar a demonstração do motor, 2026-12-24.
+>
+> **Correção de enquadramento do autor (2026-12-24, 14:54 -03):** no
+> Antigravity não foi feita nenhuma correção ou incremento de história ou
+> personagens do Blood Song; a única coisa feita lá foi a **criação do
+> motor Umbra25D**, pensado para um jogo 2D com visuais em 3D (2.5D).
+> Portanto `games/umbra_descent/` é **demonstração/prova do motor**, não
+> retorno do jogo, não GDD/demo do Blood Song reprovado contra o cânone.
+> A auditoria abaixo permanece útil como inventário do que a demonstração
+> prova e do que a **implementação do Blood Song ainda precisa construir
+> sobre o motor**; onde o texto original dizia "diverge/falta/correção",
+> leia-se "a demonstração não contém / a implementação precisa construir".
 > Objeto auditado: `Blvckbirdie/umbra25d`, `games/umbra_descent/`
 > (3 headers, 4 `.cpp`, 1 teste; 5.177 linhas), no commit
 > `044e40db867ac6a859773badbcc65898e397c8a8` — confirmado como HEAD remoto
@@ -16,13 +27,15 @@
 > nem jogado nesta rodada**; onde o item exige medição em jogo, o veredito é
 > "falta (sem evidência)", nunca "bate por declaração".
 >
-> **Veredito da rodada: DEVOLVIDA.** Há bloqueantes de cânone abertos
-> (C-01, C-03, C-05, C-06, C-11, C-16). Isto **não** é demo aceita, **não**
-> é GDD validado (nenhum GDD foi entregue junto ao código) e **não** abre o
-> portão da fatia vertical. O código é um protótipo de arena genérico com a
-> casca numérica certa (151/5/10/16) e o conteúdo do Blood Song quase todo
-> ausente ou inventado. Aproveitável como referência de combate/slow-mo/
-> renderer; não é a camada de jogo do Blood Song.
+> **Veredito da rodada: demonstração do motor auditada; implementação do
+> Blood Song ainda por fazer.** A demonstração prova peças do motor
+> (casca numérica 151/5/10/16, combate/slow-mo/renderer dark cartoon como
+> referência), mas não contém o conteúdo do jogo: heróis nomeados, 45
+> lacaios, fatia 1–10, direcionais/slots/Ultimate/poção, dados CSV,
+> hits×HP, flipbook e mobile são trabalho de implementação sobre o
+> Umbra25D, a partir do pacote do Symphony-of-Blood e respeitando o portão
+> da fatia vertical. Nada aqui é "demo reprovada": não houve entrega de
+> jogo para aprovar ou devolver.
 
 ## Resumo por item
 
@@ -45,8 +58,10 @@
 | C-15 60 fps/mobile | **Falta** | Sem mobile/toque; sem medição de fps; default 960×540 |
 | C-16 Arte aprovada | **Diverge** | Sprites procedurais 64×96 + caçador glTF 3D + pós-processo; zero flipbook à mão |
 
-Nenhum item "bate" integralmente. Créditos parciais estão registrados item a
-item para o Antigravity não refazer o que já serve.
+Leitura da tabela: "diverge/falta" = a demonstração do motor não contém
+aquele item do jogo; é a lista do que a implementação do Blood Song
+precisa construir sobre o motor. Créditos parciais registram o que a
+demonstração já prova e pode ser reaproveitado como referência.
 
 ---
 
@@ -87,7 +102,7 @@ Primordial 140 certos; Drácula 150 e Lúcifer 151 com `form_count=2`
   padrão**: `unlocked_relics = RelicBit::All`
   (`include/descent/HunterCombat.hpp:115,160`; `src/main.cpp:341,414`).
 
-**Correção (Antigravity):** manter a casca 151/5/10/16 e as fases; trocar
+**A construir na implementação:** manter a casca 151/5/10/16 e as fases; trocar
 os dados pelo cânone (tabela em C-05 e §Correções), criar os 45 lacaios
 como dado (9/estágio) e os 5 heróis como dado (Alaric jogável na fatia;
 demais declarados, entrada conforme narrativa aprovada). Remover relíquias
@@ -96,18 +111,19 @@ desbloqueado por padrão além do que a fatia manda.
 
 ## C-02 — Escopo honesto / portão da fatia — **DIVERGE** (bloqueante)
 
-O retorno se apresenta como campanha completa jogável: título "Umbra:
+A demonstração se apresenta como campanha completa jogável: título "Umbra:
 Descida ao Abismo — CAMPANHA OFICIAL" (`src/main.cpp:121`), `--phase=1..151`
 livre, Boss Rush entre os 16 (`src/HunterCombat.cpp:434-445`) e avanço
 automático de fase ao limpar a arena (`src/main.cpp:507-516`). Mas as 151
 "fases" são a **mesma arena** (chão + 3 plataformas,
 `src/HunterCombat.cpp:266-286`) com ondas dos mesmos 3 arquétipos e
 iluminação interpolada por fórmula (`src/CampaignData.cpp:416-467`): dado
-estrutural apresentado como conteúdo desenhado — exatamente o que C-02
-proíbe. Produção em escala (151 fases, 16 chefões, boss rush) foi feita
-**antes** do portão da fatia vertical 1–10, que nem existe como recorte.
+estrutural apresentado como conteúdo desenhado — o que, numa implementação do jogo, C-02 proibiria. Como demonstração do
+motor, a escala serve de prova; a implementação do Blood Song, porém,
+deve começar pela fatia vertical 1–10 e respeitar o portão antes de
+escalar para as 151 fases.
 
-**Correção:** rebaixar a apresentação a protótipo/referência; o entregável
+**A construir na implementação:** rebaixar a apresentação a protótipo/referência; o entregável
 seguinte é só a fatia 1–10 com Alaric. Boss Rush e fases 11–151 ficam atrás
 do portão (playtest aceito pelo autor), declarados placeholder estrutural.
 
@@ -126,7 +142,7 @@ agarra, não explode; Inseto é enxame; Espírito é suporte) não têm onde
 morar: a IA é uma só para todos (perseguir → telegrafar → investir,
 `src/HunterCombat.cpp:626-764`).
 
-**Correção:** implementar a fatia como dado + comportamento por lacaio
+**A construir na implementação:** implementar a fatia como dado + comportamento por lacaio
 conforme o mapa acima (HP: Galho 32, Sapo 24, Névoa 28, Raiz 20,
 Inseto-Carne 40 pool, Espírito 56, Cascudo 110 — cálculo hits×HP §4.3),
 estreia um por fase, nenhum antes da sua fase, Musgo-Corpo (130 HP) e
@@ -143,7 +159,7 @@ ausência: sem fraqueza a fogo (não há sistema de fraqueza). Dano de contato
 passivo: não há; o golpe do chefão é 11 de dano
 (`src/CampaignData.cpp:486`) contra os 16 canônicos do Guardião.
 
-**Correção:** Guardião da Floresta na fase 10, **850 HP** (decisão calculada
+**A construir na implementação:** Guardião da Floresta na fase 10, **850 HP** (decisão calculada
 hits×HP; ~94 hits contados), limiares 65/35%, invocação de Galho-Vivo só na
 fase B da luta, ≤2 ativos e ≤4 no total, janela pós-invocação de 1,8 s, sem
 fraqueza a fogo, golpe pesado 16.
@@ -176,7 +192,7 @@ repo do motor).
 - Título do jogo trocado ("Umbra: Descida ao Abismo", `src/main.cpp:107,121`)
   em vez de Blood Song.
 
-**Correção:** renomear os 8 chefões e IDs para o cânone, "8" → "16" nos 4
+**A construir na implementação:** renomear os 8 chefões e IDs para o cânone, "8" → "16" nos 4
 lugares, título Blood Song, e registrar a decisão de versão.
 
 ## C-06 — Direcionais N-N-N/cima/frente/baixo + Slots 1–4, custos e desbloqueios — **FALTA** (bloqueante)
@@ -198,7 +214,7 @@ até 10 pulses (canônico: neutro 8/8/12, cima 10, frente 12, baixo 18,
 Slot 1 16/cd 6 s, Slot 2 20/cd 8 s, Slot 3 22/cd 10 s+15 aura, Ultimate
 60/barra 100).
 
-**Correção:** entrada semântica direcional + Slots 1–3 customizáveis
+**A construir na implementação:** entrada semântica direcional + Slots 1–3 customizáveis
 (desbloqueio nas fases 5/6/7) + Slot 4 Ultimate (fase 8, barra cheia 100) +
 poção como ação própria curando **+35% do HP máximo** (35 na fatia), com os
 valores canônicos acima e hits contados multi-tick do cálculo (Slot 1 = 4,
@@ -215,13 +231,13 @@ A janela que mantém o contador é `kComboDecayTicks = 300` ticks a 120 Hz =
 canônica.) Não foi medido em jogo nesta rodada; o valor declarado já
 diverge, então não há o que medir antes de corrigir.
 
-**Correção:** `kComboDecayTicks = 192`, sem pausa no slow-mo (pausa só em
+**A construir na implementação:** `kComboDecayTicks = 192`, sem pausa no slow-mo (pausa só em
 transição de forma, se a proposta do cálculo for aprovada), e teste que
 meça a quebra em 1,6 s ± 1 tick.
 
 ## C-08 — Combo longo conforme hits×HP — **DIVERGE** (bloqueante)
 
-O "200+ hits" do retorno é artefato de contagem, não a curva calculada:
+O "200+ hits" da demonstração é artefato de contagem, não a curva calculada do jogo:
 - Multi-pulse inflado em golpe comum: a cadeia de 7 golpes soma **25 hits
   contados e 323 de dano** (pulses 1/1/2/3/10/3/5;
   `src/HunterCombat.cpp:113-224`), média de 12,9 de dano/hit. Repetir a
@@ -241,7 +257,7 @@ O "200+ hits" do retorno é artefato de contagem, não a curva calculada:
   `src/HunterCombat.cpp:227-253`) não são os marcos da fatia (10/25/50 no
   caminho, 100 no Guardião).
 
-**Correção:** adotar a curva do cálculo hits×HP inteira (HP por chefão na
+**A construir na implementação:** adotar a curva do cálculo hits×HP inteira (HP por chefão na
 tabela §Correções; lacaios 3–5 hits; progressão de dano/HP do herói;
 multi-tick só em Slot 1/2/Ultimate) e reescrever o teste de combo para
 medir contra HP canônico, sem inflar alvo nem curar o herói.
@@ -260,7 +276,7 @@ inventado (`src/HunterCombat.cpp:515-517`), +35 de focus de presente
 valores de referência (≤0,12 s / 0,22 s). Gatilho de quebra de postura:
 não existe (não há postura).
 
-**Correção:** 0,8 s reais, mundo 0,30×, herói 1,0×, cooldown interno 4 s,
+**A construir na implementação:** 0,8 s reais, mundo 0,30×, herói 1,0×, cooldown interno 4 s,
 timer do combo em tempo real, sem bônus de dano/focus; declarar duração/
 fator em dado (C-11), não em constante solta.
 
@@ -279,7 +295,7 @@ fator em dado (C-11), não em constante solta.
   ticks = 250 ms, forma 2 20 ticks = 167 ms
   (`src/HunterCombat.cpp:739-745`), contra ≥0,45 s (pesados ≥0,75 s).
 
-**Correção:** valores canônicos de gravidade/coyote/buffer; telegrafia
+**A construir na implementação:** valores canônicos de gravidade/coyote/buffer; telegrafia
 mínima 0,45 s/0,75 s como dado por ataque; dano localizado por limiar de HP
 desenhado no corpo (proposta do cálculo §8) antes de escalar arte.
 
@@ -292,7 +308,7 @@ de dados em `games/umbra_descent/`: 0. É a inversão do fluxo oficial (CSV é
 a fonte dos números; código consome). Sem isso, cada correção de cânone
 vira patch de código e o validador do pacote não tem o que conferir.
 
-**Correção:** consumir os CSV migrados via conversor (heróis, lacaios,
+**A construir na implementação:** consumir os CSV migrados via conversor (heróis, lacaios,
 chefões, ataques, fases/ondas) com validador limpo; constante de
 balanceamento em código só como fallback declarado. Pré-requisito do nosso
 lado: migração dos CSV ao cânone (issue 4) — hoje eles ainda têm IDs
@@ -308,20 +324,19 @@ recompensas, sem save de progresso (o único "save" é salvar frame PPM,
 `src/DarkCartoonRenderer.cpp:1368`), sem diálogos, sem menus (só CLI e
 pausa). Morrer recarrega a fase inteira (`src/main.cpp:517-525`).
 
-**Correção:** fases 1–9 desenhadas (travessia + arenas), checkpoints que
+**A construir na implementação:** fases 1–9 desenhadas (travessia + arenas), checkpoints que
 nunca obriguem repetir >90 s, recompensas da fatia, save versionado de
 progresso; evidência headless/gravação por fase.
 
 ## C-13 — Duração medida por fase — **FALTA** (maior)
 
 Sem nenhuma medição registrada (nem no código, nem em relatório do
-construtor — nenhum relatório por item acompanhou o retorno, o que por si
-só reprova a entrada exigida em §d.1 do roteiro). Estruturalmente, uma
+construtor — nenhum relatório por item acompanhou a demonstração). Estruturalmente, uma
 arena de 1–5 ondas dos mesmos arquétipos não dura 3–5 min, e o chefão da
 fase 10 com ~48 hits para matar (C-08) não dura os ~95 s aprendidos do
 cálculo (nem os 2–3,5 min da redação antiga do checklist).
 
-**Correção:** telemetria mínima por fase/luta (duração, hits, maior combo,
+**A construir na implementação:** telemetria mínima por fase/luta (duração, hits, maior combo,
 uptime, Ultimates, poções, dano recebido) e mediana medida no playtest;
 aceite pela banda do cálculo (duração ±20% do alvo, uptime 30–45%).
 
@@ -338,7 +353,7 @@ divergências**: comentário "all 8 named bosses"
 Nenhum teste trava nome canônico, janela de 1,6 s, HP canônico, mapa da
 fatia ou invocação do Guardião.
 
-**Correção:** bootstrap com build limpa + `ctest` registrado (total real,
+**A construir na implementação:** bootstrap com build limpa + `ctest` registrado (total real,
 0 falhas) e testes novos nomeados para cada regra canônica corrigida;
 teste que codifica divergência é reescrito, não mantido verde.
 
@@ -352,7 +367,7 @@ contra base 1920×1080 responsiva. Não é "não se aplica" registrado com
 spike declarado: é ausência sem declaração, então o item fica **falta**,
 não "passa".
 
-**Correção:** spike mobile do Marco 0 (issue 7) com critérios escritos
+**A construir na implementação:** spike mobile do Marco 0 (issue 7) com critérios escritos
 antes (60 fps/10 min, 3 toques simultâneos, 10× suspender/retomar) e
 medição de frame time nas cenas da fatia no desktop a 1920×1080.
 
@@ -368,13 +383,13 @@ para todos os lacaios e chefões (`src/DarkCartoonRenderer.cpp:68-92,800-815`)
 o jogo inteiro). O pós-processo pode servir de referência de clima; a arte
 em si é o sprite procedural que o cânone rejeita como final.
 
-**Correção:** extensão flipbook texturizado do motor (issue 3: atlas +
+**A construir na implementação:** extensão flipbook texturizado do motor (issue 3: atlas +
 sidecar, quad com `uv_rect`) e arte da fatia no traço aprovado; até lá,
 declarar placeholder e não apresentar o procedural como visual final.
 
 ---
 
-## Divergências críticas (bloqueantes, em ordem de correção)
+## O que a implementação do jogo precisa construir (em ordem)
 
 1. **Conteúdo do Blood Song ausente:** 0/5 heróis nomeados, 3 arquétipos
    genéricos em vez de 45 lacaios, fatia 1–10 inexistente (C-01/C-03).
@@ -393,11 +408,13 @@ declarar placeholder e não apresentar o procedural como visual final.
 7. **Arte procedural** em vez de flipbook gótico à mão; sem mobile/toque
    (C-15/C-16).
 
-## Correções prontas para o Antigravity consumir
+## Roteiro de implementação do Blood Song sobre o motor (para o Antigravity consumir)
 
-Prompt/patch conceitual — **não implementar motor novo nem escalar
-conteúdo**; corrigir o retorno na ordem abaixo, com `ctest` verde a cada
-passo e relatório por item C-01…C-16 ao final. Pré-requisitos do nosso
+Prompt conceitual — **não implementar motor novo nem escalar conteúdo
+antes do portão**; construir a camada do jogo sobre o Umbra25D na ordem
+abaixo, com `ctest` verde a cada passo e relatório por item C-01…C-16
+ao final. A demonstração `umbra_descent` serve de referência/prova do
+motor, não de base de conteúdo do jogo. Pré-requisitos do nosso
 lado, em paralelo: CSV migrados ao cânone (issue 4) e prompts corrigidos;
 sem eles, consumir as tabelas deste documento como fonte provisória
 declarada.
@@ -483,9 +500,11 @@ antes de qualquer conteúdo das fases 11–151.
 
 ## O que este relatório não afirma
 
-- Não afirma demo aceita, GDD validado (nenhum GDD acompanhou o código),
-  build verde, 60 fps ou duração de fase — nada disso foi executado ou
-  medido nesta rodada; são itens devolvidos com o pedido de evidência.
+- Não afirma demo/GDD do Blood Song aceito ou reprovado — segundo o autor,
+  no Antigravity só foi criado o motor; a implementação do jogo ainda está
+  por fazer. Também não afirma build verde, 60 fps ou duração de fase:
+  nada disso foi executado ou medido nesta rodada; são evidências a
+  produzir na implementação.
 - Valores marcados como proposta no cálculo hits×HP (slow-mo, dano
   localizado, bolsa de poções) seguem proposta até playtest/autor; os
   vereditos acima usam o cânone travado e a decisão calculada delegada.
