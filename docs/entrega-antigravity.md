@@ -592,3 +592,7 @@ Mary, humana que aprendeu ciência com Drácula, foi acusada de bruxaria; Drácu
 - **Double jump (pulo duplo)** faz parte da movimentação, junto de coyote time 83 ms, jump buffer 100 ms, jump cut 0,45 e apex hang 0,75.
 - Gravidade Castlevania assimétrica: subida −36 m/s², descida −52 m/s², física determinística 120 Hz, hitstop 100 ms.
 - Combos longos de **mais de 200 hits** (meta 200–300), janela de combo 1,6 s, slow-mo, dano localizado por força/ângulo/ponto de impacto com ferida e sangue no local do golpe.
+
+## Movimentações, GIFs e cálculo de variação
+
+Ver `docs/movimentacoes-gifs.md` (folha de 20 movimentos × 5 heróis, GIFs por movimento casados com controles) e `docs/calculo-variacao-golpes.md` (200–300 hits sem repetição: 14 golpes/herói, ~8 continuações por hit, simulador sustentando 300 hits).
