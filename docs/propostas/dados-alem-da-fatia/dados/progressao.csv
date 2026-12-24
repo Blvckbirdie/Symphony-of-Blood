@@ -1,0 +1,17 @@
+fase,dano_mult,hp_max_heroi,pocao_cura_menor_hp,pocoes_minimas_chefao,status,nota
+10,1.0,100,35,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+20,1.12,108,38,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+30,1.25,118,41,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+40,1.4,128,45,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+50,1.55,140,49,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+60,1.72,152,53,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+70,1.9,165,58,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+80,2.08,178,62,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+90,2.28,192,67,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+100,2.5,205,72,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+110,2.68,215,75,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+120,2.88,228,80,2,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+130,3.08,240,84,3,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+140,3.28,248,87,3,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+150,3.5,255,89,3,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
+151,3.65,260,91,3,parcial,PROPOSTA calculo-hits-hp 5/9.4; interpolar linear entre marcos; PENDENTE: mecanismo (fragmentos/equipamento/nivel) decisao do autor
