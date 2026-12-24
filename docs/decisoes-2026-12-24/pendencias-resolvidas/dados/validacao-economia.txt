@@ -1,0 +1,6 @@
+ganhos por estagio: {1: 3705, 2: 5830, 3: 8935, 4: 12649, 5: 20114} total 51233
+gastos fixos (tudo): {'bolsa_3': 600, 'bolsa_4': 1800, 'slot_pot_I_IV': 8500, 'ultimate_1.2_a_1.8': 10300, 'variantes_15': 10500} total 31700
+pocoes (consumo estimado): 13382
+gasto total comprando tudo: 45082 | sobra: 6152 (12.0% dos ganhos)
+replay fase E5 tipica: 131 essencia (~4 min) vs fase nova E5: 524
+OK: campanha paga tudo com sobra na banda; farm nao e necessario nem eficiente.

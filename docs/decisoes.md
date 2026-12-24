@@ -55,3 +55,57 @@ America/Sao_Paulo.
 - **Este repositório** como fonte única condensada do projeto, comunicando-se
   com o repositório do motor `Blvckbirdie/umbra25d` (pedido do Alexsandro
   para economizar tokens de conversa).
+
+## 2026-12-24 (consolidação + delegações)
+
+- **Consolidação aplicada** por ordem do autor: PRs #10–#19 mergeadas,
+  zero PRs abertas; fonte única no cânone novo; pacote objetivo de
+  prompts em `docs/antigravity/pacote-prompts-antigravity.md`.
+- **Plataforma: mobile — Android e iOS** (autor, 2026-12-24: "O jogo é
+  para móbile: Android e IOS"). [Supersedido no mesmo dia pela decisão
+  final abaixo: PC também jogável.]
+  Spike mobile (Android + iOS) é caminho crítico do Marco 0; toque é a
+  entrada primária. Detalhe e proposta de faixa de aparelho de
+  referência em `docs/decisoes-2026-12-24/plataforma-mobile.md`.
+  Aparelhos físicos de referência continuam decisão do autor.
+- **Delegação do autor (2026-12-24):** "O grau de sangue, fontes,
+  propostas narrativas e o portão da fatia você pode gerar com base
+  naquilo que já estipulamos." Decisões geradas e registradas em
+  `docs/decisoes-2026-12-24/`:
+  - **Grau de sangue** (`grau-de-sangue.md`): sangue estilizado pintado
+    e escuro, sem gore realista/desmembramento; escala S0–S4 por golpe,
+    dano localizado por região, acúmulo do chefão aos 65%/35%, ferida
+    como overlay sobre sprite limpo (452 GIFs não refeitos), opção de
+    acessibilidade Completo/Reduzido/Desligado.
+  - **Fontes** (`fontes.md`), todas OFL-1.1 com pt-BR: Grenze Gotisch
+    (título/chefões), Alegreya Sans (UI/HUD), Alegreya (diálogos),
+    Inter tabular (números/dano), com fallbacks nomeados.
+  - **Narrativa / issue 8** (`narrativa-issue8.md`): fusão completa
+    fragmentos/ritual sem a sexta voz; Drácula descobre o filho entre
+    as formas e segura a porta para a 151; mundo próprio/mesma época;
+    Calenor guardiã do selo; companheiros cedo na narrativa, jogáveis
+    por estágio, fatia solo; Mary/Salem definitivos; força de Alaric =
+    sangue + humanidade + ciência de Mary. Reversível pelo autor.
+  - **Portão da fatia vertical** (`portao-fatia-vertical.md`): critérios
+    objetivos passa/não passa (build Android+iOS+PC na plataforma final, fases 1–10, feel,
+    desempenho, toque, bugs) e roteiro de playtest do autor; o veredito
+    na hora continua sendo do autor.
+- **Pendências resolvidas sob delegação (2026-12-24):** aparelhos de
+  referência Android/iOS/PC, fraquezas por aura, desbloqueio fino dos
+  heróis 2–5, progressão/economia e slow-mo/hitstop — documentos e
+  dados em `docs/decisoes-2026-12-24/pendencias-resolvidas/`, validação
+  final no playtest. Restam: binários de animação da M (65 GIFs de
+  lacaios + upload dos 452) e o veredito do portão da fatia.
+
+## 2026-12-24 (plataforma final — ordem das 17:44 -03)
+
+- **Plataforma final: Android, iOS e PC jogáveis** (autor: "O jogo
+  também pode ser jogado no pc"). PC é plataforma de lançamento/
+  jogável, **não** só desenvolvimento/teste. Toque primário no mobile
+  (gamepad Bluetooth opcional); teclado/gamepad remapeáveis no PC
+  (mouse opcional só em menus). Mesmo conteúdo/números/save nas três;
+  spike do Marco 0 = mobile Android+iOS + verificação de PC jogável,
+  sem uma validar a outra; portão da fatia exige build nas três.
+  Detalhe em `docs/decisoes-2026-12-24/plataforma-mobile.md` (nome
+  histórico do arquivo). Aparelhos de referência Android/iOS e PC de
+  referência seguem pendência do autor (em resolução nesta rodada).

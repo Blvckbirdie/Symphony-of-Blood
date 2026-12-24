@@ -30,3 +30,20 @@ Os dois recrutam Morgana, de outro reino, um reino de bruxas, e seguem em caminh
 - Como o amigo conhecia a verdade
 - Por que o filho é mais forte que o pai (sangue + ciência da mãe?)
 - Relação com as cinco Auras e os fragmentos da Blood Song dos documentos
+
+## Fechamento narrativo (delegação do autor, 2026-12-24)
+
+As propostas da issue 8 foram fechadas sob delegação do autor
+("o grau de sangue, fontes, propostas narrativas e o portão da fatia
+você pode gerar com base naquilo que já estipulamos"), sem alterar a
+história contada acima. Decisão completa, item a item, em
+`docs/decisoes-2026-12-24/narrativa-issue8.md`. Resumo: fusão completa
+(fragmentos da Blood Song são as chaves do ritual; reunir era parte do
+ritual; vencem sem a sexta voz); Drácula descobre o filho entre as duas
+formas da fase 150 e se sacrifica segurando a porta para a 151; mundo
+próprio, mesma época, jornada geográfica pelos estágios de volta a
+Salem; Calenor guardiã do selo; companheiros apresentados cedo na
+narrativa e jogáveis por estágio (fatia 1–10 solo com Alaric); Mary e
+Salem definitivos e únicos; força de Alaric = sangue vampírico + lado
+humano + ciência de Mary. O autor pode reverter qualquer item; até lá,
+vale como cânone.

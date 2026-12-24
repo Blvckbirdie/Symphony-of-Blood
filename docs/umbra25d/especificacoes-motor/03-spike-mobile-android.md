@@ -1,10 +1,12 @@
 # Pacote 03 — Spike mobile Android / Vulkan + toque (Marco 0, issue nº 3; plano em issue nº 7)
 
+> **Atualização 2026-12-24 17:44 -03 (decisão final do autor):** o jogo é jogável em **Android, iOS e PC**; PC **não** é só desenvolvimento/teste. Onde este documento diz "spike Android", leia-se spike **Android+iOS + verificação de PC jogável** como caminho crítico do Marco 0: Android via Vulkan, iOS com backend gráfico (Metal ou camada de tradução) confirmado com evidência no bootstrap, sem inventar capacidade do motor, e PC com janela redimensionável/tela cheia, teclado/gamepad remapeáveis, alt-tab sem perda de save e 60 fps no PC de referência. Toque é a entrada primária no mobile (gamepad Bluetooth opcional); teclado/gamepad são primários no PC. PC verde não valida mobile, e vice-versa. Ver `docs/decisoes-2026-12-24/plataforma-mobile.md`. (Nome do arquivo é histórico.)
+
 **Objetivo:** provar ou refutar, **em aparelho real e com prazo fechado**, que o Umbra25D roda um recorte mínimo do Blood Song no Android — antes de investir na fatia vertical. Spike é experimento descartável com relatório; o que sobrevive são as costuras de plataforma e os números. Lacuna bloqueante nº 3: mobile está ausente por inteiro (`Android`/`touch`/`GameActivity`/`AAudio` = 0; sem ciclo de vida, empacotamento ou áudio mobile) e o render exige **Vulkan 1.3 + Dynamic Rendering + Synchronization2 + HDR RGBA16F**, piso alto de aparelho.
 
 > **⚠ PENDENTE — decisão do autor:** aparelho Android de referência (modelo, versão do Android, GPU) e, se houver, um segundo aparelho mais fraco; e o piso mínimo aceitável caso Vulkan 1.3 exclua aparelhos fracos. **Sem aparelho real nomeado, o spike não começa** — emulador não valida GPU, térmica nem toque. Este pacote deixa os critérios escritos antes, como manda a regra fechada, para o autor só apontar o aparelho.
 
-**Cânone mobile:** PC + mobile; 60 fps; 1920×1080 responsivo, paisagem obrigatória; botões de toque virtuais configuráveis (≥64 px, pacote 02) **+ gamepad Bluetooth**; ação de poção própria; arte à mão via flipbook texturizado (pacote 01); texto pt-BR acentuado (pacote 02).
+**Cânone de plataforma:** Android, iOS e PC jogáveis; 60 fps nas três; 1920×1080 responsivo (paisagem obrigatória no mobile; janela/tela cheia no PC); botões de toque virtuais configuráveis (≥64 px, pacote 02) **+ gamepad Bluetooth opcional** no mobile, teclado/gamepad remapeáveis no PC; ação de poção própria nas três; arte à mão via flipbook texturizado (pacote 01); texto pt-BR acentuado (pacote 02).
 
 ---
 
@@ -31,7 +33,7 @@ Confirmar no código atual do `Blvckbirdie/umbra25d` e registrar (arquivo:linha)
 3. **Backend Android:** janela/superfície Vulkan via NDK (GameActivity ou NativeActivity — decidir no spike e registrar o porquê), áudio via AAudio atrás de `AudioDevice`, assets empacotados + save no diretório do app, build reproduzível (preset/toolchain NDK) gerando APK debug instalável; runtime sem editor e sem hot-reload.
 4. **Níveis de qualidade declarados e medidos em aparelho** (não extrapolados do desktop): o que reduz primeiro — resolução interna, passes/bloom, partículas (teto mobile já registrado: ≤150 de ambiente), overlay — com o nível testado nomeado em cada medição.
 
-Fora do spike: loja/publicação, iOS (sem Vulkan nativo = segundo backend Metal/MoltenVK; decisão posterior informada pelo custo real — registrar explicitamente, não prometer), arte final, fases 1–10, otimização fina, hot-reload/editor no aparelho. Gamepad Bluetooth: **verificação mínima** dentro do spike (parear e produzir ações) porque é cânone de controle; suporte completo (remapeamento fino, ícones por modelo) é posterior.
+Fora do spike: loja/publicação, arte final, fases 1–10, otimização fina, hot-reload/editor no aparelho. iOS **entra** no spike (backend Metal/camada de tradução confirmado com evidência, sem prometer além do medido) e o PC entra como plataforma jogável verificada, não como bancada. Gamepad Bluetooth: **verificação mínima** dentro do spike (parear e produzir ações) porque é cânone de controle; suporte completo (remapeamento fino, ícones por modelo) é posterior.
 
 ## 3. Escopo e passos do experimento
 
@@ -54,7 +56,8 @@ Fora do spike: loja/publicação, iOS (sem Vulkan nativo = segundo backend Metal
 - Flipbook texturizado animando com custo de vértices constante (6/sprite); texto pt-BR acentuado legível no aparelho.
 - Áudio SFX+BGM sem cortes em uso normal; interrupção pausa/retoma sem crash.
 - **Suspender/retomar 10×** sem crash, tela preta ou perda de save; save persiste após fechar e reabrir o app.
-- Relatório com números (frame P50/P95/P99, térmica/bateria, memória, tempos) e piso de aparelho recomendado entregue.
+- **PC jogável:** build de PC abre fora do ambiente de desenvolvimento, janela redimensionável + tela cheia sem deformar o jogável, teclado e gamepad remapeáveis produzindo todas as ações, alt-tab/minimizar sem crash/perda de save, 60 fps sustentados no PC de referência.
+- Relatório com números (frame P50/P95/P99, térmica/bateria no mobile, memória, tempos) e pisos recomendados de aparelho e de PC entregue.
 
 **Fracasso (qualquer um):**
 - Aparelho de referência não suporta o caminho Vulkan exigido e não há piso aceitável para o autor.
@@ -62,7 +65,7 @@ Fora do spike: loja/publicação, iOS (sem Vulkan nativo = segundo backend Metal
 - Ciclo de vida instável (crash/perda de superfície sem recuperação).
 - Build não reproduzível a partir do relatório.
 
-Fracasso do spike **não mata o projeto — mata a hipótese** e força decisão do autor (piso de aparelho, caminho de render alternativo ou ordem PC→mobile) antes da fatia vertical. É exatamente para isso que ele está no Marco 0.
+Fracasso do spike **não mata o projeto — mata a hipótese** e força decisão do autor (piso de aparelho/PC, caminho de render alternativo) antes da fatia vertical. Resultado de uma plataforma não aprova nem reprova as outras. É exatamente para isso que ele está no Marco 0.
 
 ## 5. Testes exigidos
 
@@ -74,11 +77,13 @@ Fracasso do spike **não mata o projeto — mata a hipótese** e força decisão
 ## 6. Prompt pronto para colar no Google Antigravity
 
 ```text
-Você vai executar o spike mobile Android do motor Umbra25D (repo
+Você vai executar o spike Android+iOS + verificação de PC jogável do motor Umbra25D (repo
 Blvckbirdie/umbra25d, C++23, Vulkan 1.3, ECS, física 120 Hz) para o jogo
 Blood Song. Spike é experimento com prazo fechado e critérios escritos
-antes: provar ou refutar que um recorte mínimo roda no Android. Não
-implemente gameplay, fases, loja nem iOS.
+antes: provar ou refutar que um recorte mínimo roda no Android e no
+iOS e que o PC é jogável como produto (janela/tela cheia,
+teclado/gamepad remapeáveis, alt-tab sem perda de save, 60 fps).
+Não implemente gameplay, fases nem loja.
 
 PRÉ-CONDIÇÃO: aparelho de referência nomeado pelo autor (modelo, Android,
 GPU, versão de Vulkan reportada) — hoje PENDENTE. Sem aparelho real, faça
@@ -141,15 +146,16 @@ REGRESSÃO no desktop ao final: total ≥7.625 checks (ou ≥ total real do
 bootstrap), 0 falhas.
 
 Entregue: relatório do bootstrap, relatório de decisão (o que funcionou/
-quebrou, números, piso de aparelho recomendado, custo estimado do port
-completo, recomendação seguir/ajustar piso/repensar render), roteiro
-repetível do recorte, saída do ctest antes/depois. Não altere cânone,
-não prometa iOS, não escale para fases antes da decisão do autor.
+quebrou nas três plataformas, números, pisos recomendados de aparelho
+e de PC, custo estimado do port completo, recomendação seguir/ajustar
+piso/repensar render), roteiro repetível do recorte, saída do ctest
+antes/depois. Não altere cânone, não prometa iOS além da evidência,
+não escale para fases antes da decisão do autor.
 ```
 
 ## 7. Pendências do autor ligadas a este pacote
 
-- **Aparelho Android de referência** (e segundo aparelho fraco, se houver) — bloqueia o início do spike.
+- **Aparelhos de referência Android/iOS e PC de referência** (e segundo aparelho fraco, se houver) — bloqueiam o julgamento do spike (em resolução nesta rodada).
 - Piso mínimo aceitável se Vulkan 1.3 excluir aparelhos fracos (decisão com os números do spike na mão).
-- iOS no lançamento ou Android primeiro (recomendação registrada: Android primeiro).
+- ~~iOS no lançamento ou Android primeiro~~ — **decidido**: Android, iOS e PC jogáveis no lançamento (autor, 2026-12-24 17:44 -03).
 - Quem opera o Antigravity com acesso ao repo do motor e ao aparelho.
