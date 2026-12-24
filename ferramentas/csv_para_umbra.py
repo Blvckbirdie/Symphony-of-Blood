@@ -9,11 +9,12 @@ Uso:
 Substitui csv_para_tres.py (Godot 4) na reconciliacao para o Umbra25D
 (decisao de 2026-12-24; especificacao em ../03-pipeline-dados-umbra25d.md).
 
-Entrada: as 6 tabelas CSV canonicas (herois, inimigos, ataques, chefoes,
-fases, fase_ondas) com os esquemas de agentes-m/ferramentas/esquemas.py.
+Entrada: as 7 tabelas CSV canonicas (herois, inimigos, ataques, chefoes,
+fases, fase_ondas, progressao) com os esquemas de esquemas.py.
 Saida deterministica (mesma entrada = mesmos bytes) em <saida>/:
   herois.json, inimigos.json, ataques.json, chefoes.json, fases.json
-  (fase_ondas aninhado em fases.json como "ondas"), .geracao.json
+  (fase_ondas aninhado em fases.json como "ondas"), progressao.json,
+  .geracao.json
   (manifesto com sha256 de cada arquivo gerado e de cada CSV de origem).
 
 Por que JSON e nao .uscene: o dossie do Umbra25D v1.1.0 cita JSON +
@@ -28,9 +29,11 @@ formato interno do motor e inventado aqui.
 Regras herdadas de csv_para_tres.py:
 - Validacao antes de escrever: roda validar_pacote.py (modo dados) sobre
   a pasta de dados; com erro, nada e escrito (sem saida parcial).
-- Linha com status != completo e pulada e relatada, nunca inventada
-  (fases: linha completa entra mesmo com ondas_status parcial, com as
-  ondas existentes e o campo ondas_status preservado).
+- Linha 'pendente' e pulada e relatada, nunca inventada. Linha 'parcial'
+  ENTRA com o campo status preservado (dado utilizavel da fatia vertical
+  cuja mecanica/frame data ainda aguarda validacao; quem consome decide
+  o que fazer com o status). Fases completas entram mesmo com
+  ondas_status parcial.
 - Campo vazio e omitido do JSON e relatado como omissao.
 - Manifesto .geracao.json: arquivo gerado editado a mao nao e
   sobrescrito sem --forcar. Ajuste sempre no CSV.
@@ -40,12 +43,9 @@ Transformacoes de campo:
 - Tipos conforme esquemas.py (inteiro/decimal/booleano/lista_decimal).
 - knockback_x + knockback_y -> "knockback": {"x": ..., "y": ...}
   (so quando os dois existem).
-- caminho_res (res://scenes/.../x.tscn) -> referencia logica sem
-  prefixo/extensao Godot (ver ref_logica()): remove "res://", o
-  "scenes/" inicial e a extensao, ex.:
-  res://scenes/enemies/estagio1/lobo_de_raizes.tscn
-  -> enemies/estagio1/lobo_de_raizes. E uma proposta de referencia
-  logica a confirmar contra a convencao de assets do repo Umbra25D.
+- caminho_cena: referencia logica de cena/asset do Umbra25D, repassada
+  como esta (sintaxe a confirmar no repo do motor). Residuo Godot
+  (res://, .tscn) e erro de validacao, nao e convertido em silencio.
 - "nota" e editorial: nao entra no JSON de tuning.
 Exit: 0 ok, 1 erro de dados/validacao/conflito, 2 uso incorreto.
 """
@@ -58,7 +58,8 @@ import sys
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-TABELAS_JSON = ["herois", "inimigos", "ataques", "chefoes", "fases"]
+TABELAS_JSON = ["herois", "inimigos", "ataques", "chefoes", "fases",
+                "progressao"]
 CAMPOS_EDITORIAIS = {"nota"}
 
 
@@ -89,16 +90,12 @@ def carregar_modulo(nome, caminho):
 
 
 def ref_logica(valor):
-    """res://scenes/enemies/estagio1/x.tscn -> enemies/estagio1/x (proposta)."""
-    v = valor
-    if v.startswith("res://"):
-        v = v[len("res://"):]
-    if v.startswith("scenes/"):
-        v = v[len("scenes/"):]
-    for ext in (".tscn", ".tres", ".gd"):
-        if v.endswith(ext):
-            v = v[: -len(ext)]
-    return v
+    """Referencia logica de cena/asset, repassada como esta.
+
+    A sintaxe final (.uscene / convencao de assets) confirma-se no repo
+    do Umbra25D (Marco 0); nada e inventado nem convertido aqui.
+    """
+    return valor
 
 
 def converter_linha(linha, esquema, converter):
@@ -112,7 +109,7 @@ def converter_linha(linha, esquema, converter):
             omissoes.append(coluna)
             continue
         valor = converter(bruto, tipo) if isinstance(bruto, str) else bruto
-        if tipo == "caminho_res":
+        if tipo == "caminho_cena":
             valor = ref_logica(valor)
         registro[coluna] = valor
     kx, ky = registro.pop("knockback_x", None), registro.pop("knockback_y", None)
@@ -188,8 +185,9 @@ def main():
         esquema = ESQUEMAS[tabela]
         registros = []
         for linha in tabelas[tabela]:
-            ident = linha.get("id", linha.get("numero", "?"))
-            if linha.get("status") != "completo":
+            ident = linha.get("id", linha.get(
+                "numero", linha.get("fase", "?")))
+            if linha.get("status") == "pendente":
                 print(f"[PULADO] {tabela}/{ident}: status={linha.get('status')}")
                 pulados += 1
                 continue
@@ -211,6 +209,8 @@ def main():
                     ondas_por_fase.get(registro["numero"], []),
                     key=lambda o: o["ordem"])
             registros.sort(key=lambda r: r["numero"])
+        elif tabela == "progressao":
+            registros.sort(key=lambda r: r["fase"])
         else:
             registros.sort(key=lambda r: r["id"])
         saidas[f"{tabela}.json"] = json_deterministico({
@@ -218,7 +218,8 @@ def main():
             "tabela": tabela,
             "registros": registros,
         })
-        print(f"[OK] {tabela}: {len(registros)} registro(s) completo(s)")
+        print(f"[OK] {tabela}: {len(registros)} registro(s) "
+              f"(completo/parcial)")
 
     manifesto_caminho = args.pasta_saida / ".geracao.json"
     manifesto_antigo = {}
@@ -261,7 +262,7 @@ def main():
         print(f"[GERADO] {manifesto_caminho}")
 
     print(f"\nResumo: {gerados} arquivo(s) JSON, {pulados} linha(s) "
-          f"pulada(s) (status != completo), {total_omissoes} registro(s) "
+          f"pulada(s) (status=pendente), {total_omissoes} registro(s) "
           f"com omissoes, {len(conflitos)} conflito(s)")
     return 1 if conflitos else 0
 

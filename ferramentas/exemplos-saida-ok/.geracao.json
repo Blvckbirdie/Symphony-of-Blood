@@ -1,19 +1,21 @@
 {
   "arquivos": {
-    "ataques.json": "a2829b335c5ed3d804c1f53ee1a11564e30dc4da83c99cc75f38cecebd70c382",
-    "chefoes.json": "0429ee4f8ece223da137fc3641c4d0fde36b4e923d0ac77f586321ed39e22273",
-    "fases.json": "21ed0853e2f673f314302f5fab5221750db3cb7af5708ce8393c88d7ff154a29",
-    "herois.json": "e5a291aa0a118354cfa4730b5d12ceb64344b326fac97582ccafec9ddaaad398",
-    "inimigos.json": "d47cdb720c879bc046ce904e672a907fd97a273b2a3cdb85571b6f1547deadb9"
+    "ataques.json": "3a50eb98a7e89f5aa1111cb799540f088602c49a67b554c2313f4377ace7a8d2",
+    "chefoes.json": "5a665361b997a9321500910ef6fcce8359c47254ceed3eefacd10ed919f757b4",
+    "fases.json": "74bfd09e7894815726849381b9d4da7aa4259967c97a9992b75b8e518776ab45",
+    "herois.json": "5abada3c1fb168334247290903f46edc9b3b64128ee9cb7b3a46961aa85eebbc",
+    "inimigos.json": "562df60739372b4292800992d695164f20095f1bee0547a3e9e9169aac16635a",
+    "progressao.json": "f24c1f1840440e7e889b4aa3cebef9db80c6c98b9734daeed889f83457c73b43"
   },
   "gerador": "csv_para_umbra.py",
   "origem_sha256": {
-    "ataques.csv": "c0eb4e77f540509220f108eec7f15fa39755f14381d93e1b8699a76d0b929d05",
-    "chefoes.csv": "0796d52f85669fc76ea63750c6ded18c0c7d2ed6e393e3221325d2be90d4c314",
-    "fase_ondas.csv": "3e2c16dcceaa2b77066ceefec4f268496b4929153ea003a30b372d3467abc8de",
-    "fases.csv": "e595e85d1d23186955d1abea9d6260a6531358f83cdaaba9c5776db501a30eb6",
-    "herois.csv": "c42955ca0f0667fa0b25be8cf78159b0d37628d155413cf3927c57b93a361649",
-    "inimigos.csv": "14e6b5e9f6f6239c841f9c52ac19deb50b81445f716016d1bc2fe28ba05d7794"
+    "ataques.csv": "eade5406aff9cf8ee5d9d7957af34951f7700a547f735c8937ea0d25636c0907",
+    "chefoes.csv": "c45b1265da27d5a450929f711cb60c3e8b97055040a9a2610a0dde6a362ade23",
+    "fase_ondas.csv": "daba19f7a1421d35c5fce384d4dbd9444d9b959d5a6a16af9c5c488152057b13",
+    "fases.csv": "8284ab9043a19450578047699f754d62948fb1686334b4f020a9230417bae1dd",
+    "herois.csv": "7a86c7041c3c5bb95902730273e7f7bb30f02dc27ac4cce238d49ce24805d954",
+    "inimigos.csv": "cee1c96940f40b2b6b08822d5b45c81694acee5038facebbe4e0e1415c5485a4",
+    "progressao.csv": "30e204ae99ceb3f223c2410e1fd9aa8df1a35db455777dacb594ed9563e78038"
   },
   "schema_version": 1
 }

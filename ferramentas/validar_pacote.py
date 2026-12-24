@@ -12,12 +12,14 @@ Uso:
   --modo dados    so nomenclatura + tabelas CSV (padrao).
   --modo pacote   + arquivos obrigatorios do pacote (estrutura do
                   01-coordenacao-antigravity.md, secao 2).
-  --modo projeto  + arquivos obrigatorios do projeto Godot
-                  (02-programacao-godot.md, secao 2) e existencia das
-                  cenas referenciadas nos CSV.
-  --escopo        fatia-vertical (padrao): fases 1-10, 7 inimigos do
-                  Estagio 1, Guardiao na fase 10, Libras completo.
-                  completo: 151 fases, 16 chefoes, 35 inimigos, 5 herois.
+  --modo projeto  + existencia das cenas referenciadas nos CSV
+                  (referencia logica Umbra25D; estrutura do projeto do
+                  motor a confirmar no Marco 0).
+  --escopo        fatia-vertical (padrao): fases 1-10 com Alaric, 7
+                  lacaios estreando nas fases 1-7 (+ Musgo-Corpo e Cobra
+                  pendentes, estreia 11-30), Guardiao na fase 10
+                  (65/35%, invoca Galho-Vivo, sem fraqueza a fogo).
+                  completo: 151 fases, 16 chefoes, 45 inimigos, 5 herois.
   --estrito       avisos tambem reprovam (exit 1).
 
 Saida: relatorio texto (ou JSON com --json). Exit 0 = ok,
@@ -34,31 +36,31 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from esquemas import (  # noqa: E402
-    ARQUETIPOS, ESQUEMAS, FASE_LUCIFER, HEROIS_TRAVADOS,
-    INIMIGOS_POR_ESTAGIO, LIMIAR_LUCIFER, MAX_ATIVOS_TETO,
-    MAX_CONTROLE_SUPORTE_SIMULTANEOS, TELEGRAFIA_MINIMA_S,
-    TELEGRAFIA_PESADA_MINIMA_S, TOTAL_CHEFOES, TOTAL_FASES,
-    TOTAL_INIMIGOS_COMUNS,
+    ARQUETIPOS, ARQUETIPOS_CONTROLE_SUPORTE, CHEFOES_HP_LIMIARES, ESQUEMAS,
+    FASE_LUCIFER, HEROI_FATIA_VERTICAL, HEROIS_TRAVADOS,
+    HITS_CONTADOS_TRAVADOS, IDS_SUPERSEDIDOS, INIMIGOS_FATIA_VERTICAL,
+    INIMIGOS_HP_CALCULADO, INIMIGOS_POR_ESTAGIO, LIMIAR_LUCIFER,
+    MAX_ATIVOS_TETO, MAX_CONTROLE_SUPORTE_SIMULTANEOS, POCAO_MENOR_PCT,
+    TELEGRAFIA_MINIMA_S, TELEGRAFIA_PESADA_MINIMA_S, TOTAL_CHEFOES,
+    TOTAL_FASES, TOTAL_INIMIGOS_COMUNS,
 )
 
 RE_SNAKE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 RE_ARQUIVO = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*(\.[a-z0-9]+)?$")
 RE_DOC_NUMERADO = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
-PERMITIDOS = {"README.md", "project.godot", "export_presets.cfg", ".gitignore"}
-IGNORAR_DIRS = {".git", ".godot", "__pycache__", "node_modules"}
+PERMITIDOS = {"README.md", ".gitignore", ".geracao.json"}
+IGNORAR_DIRS = {".git", "__pycache__", "node_modules"}
 
 OBRIGATORIOS = {
     "pacote": [
         "README.md", "docs/00-decisoes-travadas.md", "docs/01-coordenacao.md",
         "dados/herois.csv", "dados/inimigos.csv", "dados/chefoes.csv",
         "dados/fases.csv", "dados/ataques.csv", "dados/fase_ondas.csv",
+        "dados/progressao.csv",
     ],
-    "projeto": [
-        "project.godot", "README.md", "export_presets.cfg",
-        "src/data/hero_data.gd", "src/data/enemy_data.gd",
-        "src/data/boss_data.gd", "src/data/attack_data.gd",
-        "src/data/level_data.gd", "scenes/main.tscn", "tools/README.md",
-    ],
+    # Estrutura do projeto Umbra25D a confirmar no Marco 0 (prompt 00);
+    # nenhum arquivo de motor e inventado aqui.
+    "projeto": ["README.md"],
 }
 
 
@@ -130,7 +132,7 @@ def ler_csv(caminho, rel):
 def converter(valor, tipo):
     if valor == "":
         return None
-    if tipo in ("texto", "id", "caminho_res"):
+    if tipo in ("texto", "id", "caminho_cena"):
         return valor
     if tipo == "inteiro":
         return int(valor)
@@ -189,9 +191,17 @@ def carregar_tabelas(dir_dados, rel):
                     rel.erro("NOM-02", caminho.name,
                              f"id fora de snake_case sem acentos: '{bruto}'",
                              linha["_linha"], col)
-                if tipo == "caminho_res" and bruto and not bruto.startswith("res://"):
+                if tipo == "caminho_cena" and bruto and (
+                        bruto.startswith("res://")
+                        or bruto.endswith((".tscn", ".tres", ".gd"))):
                     rel.erro("REF-05", caminho.name,
-                             f"caminho deve comecar com res://: '{bruto}'",
+                             f"residuo Godot em referencia de cena: '{bruto}' "
+                             f"(Umbra25D; deixe vazio ate confirmar a sintaxe)",
+                             linha["_linha"], col)
+                if tipo == "id" and bruto in IDS_SUPERSEDIDOS:
+                    rel.erro("TRAV-06", caminho.name,
+                             f"id do elenco provisorio supersedido: '{bruto}' "
+                             f"(migrar para o canon)",
                              linha["_linha"], col)
             if "status" in esquema["colunas"] and status not in ("completo", "parcial", "pendente"):
                 rel.erro("CSV-07", caminho.name,
@@ -252,6 +262,7 @@ def validar_conteudo(t, escopo, rel):
     checar_duplicados(t["chefoes"], "id", "chefoes.csv", rel)
     checar_duplicados(t["fases"], "numero", "fases.csv", rel)
     checar_duplicados(t["fases"], "id", "fases.csv", rel)
+    checar_duplicados(t.get("progressao", []), "fase", "progressao.csv", rel)
 
     # --- decisoes travadas: herois e auras
     for h in t["herois"]:
@@ -266,10 +277,23 @@ def validar_conteudo(t, escopo, rel):
         faixa(rel, "herois.csv", h["_linha"], "aura_max", h.get("aura_max"), minimo=1)
         faixa(rel, "herois.csv", h["_linha"], "janela_combo_s",
               h.get("janela_combo_s"), minimo=0.1, aviso_acima=3)
+        faixa(rel, "herois.csv", h["_linha"], "pocao_cura_menor_pct",
+              h.get("pocao_cura_menor_pct"), minimo=0, maximo=1)
+        faixa(rel, "herois.csv", h["_linha"], "pocao_cura_maior_pct",
+              h.get("pocao_cura_maior_pct"), minimo=0, maximo=1)
+        if (h.get("pocao_cura_menor_pct") is not None
+                and h.get("hp_max") is not None
+                and h.get("pocao_cura_menor_hp") is not None
+                and abs(h["pocao_cura_menor_pct"] * h["hp_max"]
+                        - h["pocao_cura_menor_hp"]) > 1):
+            rel.erro("NUM-11", "herois.csv",
+                     f"pocao menor ({h['pocao_cura_menor_hp']} HP) nao bate "
+                     f"com {h['pocao_cura_menor_pct']} do HP maximo "
+                     f"({h['hp_max']})", h["_linha"], "pocao_cura_menor_hp")
 
     # --- inimigos
     for i in t["inimigos"]:
-        if i.get("arquetipo") not in ARQUETIPOS:
+        if i.get("arquetipo") is not None and i.get("arquetipo") not in ARQUETIPOS:
             rel.erro("NUM-03", "inimigos.csv",
                      f"arquetipo invalido: '{i.get('arquetipo')}' "
                      f"(esperado um de {sorted(ARQUETIPOS)})", i["_linha"], "arquetipo")
@@ -287,6 +311,12 @@ def validar_conteudo(t, escopo, rel):
                      f"telegrafia {i['telegrafia_s']}s abaixo do minimo "
                      f"{TELEGRAFIA_MINIMA_S}s (03, principio 5)",
                      i["_linha"], "telegrafia_s")
+        if (i.get("id") in INIMIGOS_HP_CALCULADO
+                and i.get("hp_max") != INIMIGOS_HP_CALCULADO[i["id"]]):
+            rel.erro("TRAV-08", "inimigos.csv",
+                     f"{i['id']}: HP calculado (hits x HP, PR 13) deve ser "
+                     f"{INIMIGOS_HP_CALCULADO[i['id']]}, esta {i.get('hp_max')}",
+                     i["_linha"], "hp_max")
 
     # --- ataques (referencias, faixas, Slot 4 = aura cheia)
     donos = {"heroi": herois, "inimigo": inimigos, "chefao": chefoes}
@@ -304,6 +334,21 @@ def validar_conteudo(t, escopo, rel):
               minimo=0, aviso_acima=30)
         faixa(rel, "ataques.csv", a["_linha"], "custo_aura", a.get("custo_aura"),
               minimo=0, maximo=100)
+        faixa(rel, "ataques.csv", a["_linha"], "hits_contados",
+              a.get("hits_contados"), minimo=0, aviso_acima=8)
+        faixa(rel, "ataques.csv", a["_linha"], "hitstop_ms",
+              a.get("hitstop_ms"), minimo=0, aviso_acima=200)
+        if (a.get("id") in HITS_CONTADOS_TRAVADOS
+                and a.get("hits_contados") != HITS_CONTADOS_TRAVADOS[a["id"]]):
+            rel.erro("TRAV-08", "ataques.csv",
+                     f"{a['id']}: hits_contados (multi-tick, PR 13) deve ser "
+                     f"{HITS_CONTADOS_TRAVADOS[a['id']]}, "
+                     f"esta {a.get('hits_contados')}",
+                     a["_linha"], "hits_contados")
+        if a.get("efeito_tipo") == "cura" and a.get("hits_contados") not in (0, None):
+            rel.erro("TRAV-08", "ataques.csv",
+                     "cura nao conta hit no combo (hits_contados=0)",
+                     a["_linha"], "hits_contados")
         if a.get("telegrafia_s") is not None:
             minimo = TELEGRAFIA_PESADA_MINIMA_S if a.get("pesado") else TELEGRAFIA_MINIMA_S
             if a["telegrafia_s"] < minimo:
@@ -332,7 +377,20 @@ def validar_conteudo(t, escopo, rel):
     for c in t["chefoes"]:
         faixa(rel, "chefoes.csv", c["_linha"], "fase", c.get("fase"), 1, TOTAL_FASES)
         faixa(rel, "chefoes.csv", c["_linha"], "hp_max", c.get("hp_max"),
-              minimo=1, aviso_abaixo=100, aviso_acima=5000)
+              minimo=1, aviso_abaixo=100, aviso_acima=9000)
+        if c.get("id") in CHEFOES_HP_LIMIARES:
+            hp_travado, limiares_travados = CHEFOES_HP_LIMIARES[c["id"]]
+            if c.get("hp_max") != hp_travado:
+                rel.erro("TRAV-08", "chefoes.csv",
+                         f"{c['id']}: HP calculado (hits x HP, PR 13) deve "
+                         f"ser {hp_travado}, esta {c.get('hp_max')} "
+                         f"(recalibrar = CSV + esquemas.py juntos)",
+                         c["_linha"], "hp_max")
+            if (c.get("limiares_fase") or []) != limiares_travados:
+                rel.erro("TRAV-08", "chefoes.csv",
+                         f"{c['id']}: limiares devem ser "
+                         f"{limiares_travados}, esta {c.get('limiares_fase')}",
+                         c["_linha"], "limiares_fase")
         limiares = c.get("limiares_fase") or []
         if limiares != sorted(limiares, reverse=True) or any(
                 not 0 < x < 1 for x in limiares):
@@ -349,6 +407,24 @@ def validar_conteudo(t, escopo, rel):
             rel.erro("NUM-06", "chefoes.csv",
                      "invocacao_max_simultaneos maior que invocacao_max_total",
                      c["_linha"], "invocacao_max_simultaneos")
+        if c.get("id") == "guardiao_da_floresta":
+            if c.get("limiares_fase") != [0.65, 0.35]:
+                rel.erro("TRAV-07", "chefoes.csv",
+                         f"Guardiao: limiares devem ser 0.65|0.35, "
+                         f"esta {c.get('limiares_fase')}",
+                         c["_linha"], "limiares_fase")
+            if c.get("fraqueza"):
+                rel.erro("TRAV-07", "chefoes.csv",
+                         f"Guardiao: sem fraqueza elemental na fatia "
+                         f"(fraqueza='{c['fraqueza']}')",
+                         c["_linha"], "fraqueza")
+            if (c.get("invocacao_inimigo_id") != "galho_vivo"
+                    or c.get("invocacao_max_simultaneos") != 2
+                    or c.get("invocacao_max_total") != 4):
+                rel.erro("TRAV-07", "chefoes.csv",
+                         "Guardiao: invocacao deve ser galho_vivo, "
+                         "max. 2 simultaneos / 4 no total (so fase B)",
+                         c["_linha"], "invocacao_inimigo_id")
         if c.get("id") == "lucifer":
             if c.get("fase") != FASE_LUCIFER:
                 rel.erro("TRAV-03", "chefoes.csv",
@@ -374,10 +450,15 @@ def validar_conteudo(t, escopo, rel):
             if f["duracao_alvo_min_s"] > f["duracao_alvo_max_s"]:
                 rel.erro("NUM-07", "fases.csv", "duracao minima maior que a maxima",
                          f["_linha"], "duracao_alvo_min_s")
-            if f["duracao_alvo_max_s"] > 300 or f["duracao_alvo_min_s"] < 180:
+            # Fase de chefao e mais curta (entrada + luta): fase 10 alvo
+            # 120-210s pelo calculo hits x HP (PR 13, secao 9.5); as
+            # demais seguem o alvo de 3-5 min.
+            minimo = 120 if f.get("chefao_id") else 180
+            if f["duracao_alvo_max_s"] > 300 or f["duracao_alvo_min_s"] < minimo:
                 rel.aviso("NUM-07", "fases.csv",
-                          "duracao fora do alvo de 3-5 min (03, decisoes inegociaveis)",
-                          f["_linha"], "duracao_alvo_max_s")
+                          "duracao fora do alvo (3-5 min; fase de chefao "
+                          "a partir de 120s)", f["_linha"],
+                          "duracao_alvo_max_s")
         if f.get("novidade_inimigo_id") and f["novidade_inimigo_id"] not in inimigos:
             rel.erro("REF-03", "fases.csv",
                      f"novidade_inimigo_id inexistente: '{f['novidade_inimigo_id']}'",
@@ -433,7 +514,7 @@ def validar_conteudo(t, escopo, rel):
                          grupo[0]["_linha"], "quantidade")
             controle = sum(o["quantidade"] or 0 for o in grupo
                            if inimigos[o["inimigo_id"]].get("arquetipo")
-                           in ("controller", "support"))
+                           in ARQUETIPOS_CONTROLE_SUPORTE)
             if controle > MAX_CONTROLE_SUPORTE_SIMULTANEOS:
                 rel.erro("NUM-09", "fase_ondas.csv",
                          f"fase {numero} onda {ordem}: {controle} inimigos de "
@@ -449,6 +530,42 @@ def validar_conteudo(t, escopo, rel):
                          f"fases.csv espera {fase['inimigos_total_esperado']}",
                          ondas[0]["_linha"], "quantidade")
 
+    # --- progressao: marcos nas fases de chefao, monotonos, pocao 35%
+    progressao = sorted(t.get("progressao", []),
+                        key=lambda p: p.get("fase") or 0)
+    fases_chefoes = sorted(c["fase"] for c in t["chefoes"]
+                           if c.get("fase") is not None)
+    if [p.get("fase") for p in progressao] != fases_chefoes:
+        rel.erro("TRAV-08", "progressao.csv",
+                 f"marcos devem ser as fases dos {TOTAL_CHEFOES} chefoes "
+                 f"{fases_chefoes}; encontrados "
+                 f"{[p.get('fase') for p in progressao]}")
+    anterior = None
+    for p in progressao:
+        faixa(rel, "progressao.csv", p["_linha"], "dano_mult",
+              p.get("dano_mult"), minimo=1, aviso_acima=4)
+        faixa(rel, "progressao.csv", p["_linha"], "hp_max_heroi",
+              p.get("hp_max_heroi"), minimo=1, aviso_acima=300)
+        faixa(rel, "progressao.csv", p["_linha"], "pocoes_minimas_chefao",
+              p.get("pocoes_minimas_chefao"), minimo=1, aviso_acima=4)
+        if (p.get("hp_max_heroi") is not None
+                and p.get("pocao_cura_menor_hp") is not None
+                and abs(POCAO_MENOR_PCT * p["hp_max_heroi"]
+                        - p["pocao_cura_menor_hp"]) > 1):
+            rel.erro("NUM-11", "progressao.csv",
+                     f"pocao menor ({p['pocao_cura_menor_hp']} HP) nao bate "
+                     f"com 35% do HP maximo ({p['hp_max_heroi']})",
+                     p["_linha"], "pocao_cura_menor_hp")
+        if anterior is not None:
+            for campo in ("dano_mult", "hp_max_heroi"):
+                if (p.get(campo) is not None and anterior.get(campo) is not None
+                        and p[campo] < anterior[campo]):
+                    rel.erro("NUM-11", "progressao.csv",
+                             f"{campo} nao pode cair entre marcos "
+                             f"({anterior[campo]} -> {p[campo]})",
+                             p["_linha"], campo)
+        anterior = p
+
     # --- escopo
     if escopo == "fatia-vertical":
         numeros = sorted(fases)
@@ -460,19 +577,27 @@ def validar_conteudo(t, escopo, rel):
             rel.erro("TRAV-04", "inimigos.csv",
                      f"Estagio 1 deve ter {INIMIGOS_POR_ESTAGIO} inimigos; "
                      f"encontrados {len(estagio1)}")
-        arquetipos = {i.get("arquetipo") for i in estagio1}
-        if arquetipos != ARQUETIPOS:
+        for ordem, inimigo_id in enumerate(INIMIGOS_FATIA_VERTICAL, start=1):
+            inimigo = inimigos.get(inimigo_id)
+            if not inimigo or inimigo.get("fase_introducao") != ordem:
+                rel.erro("TRAV-04", "inimigos.csv",
+                         f"fatia vertical: {inimigo_id} deve estrear na "
+                         f"fase {ordem}")
+        arquetipos = {inimigos[i].get("arquetipo")
+                      for i in INIMIGOS_FATIA_VERTICAL if i in inimigos}
+        if len(arquetipos) != len(INIMIGOS_FATIA_VERTICAL):
             rel.aviso("TRAV-04", "inimigos.csv",
-                      f"arquétipos do Estagio 1 incompletos/duplicados: {sorted(a for a in arquetipos if a)}")
+                      f"arquetipos dos 7 lacaios da fatia nao sao distintos: "
+                      f"{sorted(a for a in arquetipos if a)}")
         guardiao = chefoes.get("guardiao_da_floresta")
         if not guardiao or guardiao.get("fase") != 10:
             rel.erro("TRAV-04", "chefoes.csv",
                      "Guardiao da Floresta deve ser o chefao da fase 10")
-        libras = herois.get("libras")
-        if not libras or libras.get("status") != "completo" \
-                or not libras.get("jogavel_fatia_vertical"):
+        heroi_fatia = herois.get(HEROI_FATIA_VERTICAL)
+        if not heroi_fatia or heroi_fatia.get("status") != "completo" \
+                or not heroi_fatia.get("jogavel_fatia_vertical"):
             rel.erro("TRAV-04", "herois.csv",
-                     "Libras deve estar completo e jogavel na fatia vertical")
+                     "Alaric deve estar completo e jogavel na fatia vertical")
     else:  # completo
         if len(fases) != TOTAL_FASES:
             rel.erro("TRAV-05", "fases.csv",
@@ -519,7 +644,7 @@ def main():
         for nome in ("herois", "inimigos", "chefoes"):
             for linha in tabelas[nome]:
                 cena = linha.get("cena_visual") or linha.get("cena")
-                if cena and not (raiz / cena.removeprefix("res://")).exists():
+                if cena and not (raiz / cena).exists():
                     rel.erro("REF-06", f"{nome}.csv",
                              f"cena referenciada nao existe no projeto: {cena}",
                              linha["_linha"], "cena")

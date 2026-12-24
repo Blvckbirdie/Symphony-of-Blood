@@ -1,5 +1,74 @@
 fase_numero,ordem,arena,inimigo_id,quantidade,ponto_spawn,hp_override,nota
-1,1,clareira_tutorial,lobo_de_raizes,1,,24,primeiro Lobo com vida reduzida (03 fase 1)
-1,2,arena_das_raizes,lobo_de_raizes,2,,,onda 1
-1,3,arena_das_raizes,lobo_de_raizes,3,,,onda 2; maximo 3 ativos
-1,4,arena_das_raizes,ogro_de_lama,1,,,
+1,1,clareira_tutorial,galho_vivo,1,,24,primeiro Galho com vida reduzida (tutorial)
+1,2,arena_das_raizes,galho_vivo,2,,,onda 1
+1,3,arena_das_raizes,galho_vivo,3,,,onda 2; maximo 3 ativos
+2,1,margem_oposta,sapo_gigante_venenoso,1,,,cospe da margem; investida fecha a distancia
+2,2,passarelas,sapo_gigante_venenoso,2,,,alturas diferentes; so um cospe por vez nos primeiros 20s
+2,3,arena_da_margem,galho_vivo,2,,,
+2,3,arena_da_margem,sapo_gigante_venenoso,1,,,
+2,4,arena_da_margem,galho_vivo,3,,,
+3,1,base_da_arvore,galho_vivo,1,,,tutorial do lancador (boneco de raizes nao conta)
+3,2,subida,sapo_gigante_venenoso,1,,,plataforma fixa no topo
+3,3,galho_largo,nevoa_espectral,1,,,estreia isolada
+3,4,copa,nevoa_espectral,1,,,"segunda nevoa da copa; total canonico da fase (8) prevalece sobre a soma dos trechos do 04 b.3, que somava 9"
+3,5,copa,galho_vivo,2,,,
+3,5,copa,nevoa_espectral,1,,,
+3,5,copa,sapo_gigante_venenoso,1,,,
+4,1,entrada_do_pantano,raiz_subterranea,1,,,tutorial: expor com esmagamento
+4,2,ilhas_do_pantano,raiz_subterranea,2,,,raizes em ilhas separadas; maximo 2 prisoes ativas
+4,2,ilhas_do_pantano,sapo_gigante_venenoso,1,,,raizes em ilhas separadas; maximo 2 prisoes ativas
+4,3,arena_da_lama,galho_vivo,3,,,
+4,3,arena_da_lama,raiz_subterranea,1,,,
+4,4,arena_da_lama,nevoa_espectral,2,,,
+4,4,arena_da_lama,raiz_subterranea,1,,,
+5,1,area_do_enxame,inseto_carne,1,,,tutorial: grude/lentidao e dispersao com Slot 1
+5,2,caminho_de_lanternas,inseto_carne,1,,,
+5,2,caminho_de_lanternas,galho_vivo,3,,,
+5,3,caminho_de_lanternas,inseto_carne,1,,,
+5,3,caminho_de_lanternas,sapo_gigante_venenoso,1,,,
+5,4,arena_do_enxame,inseto_carne,1,,,
+5,4,arena_do_enxame,galho_vivo,3,,,
+5,5,arena_do_enxame,nevoa_espectral,2,,,
+5,5,arena_do_enxame,raiz_subterranea,1,,,
+6,1,circulo_externo,espirito_da_arvore_morta,1,,,espirito atras da linha; ensina prioridade
+6,1,circulo_externo,galho_vivo,2,,,espirito atras da linha; ensina prioridade
+6,2,circulo_externo,espirito_da_arvore_morta,1,,,sapos em posicoes opostas
+6,2,circulo_externo,sapo_gigante_venenoso,2,,,sapos em posicoes opostas
+6,3,arena_ritual,espirito_da_arvore_morta,1,,,
+6,3,arena_ritual,galho_vivo,3,,,
+6,4,arena_ritual,nevoa_espectral,2,,,
+6,4,arena_ritual,inseto_carne,1,,,
+7,1,ponte_de_troncos,sapo_gigante_venenoso,2,,,
+7,2,ponte_de_troncos,nevoa_espectral,2,,,em sequencia apos os sapos; trechos seguros marcados
+7,3,arena_do_cascudo,cascudo_apodrecido,1,,,sozinho por 45s
+7,4,arena_do_cascudo,galho_vivo,1,,,entra com o Cascudo ativo (pressao 2+1)
+7,5,arena_do_cascudo,galho_vivo,1,,,entra com o Cascudo e o Galho anterior ativos (pressao 2+1+1)
+7,6,pantano_profundo,cascudo_apodrecido,1,,,sem cura infinita
+7,6,pantano_profundo,espirito_da_arvore_morta,1,,,sem cura infinita
+7,7,pantano_profundo,raiz_subterranea,2,,,
+7,7,pantano_profundo,nevoa_espectral,1,,,
+7,7,pantano_profundo,inseto_carne,1,,,
+8,1,floresta,nevoa_espectral,2,,,encontros separados (tutorial do Ultimate usa bonecos que nao contam)
+8,2,floresta,sapo_gigante_venenoso,2,,,
+8,3,floresta,inseto_carne,1,,,
+8,4,arena_da_cancao,cascudo_apodrecido,1,,,
+8,4,arena_da_cancao,galho_vivo,2,,,
+8,5,arena_da_cancao,espirito_da_arvore_morta,1,,,
+8,5,arena_da_cancao,raiz_subterranea,2,,,
+8,5,arena_da_cancao,nevoa_espectral,1,,,
+8,6,arena_da_cancao,inseto_carne,1,,,
+8,6,arena_da_cancao,galho_vivo,3,,,
+8,7,rota_de_dominio,galho_vivo,2,,,opcional; aura cheia/pocao
+9,1,subida_das_raizes,sapo_gigante_venenoso,2,,,
+9,1,subida_das_raizes,nevoa_espectral,1,,,
+9,2,arena_da_matilha,galho_vivo,3,,,
+9,2,arena_da_matilha,raiz_subterranea,1,,,
+9,3,arena_da_matilha,nevoa_espectral,2,,,
+9,3,arena_da_matilha,inseto_carne,1,,,
+9,4,arena_do_ritual,espirito_da_arvore_morta,1,,,
+9,4,arena_do_ritual,galho_vivo,2,,,
+9,4,arena_do_ritual,sapo_gigante_venenoso,1,,,
+9,5,arena_do_ritual,espirito_da_arvore_morta,1,,,
+9,5,arena_do_ritual,cascudo_apodrecido,1,,,
+9,6,travessia_final,raiz_subterranea,2,,,ilhas; piso quebravel
+1,4,arena_das_raizes,cascudo_apodrecido,1,,,erro plantado

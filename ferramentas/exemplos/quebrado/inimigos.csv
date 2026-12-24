@@ -1,8 +1,46 @@
 id,nome_exibicao,estagio,arquetipo,fase_introducao,status,hp_max,velocidade_ms,alcance_percepcao_m,cooldown_ataque_s,telegrafia_s,aura_recompensa,peso_pressao,cena,nota
-lobo_de_raizes,Lobo de Raízes,1,melee,1,completo,-5,3.4,,1.4,,4,1,res://scenes/enemies/estagio1/lobo_de_raizes.tscn,tutorial fase 1 usa hp_override 24
-corvo_do_pântano,Corvo do Pântano,1,ranged,2,completo,24,3.0,,2.2,,4,1,res://scenes/enemies/estagio1/corvo_do_pantano.tscn,voo curto
-vulto_da_floresta,Vulto da Floresta,1,fast,3,completo,28,7.0,,2.6,,5,1,res://scenes/enemies/estagio1/vulto_da_floresta.tscn,velocidade de rajada; vulneravel 1.2s apos passagem
-sapo_venenoso,Sapo Venenoso,1,explosive,4,completo,20,,,2.0,,4,1,res://scenes/enemies/estagio1/sapo_venenoso.tscn,fonte diz apenas saltos curtos; velocidade a definir
-espirito_da_nevoa,Espírito da Névoa,1,controller,5,completo,40,1.8,,3.5,,6,1,res://scenes/enemies/estagio1/espirito_da_nevoa.tscn,zona de nevoa 5s; lentidao maxima 35%
-druida_corrompido,Druida Corrompido,1,support,6,completo,56,2.2,,4.0,,8,1,res://scenes/enemies/estagio1/druida_corrompido.tscn,cooldown da raiz; cura tem cooldown proprio em ataques.csv
-ogro_de_lama,Ogro de Lama,1,tank,7,completo,110,1.6,,2.8,,8,2,res://scenes/enemies/estagio1/ogro_de_lama.tscn,conta como 2 vagas de pressao (03 fase 7)
+galho_vivo,Galho-Vivo,1,melee,1,completo,-5,3.4,,1.4,,4,1,,golpes rapidos de ramo; estala antes de investir; tutorial fase 1 usa hp_override 24; numeros herdados do papel melee; validar em playtest
+sapo_gigante_venenoso,Sapo-Gigante Venenoso,1,ranged,2,parcial,24,,,2.2,,4,1,,salta e cospe veneno; NAO voa nem bica (comportamento corrigido); velocidade do salto e telegrafia pendentes; numeros herdados do papel ranged; validar em playtest
+nevoa_espectral,Névoa-Espectral,1,fast,3,completo,28,7.0,,2.6,,5,1,,quase invisivel parado; materializa e marca a linha antes da passagem; vulneravel 1.2s apos; velocidade de rajada; numeros herdados do papel fast; validar em playtest
+raiz_subterranea,Raiz-Subterrânea,1,grabber,4,parcial,20,,,2.0,,4,1,,surge do solo e agarra os pes; NAO explode nem deixa poca (comportamento corrigido); esmagamento sobre o monticulo a expoe; velocidade/percepcao/telegrafia pendentes; HP herdado do papel antigo; validar
+inseto_carne,Inseto-Carne,1,swarm,5,parcial,40,1.8,,3.5,,6,1,,enxame pequeno que ataca em grupo e gruda lentificando; NAO e nevoa (comportamento corrigido); HP 40 e pool do enxame; conta 1 vaga de pressao por enxame; numeros herdados do papel controller; validar
+espirito_da_arvore_morta,Espírito da Árvore Morta,1,support,6,parcial,56,2.2,,4.0,,8,1,,alma aprisionada em arvore retorcida; suporte atras dos aliados; cooldown da raiz; cura tem cooldown proprio em ataques.csv; cura x buff aguarda decisao do autor; numeros herdados do papel support; validar
+cascudo_apodrecido,Cascudo Apodrecido,1,tank,7,completo,110,1.6,,2.8,,8,2,,casca grossa; golpe de impacto; conta como 2 vagas de pressao; numeros herdados do papel tank; validar em playtest
+musgo_côrpo,Musgo-Corpo,1,tank,,pendente,130,,,,,,,,estreia nas fases 11-30 (fora da fatia vertical); tanque lento/resistente (ficha); HP 130 calculado hits x HP (PR 13; ~13 hits); fase exata e demais numeros pendentes; arquetipo proposto
+cobra_da_floresta,Cobra da Floresta,1,ambush,,pendente,40,,,,,,,,estreia nas fases 11-30 (fora da fatia vertical); emboscada entre raizes (ficha); HP 40 calculado hits x HP (PR 13; ~4 hits); fase exata e demais numeros pendentes; arquetipo proposto
+ilusao_desfeita,Ilusão Desfeita,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+areia_viva,Areia Viva,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+esqueleto_do_deserto,Esqueleto do Deserto,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+vento_cortante,Vento Cortante,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+escorpiao_gigante,Escorpião Gigante,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+estatua_acordada,Estátua Acordada,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+miragem_falsa,Miragem Falsa,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+serpente_de_areia,Serpente de Areia,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+guardiao_das_ruinas,Guardião das Ruínas,2,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+cavaleiro_de_pedra,Cavaleiro de Pedra,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+fantasma_do_corredor,Fantasma do Corredor,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+servo_amaldicoado,Servo Amaldiçoado,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+gargula_viva,Gárgula Viva,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+sombra_do_castelo,Sombra do Castelo,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+soldado_corrompido,Soldado Corrompido,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+tocha_viva,Tocha Viva,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+escudeiro_de_ferro,Escudeiro de Ferro,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+eco_do_castelo,Eco do Castelo,3,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+diabrete_de_lava,Diabrete de Lava,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+rocha_vulcanica_viva,Rocha Vulcânica Viva,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+demonio_menor,Demônio Menor,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+fumaca_toxica,Fumaça Tóxica,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+criatura_de_lava,Criatura de Lava,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+esqueleto_de_fogo,Esqueleto de Fogo,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+sussurro_do_abismo,Sussurro do Abismo,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+golem_de_cinzas,Golem de Cinzas,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+veu_de_fumaca,Véu de Fumaça,4,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+sombra_primordial,Sombra Primordial,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+corrupcao_viva,Corrupção Viva,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+guardiao_do_nucleo,Guardião do Núcleo,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+espirito_caido,Espírito Caído,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+criatura_do_vazio,Criatura do Vazio,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+demonio_maior,Demônio Maior,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+fragmento_do_mal,Fragmento do Mal,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+alma_torturada,Alma Torturada,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
+criatura_da_ruina,Criatura da Ruína,5,,,pendente,,,,,,,,,so identidade (ficha); arquetipo/fase/numeros pendentes; nao inventar
