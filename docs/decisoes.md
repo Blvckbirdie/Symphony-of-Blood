@@ -109,3 +109,19 @@ America/Sao_Paulo.
   Detalhe em `docs/decisoes-2026-12-24/plataforma-mobile.md` (nome
   histórico do arquivo). Aparelhos de referência Android/iOS e PC de
   referência seguem pendência do autor (em resolução nesta rodada).
+
+## 2026-12-24 (referência de traço — ordem das 20:05 -03)
+
+- **2XKO e Arcane entram como referência de traço** (autor: "tem um jogo
+  de luta do LoL que é interessante também a gente ter como referência
+  no sentido de traços, é bacana. Até mesmo a série na Netflix do LoL").
+  Ao lado do cânone anterior — desenho gótico feito à mão, traço Demon
+  Slayer, dark cartoon/anime, fidelidade total à imagem aprovada — sem
+  substituí-lo. Aproveita-se: leitura de silhueta em luta, impacto,
+  poses-chave e pintura estilizada (2XKO); pintura à mão sobre 2.5D,
+  textura pictórica, iluminação dramática e personagens expressivos
+  (Arcane). **Não** se copia identidade visual/personagens de LoL nem o
+  traço vira cópia: o desenho continua gótico à mão próprio. Detalhe em
+  `referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md` §1
+  (versão 1.1); reflexo no cânone do pacote de prompts do Antigravity.
+  Nenhum GIF já aprovado é refeito por causa da referência.
