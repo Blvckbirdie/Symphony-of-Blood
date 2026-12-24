@@ -1,0 +1,6 @@
+estagio,essencia_media_lacaio,bonus_fase_comum,essencia_chefao,preco_pocao_menor,preco_pocao_maior,replay_fase_pct,replay_chefao_pct
+1,5,40,250,25,55,0.25,0.10
+2,7,60,400,40,90,0.25,0.10
+3,10,85,600,60,135,0.25,0.10
+4,13,115,850,85,190,0.25,0.10
+5,17,150,1200,115,260,0.25,0.10

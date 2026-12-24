@@ -1,0 +1,6 @@
+heroi_id,fase_estreia,condicao,slot3_fase,hp_razao,hp_na_estreia,dano_mult_na_estreia,pocao_menor_na_estreia
+alaric,1,inicio_da_campanha,7,1.00,100,1.00,35
+roderick,31,derrotar_senhor_da_floresta_f30,36,0.95,113,1.27,40
+borin,61,derrotar_sultao_das_areias_f60,66,1.30,199,1.74,70
+morgana,91,derrotar_senhor_do_castelo_f90,96,0.90,174,2.30,61
+calenor,121,derrotar_senhor_do_submundo_f120,126,0.85,195,2.90,68

@@ -47,7 +47,12 @@
   Areias, Senhor do Castelo, Senhor do Submundo; Anjo Caído 130, Besta
   Primordial 140, **Drácula 150 em duas formas**, **Lúcifer 151 em duas
   formas**, humana depois demônio).
-- **PC + mobile** · 60 fps · base 1920×1080 responsiva · arte **gótica
+- **Android, iOS e PC jogáveis** (decisão final do autor 2026-12-24
+  17:44 -03: "O jogo também pode ser jogado no pc"; PC é plataforma de
+  lançamento/jogável, **não** só desenvolvimento/teste) · toque como
+  entrada primária no mobile (gamepad Bluetooth opcional), teclado e
+  gamepad remapeáveis no PC (mouse opcional só em menus) · 60 fps ·
+  base 1920×1080 responsiva com áreas seguras · arte **gótica
   desenhada à mão**, traço Demon Slayer / dark cartoon · fatia vertical =
   **fases 1–10 com Alaric**, com portão do autor antes de escalar.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
@@ -66,7 +71,7 @@
   folha de 12 quadros; proporção travada; hierarquia de 517 GIFs (180
   principais + ~112 chefões + 225 lacaios); GIF é prévia de timing, folha
   transparente é a fonte para o motor. Estado relatado em 2026-12-24:
-  448 GIFs (principais 180/180, chefões 112/112, lacaios 156/225).
+  452 GIFs (principais 180/180, chefões 112/112, lacaios 160/225).
 
 ## O QUE NÃO FAZER (global — vale para todos os prompts)
 
@@ -98,22 +103,37 @@
    prompt que toca o motor. Toda API nova nasce com teste.
 9. **Não mover a trave dos critérios** depois de medir (vale sobretudo
    para o spike mobile): critério escrito antes é o critério julgado.
-10. **Não prometer iOS** nem improvisar segundo RHI/backend sem decisão
-    do autor. Android primeiro; iOS é decisão posterior.
+10. **Android, iOS e PC são as plataformas do jogo** (decisão final
+    do autor 2026-12-24 17:44 -03). Não tratar PC como só bancada de
+    desenvolvimento nem adiar iOS como "decisão posterior": o backend
+    iOS (Metal ou camada de tradução) é confirmado com evidência no
+    bootstrap (Prompt 1) e o spike (Prompt 4) cobre as três
+    plataformas — spike mobile Android+iOS **e** verificação de PC
+    jogável (janela/tela cheia, teclado/gamepad, save, 60 fps), sem
+    uma validar a outra. Mesmo conteúdo/números nas três; diferença
+    só de empacotamento, entrada, janela/tela e otimização. Ver
+    `docs/decisoes-2026-12-24/plataforma-mobile.md`.
+
+## Decisões fechadas sob delegação (2026-12-24) — não são pendências
+
+Grau de sangue, fontes, narrativa (issue 8) e critérios do portão foram
+gerados por delegação expressa do autor e valem como decisão:
+`docs/decisoes-2026-12-24/grau-de-sangue.md` (sangue estilizado pintado,
+escala S0–S4, overlay sobre sprite limpo), `fontes.md` (Grenze Gotisch /
+Alegreya Sans / Alegreya / Inter tabular, OFL-1.1 pt-BR),
+`narrativa-issue8.md` (fusão fragmentos/ritual, Drácula segura a porta,
+Calenor guardiã do selo, Mary/Salem definitivos) e
+`portao-fatia-vertical.md` (critérios objetivos; veredito é do autor).
 
 ## Pendências do autor (listadas sem inventar; placeholder onde indicado)
 
 | # | Pendência | Placeholder / comportamento até decidir | Bloqueia |
 |---|---|---|---|
-| P-A1 | Aparelho Android de referência (modelo, Android, GPU) + piso Vulkan aceitável | Spike (Prompt 4) faz só o bootstrap e para; emulador não valida | Fechar Marco 0 |
-| P-A2 | Grau de sangue/ferida em tela (teto visual do dano localizado) | Mecanismo implementado (região/força/ângulo/ponto) com efeito de impacto mínimo; nenhuma arte de ferida em escala | Produção em escala dos GIFs de dano |
-| P-A3 | Fontes licenciadas (título gótico × leitura) | Fonte placeholder **licenciada** pelo mesmo pipeline de fonte-atlas; troca sem mudar código | Arte final de UI |
-| P-A4 | Propostas narrativas da issue 8 (fragmentos/auras/selo, destino de Drácula, cronologia, papel de Calenor, entrada dos companheiros, Mary/Salem, origem da força de Alaric) | Nenhum diálogo/cena além da fatia é escrito; diálogos 1–10 só com o já existente, remapeado | Diálogos/áudio/cenas além da fatia |
+| P-A1 | Aparelhos de referência Android **e** iOS (modelo, SO, GPU) + PC de referência (GPU/SO) + piso gráfico aceitável | Spike mobile (Prompt 4) faz só o bootstrap e para sem aparelho real; emulador/simulador não valida. Verificação de PC jogável anda em paralelo e não aprova o mobile. Faixa proposta em `docs/decisoes-2026-12-24/plataforma-mobile.md` | Fechar Marco 0 / portão |
 | P-A5 | Fraquezas por aura | **Nenhuma** fraqueza exigida ou premiada; Guardião sem fraqueza a fogo (já corrigido nos dados) | Fichas/HUD se entrar |
 | P-A6 | Entrada/desbloqueio dos heróis 2–5 (fase, acampamento, menu de grupo) | Só Alaric jogável; heróis 2–5 como identidade `pendente` nos dados, sem números inventados, sem seleção jogável | Marco 4 |
 | P-A7 | Mecanismo de progressão/economia que entrega dano/HP (fragmentos, equipamento, nível), bolsa de poções, dificuldades | Razões calculadas entram como dado (`dados/progressao.csv`); mecanismo não é inventado | Marco 3 |
 | P-A8 | Slow-mo/hitstop finais (propostas calibradas: slow-mo 0,8 s a 0,30×; hitstop 35/60/90/140 ms) | Valores propostos como dado editável, calibrados no playtest de feel | Feel final |
-| P-A9 | iOS no lançamento ou Android primeiro | Android primeiro (recomendação registrada) | Marco 5 |
 | P-A10 | Destino de `games/umbra_descent/` e marcos de combo 10/25/50/100 como fonte única | Não reaproveitar sem auditoria; marcos 10/25/50/100 nos dados/HUD | Limpeza |
 
 ## Mapa de caminhos no repo (estado esperado pós-consolidação)
@@ -126,7 +146,7 @@ Pacote 0 — reportar, não procurar substituto por conta própria):
 |---|---|---|
 | `docs/retomada-2026-12-24/01–06-*.md`, `docs/retomada-2026-12-24/lista-passos-conclusao.md` | Análise da retomada, passos até a conclusão | PR #10 |
 | `docs/propostas/fichas-chefoes-100-110-130-140.md` | Fichas dos chefões 100/110/130/140 | PR #11 |
-| `docs/propostas/issue-8-propostas-narrativas.md` | Propostas narrativas (aguardando autor, P-A4) | PR #11 |
+| `docs/propostas/issue-8-propostas-narrativas.md` | Propostas narrativas originais (fechadas sob delegação — ver `docs/decisoes-2026-12-24/narrativa-issue8.md`) | PR #11 |
 | `referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md` | Ficha técnica estética (traço, paleta, animação, UI) | PR #12 |
 | `docs/propostas/calculo-hits-hp.md` | Cálculo hits×HP (HP 850…8.400, progressão) | PR #13 |
 | `andamento/validacao-umbra-descent.md` | Auditoria da demonstração do motor (C-01…C-16) | PR #14 |
@@ -146,7 +166,7 @@ Motor: `Blvckbirdie/umbra25d` — código em `include/umbra/…`, `src/…`,
 ```text
 Pacote 0  Consolidação (Amy/autor) → Prompt 0.2 verificação de entrada
 Marco 0   Prompt 1 bootstrap/inventário → Prompt 2 flipbook 2D
-          → Prompt 3 texto/UI pt-BR → Prompt 4 spike mobile Android
+          → Prompt 3 texto/UI pt-BR → Prompt 4 spike Android+iOS + PC jogável
 Marco 1   Prompt 5 Alaric jogável → Prompt 6 slots/Ultimate/poção/HUD
           → Prompt 7 arena + playtest de feel (ajuste só de números)
 Marco 2   Prompt 8 fases 1–9 → Prompt 9 fase 10 / Guardião
@@ -173,7 +193,7 @@ lê documento velho (elenco antigo, 8 chefões, Godot) e constrói errado.
 - **Entrada:** PRs #10–#17 abertas sem merge; branch da migração CSV
   pronta (`retomada/migracao-csv-issue-4`, título/corpo prontos,
   aprovação expirada); manifesto de animação divergente da contagem real
-  (448 GIFs na conversa compartilhada, zero binários no repo).
+  (452 GIFs na conversa compartilhada, zero binários no repo).
 - **Saída esperada / checklist:**
   1. Revisar e mergear as PRs **#10–#17** (análise, fichas + issue 8,
      ficha estética, hits×HP, validação do motor, especificações, dados
@@ -215,7 +235,7 @@ lê documento velho (elenco antigo, 8 chefões, Godot) e constrói errado.
 ```text
 Blood Song — verificação de entrada (somente leitura, não codifique nada).
 
-Contexto travado: jogo hack and slash 2D gótico, PC + mobile, motor
+Contexto travado: jogo hack and slash 2D gótico jogável em Android, iOS e PC (toque primário no mobile; teclado/gamepad no PC; gamepad Bluetooth opcional no mobile), motor
 Umbra25D (repo Blvckbirdie/umbra25d, C++23, Vulkan 1.3, ECS, física
 120 Hz). Fonte única do projeto: Blvckbirdie/Symphony-of-Blood.
 Cânone: 151 fases/5 estágios, 5 heróis (Alaric von Kreiger, Roderick
@@ -258,7 +278,7 @@ Entregue: relatório de verificação item a item com evidência
 
 ---
 
-# Marco 0 — Extensões do motor (bootstrap, flipbook, texto/UI, spike mobile)
+# Marco 0 — Extensões do motor (bootstrap, flipbook, texto/UI, spike Android+iOS+PC)
 
 Ordem: Prompt 1 (bootstrap comum) → Prompts 2 e 3 (podem andar em
 paralelo; compartilham o quad texturizado — nunca dois caminhos de quad)
@@ -360,7 +380,7 @@ Sem esse relatório aprovado, nenhum prompt seguinte começa.
   região de dano, vértices com `uv_rect`); **`ctest` sem regressão,
   bloqueante: total ≥ 7.625 checks** (ou ≥ piso do Prompt 1) e 0
   falhas; smoke headless antes/depois.
-- **Pendência ligada:** grau de sangue (P-A2) — mecanismo sem presumir
+- **Decisão ligada:** grau de sangue fechado sob delegação (`docs/decisoes-2026-12-24/grau-de-sangue.md`) — mecanismo implementa a escala S0–S4 e o overlay de ferida
   teto visual; nenhuma arte de ferida em escala.
 
 ```text
@@ -379,7 +399,7 @@ dispara; folha de 12 quadros; proporção travada entre quadros do
 mesmo clip; cadência irregular por quadro (duration_ticks em ticks de
 120 Hz, não fps global); GIF é prévia de timing, folha transparente é
 a fonte; runtime nunca decodifica GIF; 60 fps, 1920×1080 responsivo,
-PC + mobile.
+Android, iOS e PC jogáveis; toque primário no mobile, teclado/gamepad no PC.
 
 Implemente somente a menor extensão da especificação:
 a) Dados: atlas PNG (albedo; normal/DRMO/emissive opcionais via
@@ -458,7 +478,7 @@ números de gameplay nem o caminho legado além do teto de vértices.
   medida/quebra/alinhamento, tabela de strings, foco/navegação,
   escala/âncora, persistência); **`ctest` sem regressão ≥ 7.625
   checks**, 0 falhas; smoke headless + capturas das telas de teste.
-- **Pendência ligada:** fontes licenciadas (P-A3) — placeholder
+- **Decisão ligada:** fontes fechadas sob delegação (`docs/decisoes-2026-12-24/fontes.md`: Grenze Gotisch/Alegreya Sans/Alegreya/Inter, OFL-1.1) — sem placeholder
   licenciado pelo mesmo pipeline.
 
 ```text
@@ -546,25 +566,30 @@ lista do fora de escopo e divergências. Não altere cânone nem
 números de gameplay.
 ```
 
-## Prompt 4 — Spike mobile Android (Vulkan + toque)
+## Prompt 4 — Spike Android+iOS + verificação de PC jogável — caminho crítico
 
-- **Objetivo:** provar ou refutar, em aparelho real e com critérios
-  escritos antes, que o Umbra25D roda um recorte mínimo no Android —
-  antes de investir na fatia vertical.
+- **Objetivo:** provar ou refutar, em hardware real e com critérios
+  escritos antes, que o Umbra25D roda um recorte mínimo no Android e
+  no iOS **e** que a build de PC é jogável como produto (janela/tela
+  cheia, teclado/gamepad remapeáveis, save, 60 fps) — antes de
+  investir na fatia vertical. PC verde não valida mobile, e vice-versa.
 - **Entrada:** `docs/umbra25d/especificacoes-motor/03-spike-mobile-android.md`
   (inteiro); recorte mínimo dos Prompts 2–3 (personagem flipbook + HUD
   com texto); **aparelho de referência nomeado pelo autor (P-A1 —
   hoje pendente)**.
-- **Saída esperada:** APK debug reproduzível do recorte + relatório de
-  decisão com números e piso de aparelho recomendado; costuras de
-  plataforma permanentes.
+- **Saída esperada:** APK debug reproduzível do recorte, caminho iOS
+  confirmado com evidência, build de PC jogável verificada + relatório
+  de decisão com números e pisos recomendados (aparelhos e PC);
+  costuras de plataforma permanentes.
 - **Critérios de aceite:** §4 da especificação, sem mover a trave —
   sucesso = todos (instala/abre em paisagem com build reproduzível;
   **60 fps sustentados por 10 min**, P95 ≤ 16,7 ms; **3 toques
   simultâneos** sem perder ação, poção pelo botão próprio, gamepad
   Bluetooth produzindo ações; flipbook 6 vértices/sprite e texto
   acentuado legível; áudio sem cortes; **suspender/retomar 10×** sem
-  crash/tela preta/perda de save; save persiste; relatório entregue).
+  crash/tela preta/perda de save; save persiste; **PC jogável**:
+  janela/tela cheia, teclado e gamepad remapeáveis, alt-tab sem perda
+  de save, 60 fps no PC de referência; relatório entregue).
   Fracasso de qualquer item mata a hipótese, não o projeto: reportar
   para decisão do autor antes da fatia.
 - **Testes:** roteiro repetível do recorte item a item; novos testes no
@@ -572,14 +597,14 @@ números de gameplay.
   diretório injetado); **`ctest` sem regressão no desktop ≥ 7.625
   checks**, 0 falhas; medições sempre com aparelho/resolução/qualidade
   nomeados.
-- **Pendência ligada:** P-A1 (aparelho/piso Vulkan) e P-A9 (iOS). Sem
+- **Pendência ligada:** P-A1 (aparelhos Android+iOS/piso gráfico). Sem
   aparelho real, só o bootstrap e parar.
 
 ```text
-Blood Song — Marco 0, Prompt 4: spike mobile Android do motor
+Blood Song — Marco 0, Prompt 4: spike Android+iOS + PC jogável do motor
 Umbra25D (Blvckbirdie/umbra25d). Spike é experimento com prazo
 fechado e critérios escritos antes: provar ou refutar que um recorte
-mínimo roda no Android. Não implemente gameplay, fases, loja nem iOS.
+mínimo roda no Android e no iOS e que o PC é jogável como produto. Não implemente gameplay, fases nem loja. iOS entra no spike: confirme o backend gráfico iOS (Metal ou camada de tradução) com evidência, sem inventar capacidade do motor. PC entra como plataforma jogável (decisão final do autor 2026-12-24): verifique build de PC fora do ambiente de desenvolvimento, janela redimensionável + tela cheia, teclado e gamepad remapeáveis produzindo as ações semânticas, alt-tab/minimizar sem perder save e 60 fps no PC de referência — sem usar o resultado do PC para declarar o mobile aprovado.
 
 Leia e siga docs/umbra25d/especificacoes-motor/03-spike-mobile-
 android.md no repo Blvckbirdie/Symphony-of-Blood — especificação
@@ -642,11 +667,12 @@ para mapeamento toque→ações, eventos de ciclo de vida e persistência
 em diretório injetado. ctest SEM REGRESSÃO no desktop ao final: total
 ≥7.625 checks (ou ≥ piso do bootstrap), 0 falhas.
 
-Entregue: relatório de decisão (o que funcionou/quebrou, números,
-piso de aparelho recomendado, custo estimado do port completo,
-recomendação seguir/ajustar piso/repensar render), roteiro
-repetível, saída do ctest antes/depois. Não altere cânone, não
-prometa iOS, não escale para fases antes da decisão do autor.
+Entregue: relatório de decisão (o que funcionou/quebrou nas três
+plataformas, números, pisos recomendados de aparelho e de PC, custo
+estimado do port completo, recomendação seguir/ajustar piso/repensar
+render), roteiro repetível, saída do ctest antes/depois. Não altere
+cânone, não prometa iOS além da evidência, não escale para fases
+antes da decisão do autor.
 ```
 
 ---
@@ -654,7 +680,8 @@ prometa iOS, não escale para fases antes da decisão do autor.
 # Marco 1 — Combate jogável (Alaric)
 
 Pré-condição: Marco 0 aceito (flipbook + texto/UI; spike julgado ou
-pendência P-A1 registrada com decisão do autor sobre seguir no PC).
+pendência P-A1 registrada; PC jogável verificado no Prompt 4 não
+substitui o spike mobile).
 Números-base abaixo são os de partida para playtest
 (`docs/retomada-2026-12-24/04-level-qa.md` §b.4 + cálculo hits×HP);
 **a fonte executável é o CSV→JSON** — se CSV e este pacote divergirem,
@@ -687,7 +714,7 @@ reportar a divergência, não escolher um lado em silêncio.
     HUD; **sem decay/anti-spam** (rejeitado pelo cálculo).
   - Dano localizado legível: evento de dano com região/força/ângulo/
     ponto (Prompt 2), efeito de impacto no ponto, números agregados
-    por swing; grau de sangue = placeholder mínimo (P-A2).
+    por swing; grau de sangue = escala S0–S4 decidida em docs/decisoes-2026-12-24/grau-de-sangue.md.
   - Galho-Vivo e Cascudo com o comportamento corrigido da retomada 04
     §b.2 (não só renomeados), telegrafia ≥ 0,45 s (pesado ≥ 0,75 s),
     nenhum número de gameplay hardcoded — tudo do JSON gerado.
@@ -1183,7 +1210,7 @@ prompt.
 - **Objetivo:** a fatia apresentável de ponta a ponta, sem conteúdo
   novo inventado.
 - **Entrada:** telas/UI do Prompt 3; diálogos existentes das fases 1–10
-  (41 chaves a remapear nomes, dependentes da issue 8 — P-A4); plano de
+  (41 chaves a remapear nomes, conforme narrativa fechada em docs/decisoes-2026-12-24/narrativa-issue8.md); plano de
   áudio P0 (tema Estágio 1, Guardião, kit do Alaric, ambientes) — hoje
   **nenhum arquivo de áudio existe**; save do Prompt 6.
 - **Saída esperada:** fluxo completo título → mapa → fases 1–10 →
@@ -1286,7 +1313,7 @@ O próximo passo é o playtest do portão — não escale nada.
 - **Entrada:** fatia fechada (Prompt 10); retomada 04 §c.2–c.6
   (tarefas, perguntas, métricas/limiares, telemetria, critério do
   portão); cálculo hits×HP §10 (telemetria de chefão).
-- **Saída esperada:** build identificada (versão/commit) para PC e, se o
+- **Saída esperada:** builds identificadas (versão/commit) para PC, Android e iOS — as três plataformas jogáveis da fatia; se o
   spike julgou, Android; roteiro da sessão; telemetria por
   jogador×fase; relatório de evidências contra o critério do portão.
   Depois do playtest: ajuste só de números/trecho afetado + reteste.
@@ -1318,7 +1345,7 @@ mínima por luta de chefão).
 
 Faça, nesta ordem:
 1) Build de playtest identificada (versão/commit visível), PC com
-teclado e gamepad e, se o spike mobile julgou sucesso, APK no
+teclado e gamepad no PC, toque no mobile e, se o spike julgou sucesso, APK/TestFlight nos aparelhos e build de PC no
 aparelho de referência. Build reproduzível a partir do relatório
 (comandos exatos).
 2) Telemetria local por jogador × fase, sem dado pessoal e sem
@@ -1444,7 +1471,7 @@ Estágios 2–5 são o Marco 4 — não antecipe.
 - **Objetivo:** conteúdo em escala dos Estágios 2–5: 36 lacaios
   restantes com ficha, chefões das fases 40–140 (incl. humanos 60/90/
   120, Anjo Caído 130, Besta Primordial 140), cenários 3–10, heróis
-  2–5 jogáveis **conforme entrada narrativa aprovada** (issue 8, P-A4;
+  2–5 jogáveis **conforme entrada narrativa decidida** (issue 8 fechada sob delegação;
   desbloqueio P-A6).
 - **Entrada:** pacotes de design por estágio fechados (fichas em
   `docs/propostas/fichas-lacaios-estagios-2-5.md`,
@@ -1504,16 +1531,17 @@ Entregue por estágio: build + como rodar, diff, saída do ctest
 divergências. Não antecipe o estágio seguinte nem os chefões finais.
 ```
 
-## Prompt 14 — Marco 5: Drácula, Lúcifer, port mobile completo e lançamento ⛔ pós-portão
+## Prompt 14 — Marco 5: Drácula, Lúcifer, builds finais Android+iOS+PC e lançamento ⛔ pós-portão
 
 - **Objetivo:** fechar o jogo — Drácula (150) e Lúcifer (151) em duas
-  formas, desfecho conforme proposta aprovada, port mobile completo,
+  formas, desfecho conforme proposta aprovada, builds finais completas
+  nas três plataformas (Android, iOS e PC jogável),
   builds e lançamento.
 - **Entrada:** pacote de design do final fechado (fichas das duas
-  formas, desfecho decidido na issue 8, P-A4); decisão de iOS (P-A9);
+  formas, desfecho da issue 8 fechado sob delegação); lançamento Android+iOS;
   piso de aparelho vigente do spike/port.
 - **Saída esperada:** fases 150–151 completas, builds Windows/Android
-  (e iOS se decidido), QA final e pacote de lançamento.
+  e iOS, QA final e pacote de lançamento nas três plataformas.
 - **Critérios de aceite:** Drácula **7.350 HP** (3.400 + 3.950) e
   Lúcifer **8.400 HP** (3.800 humana + 4.600 demônio), limiar de forma
   0,5, conforme dados promovidos; combo atravessa a transição conforme
@@ -1546,10 +1574,11 @@ reportada.
 
 Implemente: fases 150 e 151 completas (antecâmara, checkpoint,
 preparação, lutas em duas formas com transição conforme o pacote,
-tela de resultados/desfecho aprovado); port mobile completo no piso
-de aparelho declarado (60 fps sustentados, toque multitouch, poção
-em ação própria, gamepad Bluetooth, suspender/retomar sem perda de
-save); builds finais Windows e Android (iOS se decidido) reproduzí-
+tela de resultados/desfecho aprovado); builds finais completas no piso
+declarado (60 fps sustentados; mobile: toque multitouch, poção em ação
+própria, gamepad Bluetooth opcional, suspender/retomar sem perda de
+save; PC: janela/tela cheia, teclado/gamepad remapeáveis, alt-tab sem
+perda de save); builds finais PC/Windows, Android e iOS reproduzí-
 veis a partir do relatório; QA final com passagem completa das 151
 fases registrada.
 
