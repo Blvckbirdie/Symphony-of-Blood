@@ -160,6 +160,11 @@ frente; só decisões criativas/de escopo sobem ao Alexsandro.
 - `dados/` — tabelas CSV canônicas (fonte editável dos números).
 - `ferramentas/` — `csv_para_umbra.py` (CSV → JSON de tuning, testado),
   `validar_pacote.py`, `esquemas.py`, exemplos ok/quebrado e saída gerada.
+- `referencias-design/` — referências visuais e ficha técnica estética
+  (aguardando a do Alexsandro); `agentes-design/` — agentes de design com
+  foco em animação desenho animado/anime; `analise/` — o que falta para o
+  Antigravity; `docs/estrutura-repositorios.md` — este repo é o design, o
+  `umbra25d` é o motor/jogo jogável.
 
 ## Pendências do Alexsandro
 
