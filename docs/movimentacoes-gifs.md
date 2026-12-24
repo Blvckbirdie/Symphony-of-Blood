@@ -65,3 +65,25 @@ Referências públicas do jogo (guias de chefões e descrições de combate): o 
 - Janela de **stagger/atordoamento** do chefe como recompensa de leitura de padrão; telegrafia vermelha dos ataques dos chefões.
 - Pose de vitória/resultado, coleta de item/alma e despertar de arma como animações de progressão.
 Nossa folha já supera em: 4 Slots + Ultimate, golpes direcionais completos, pós-dash/pós-esquiva, dano localizado, combos 200–300 e movimentação singular por herói. Meta registrada: ultrapassar a animação de combate dele, sem copiar movimentos.
+
+## Rodada 2026-12-24 (2) — Morgana, Calenor, Borin, Drácula humano
+- Morgana — golpe de chicote: `../referencias-design/animacao/gifs/morgana-golpe-chicote.gif`
+- Calenor — tiro de arco: `../referencias-design/animacao/gifs/calenor-tiro-arco.gif`
+- Borin — esmagamento de machado: `../referencias-design/animacao/gifs/borin-esmagamento-machado.gif`
+- Drácula (forma humana) — garra/capa: `../referencias-design/animacao/gifs/dracula-humano-garra.gif`
+
+![Morgana chicote](../referencias-design/animacao/gifs/morgana-golpe-chicote.gif)
+![Calenor arco](../referencias-design/animacao/gifs/calenor-tiro-arco.gif)
+![Borin machado](../referencias-design/animacao/gifs/borin-esmagamento-machado.gif)
+![Drácula humano](../referencias-design/animacao/gifs/dracula-humano-garra.gif)
+
+### Pendentes após esta rodada
+Folha total: 20 movimentos × 5 heróis = 100 GIFs + movimentos de chefe de
+Drácula humano/monstro e Lúcifer humano/demônio. Feitos até aqui: Alaric
+andar/correr/pular-double-jump/golpe suave, Roderick golpe de machados,
+Morgana golpe de chicote, Calenor tiro de arco, Borin esmagamento,
+Drácula humano garra. Faltam os demais movimentos de cada herói
+(idle/conversação, dash, dash aéreo, esquiva, neutros completos,
+direcionais, pós-dash/esquiva, aéreos, Slots 1–4, dano, morte, respawn,
+entrada, vitória) e Drácula monstro, Lúcifer humano e Lúcifer demônio,
+a produzir nas próximas rodadas pelo limite de imagens.
