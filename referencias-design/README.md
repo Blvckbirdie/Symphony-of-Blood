@@ -58,3 +58,18 @@ Plano já calculado na reconciliação das fichas
 (heróis 2, lacaios+chefões 3 por estágio, estágio 5 com formas duplas 4,
 cenários 3), começando pela trava de estilo. Concept em grade não substitui
 sprite nem animação — serve de referência aprovada para produzir depois.
+
+## Estado em 2026-12-24 (noite)
+
+- Traço aprovado pelo Alexsandro: Demon Slayer (tinta forte, auras
+  elementais em fitas); Alaric e Lúcifer de cabelo branco (Lúcifer homem),
+  Morgana sem chapéu, espada do Alaric maior e crescendo até +30%.
+- `personagens/`: folhas de referência de todos os personagens +
+  `transparentes/` com 69 PNGs individuais sem fundo (ver README da pasta,
+  incluindo bloqueio de push de binários).
+- `cenarios/cenarios-estagios-1-2.webp`: floresta densa, pântano, deserto
+  de miragem e ruínas (4-por-imagem).
+- `ui/`: `tela-inicial.webp`, `tela-carregamento.webp`,
+  `configuracao-golpes.webp`. Faltam para a próxima rodada: menu de
+  compra/loja, mapas/seleção de fases, construção de runas e tela de
+  controles.
