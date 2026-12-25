@@ -731,8 +731,11 @@ arte aprovada: o veredito visual final é do autor sobre as capturas.
   pouco menor em moldura gótica com imagem do jogador e perfil
   escolhível, movimento por joystick/alavanca analógica (nunca
   setas). Menus e demais telas aprovados pelo autor não são refeitos.
-- **Entrada:** ficha técnica estética §7/§7.1/§7.2; veredito do autor
-  registrado em `andamento/veredito-hud-controles-2026-12-25.md`.
+- **Entrada:** ficha técnica estética §7/§7.1/§7.2/§7.3 (referência
+  visual oficial do autor: Shadow Hunter: Lost Worlds,
+  https://www.taptap.io/br/app/229743, telas a seguir com influência
+  Demon Slayer); veredito do autor registrado em
+  `andamento/veredito-hud-controles-2026-12-25.md`.
 - **Saída esperada:** HUD/controles corrigidos sobre a base técnica,
   capturas antes/depois da tela do jogo em 16:9 e ~19,5:9 para
   aprovação do autor.
@@ -777,6 +780,26 @@ forte Demon Slayer/dark cartoon, pintura e textura pictórica de
 é referência de LAYOUT e ACABAMENTO de HUD de ação mobile (onde cada
 controle mora, tamanho, leitura em combate, textura/realismo dos
 botões), nunca fonte de desenho para copiar.
+
+Adendo de referência do autor (2026-12-25, 16:37 -03 — parte deste
+prompt): as imagens e telas a seguir são as do Shadow Hunter: Lost
+Worlds (https://www.taptap.io/br/app/229743), com influência de
+animação Demon Slayer nos efeitos — ficha estética §7.3. Detalhes
+concretos que refinam este HUD, sem mudar as cinco correções acima
+nem o centro livre: joystick virtual CIRCULAR escuro translúcido no
+canto inferior esquerdo; arco de botões CIRCULARES escuros
+translúcidos com ícones dourados no inferior direito, ataque maior
+que os demais (ícone próprio do Blood Song, sem copiar o desenho da
+referência), pulo/esquiva/Slots 1–4/poção ao redor e contorno
+luminoso marcando estado; retrato+nome+nível no canto superior
+esquerdo com barra de vida e barra secundária fina (aura) na moldura
+gótica; fase/cronômetro no topo central; pausa no canto superior
+direito; combo grande em fonte serifada dourada SEM caixa atrás;
+barras finas vermelhas sobre os inimigos comuns (a barra do chefão
+continua inferior central, com nome e marcas 65%/35%). Paleta de
+acabamento: preto/azul-petróleo/marrom/dourado envelhecido com
+acentos saturados, no traço gótico à mão do Blood Song — referência
+é régua de layout/acabamento, nunca arte para copiar.
 
 Escopo — somente a tela do jogo (HUD + controles), cinco correções:
 a) Textura e realismo no nível da tela de controle do Shadow Hunter:
@@ -838,8 +861,10 @@ do jogo, na mesma cena e resolução, em 16:9 (1920×1080) e ~19,5:9,
 mostrando: HUD completo em combate, joystick em repouso e acionado
 (alavanca deslocada), título da fase no centro no início e a mesma
 cena depois que ele desaparece, moldura gótica com imagem do jogador
-e barra de HP reduzida e realista; nenhum ícone de habilidade no
-centro em nenhuma captura; nenhum controle de setas; contraste
+e barra de HP reduzida e realista, combo serifado dourado sem caixa,
+fase/cronômetro no topo central, pausa superior direita e barras
+finas sobre inimigos; nenhum ícone de habilidade no centro em
+nenhuma captura; nenhum controle de setas; contraste
 ≥ 4,5:1 medido; pseudo-locale sem estourar layout; custo de frame da
 UI medido sem upload tela cheia; ctest SEM REGRESSÃO bloqueante:
 total ≥ 10.987 checks, 0 falhas (8.858 umbra_tests + 2.129
