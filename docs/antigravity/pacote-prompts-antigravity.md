@@ -94,6 +94,19 @@
   controle modelo das imagens (§7.2) e **tempero Demon Slayer** em
   todas as telas. Nada disso autoriza escala antes do portão nem muda
   o Prompt 3.2 do HUD já entregue.
+- **Travessia de salas — vídeo de referência do autor** (2026-12-25,
+  https://www.youtube.com/watch?v=LJub8o--5as; detalhe em
+  `docs/direcao-sistemas-telas-2026-12-25.md` §6.1 e ficha §7.6): a
+  troca entre as 3–4 salas é **contínua pelo limiar arquitetônico**
+  (arco/vão de porta como moldura visual), **sem tela de carregamento
+  nem fade**, com a **sala adjacente pré-carregada**; **HUD,
+  cronômetro e momento do salto/dash preservados** ao cruzar;
+  **indicador "GO" com seta na borda** quando a sala libera;
+  continuidade de arquitetura/paleta entre salas; na sala do chefão o
+  **HUD some para cinemática curta de apresentação** e volta com a
+  barra do chefão. Ressalva: no vídeo não há porta física animada
+  abrindo — a passagem é limiar/borda. Especificação de implementação
+  nos Prompts 8/9 (Marco 2); não muda o Prompt 3.2.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
   frente = investida, baixo = esmagamento. Janela de combo fixa de
   **1,6 s** (decay/anti-spam rejeitado pelo cálculo). **Slots 1–3
@@ -1351,7 +1364,13 @@ contam no total, não dão aura e não matam. Totais: **110 lacaios nas
 fases 1–9** (6+9+8+11+14+13+13+18+18) + Guardião e até 4 Galhos
 invocados na fase 10. Pressão: máx. ativos por fase conforme dado; no
 máx. 2 corpo a corpo atacando ao mesmo tempo nas fases 1–6, 3 nas 7–9;
-no máx. 1 controle/suporte por vez; Cascudo conta 2 vagas.
+no máx. 1 controle/suporte por vez; Cascudo conta 2 vagas. Estrutura
+interna de cada fase: **3–4 salas contínuas** (direção do autor
+2026-12-25) com **travessia pelo limiar sem carregamento nem fade**,
+sala adjacente pré-carregada, HUD/cronômetro/momento preservados,
+indicador "GO" na borda e, na fase 10, cinemática curta de entrada do
+Guardião sem HUD antes da barra do chefão (ficha §7.6; detalhe em
+`docs/direcao-sistemas-telas-2026-12-25.md` §6.1).
 
 ## Prompt 8 — Fases 1–9 completas (ondas, checkpoints, ensino)
 
@@ -1382,6 +1401,13 @@ no máx. 1 controle/suporte por vez; Cascudo conta 2 vagas.
   - Recompensas e desbloqueios conforme o dado (Slot 1 na 5, Slot 2 na
     6, Slot 3 na 7, Ultimate na 8); nenhuma fase comum exige Ultimate,
     farm ou conhecimento externo; duração alvo 3–5 min/fase comum.
+  - **Travessia de salas (ficha §7.6):** cada fase em 3–4 salas;
+    cruzar o limiar (arco/vão) **sem tela de carregamento nem fade**,
+    sala adjacente pré-carregada, HUD/cronômetro visíveis e momento
+    do salto/dash preservado na travessia; indicador "GO" com seta na
+    borda ao liberar a sala, some ao cruzar; continuidade de
+    arquitetura/paleta entre salas. Provado em passagem registrada
+    cruzando ao menos um limiar correndo e um com dash/pulo.
   - 60 fps nas cenas da fatia (desktop; aparelho de referência se o
     spike já julgou); zero bug de bloqueio de progresso, queda infinita
     ou checkpoint inválido em passagem completa registrada.
@@ -1490,6 +1516,13 @@ telemetria, lista de placeholders e divergências. Guardião/fase 10
   - Checkpoint imediatamente antes da arena (cura, poções repostas até
     o mínimo de 2, preparação de slots); recompensa e tela de
     resultados conforme o dado; duração alvo da fase 120–210 s.
+  - **Entrada na arena pelo limiar (ficha §7.6):** da antecâmara para
+    a sala do Guardião **sem tela de carregamento nem fade**, sala
+    pré-carregada; ao cruzar, **HUD some para cinemática curta de
+    apresentação** do Guardião e volta com a barra do chefão;
+    cronômetro/momento preservados na travessia. Cinemática é
+    apresentação, não loading; duração/skip conforme dado/design do
+    Marco 2, registrados no relatório.
   - Telemetria da luta: duração, hits contados, maior combo, uptime,
     Ultimates usados, mortes por ataque, invocações enfrentadas.
 - **Testes:** testes automatizados de limiares/invocação/janelas a
