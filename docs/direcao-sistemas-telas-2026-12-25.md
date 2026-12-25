@@ -245,3 +245,25 @@ limpa, retorno, skip da cinemática, salas na fatia) nos Prompts 8/9.
 As cinco correções do HUD, o critério visual §7.1–§7.6, as referências
 Shadow Hunter com tempero Demon Slayer e o piso de ctest de 10.987
 checks continuam valendo.
+
+## 10. Veredito visual do 3.2 e Prompt 3.3 de aproximação (2026-12-25, 18:06 -03)
+
+O autor avaliou as capturas do Prompt 3.2 e reprovou o visual por
+distância da referência: o design e a animação têm que ser mais
+próximos dos links do Shadow Hunter que ele mostrou (§7.3/§7.4/§7.6 da
+ficha estética) — muito distante ainda. Registro normativo na ficha
+§7.7. Consequências:
+
+- HUD/controles e as seis telas novas entram em passe de aproximação
+  (Prompt 3.3); menus aprovados no 3.1 não se refazem sem ordem nova.
+- A estrutura técnica do 3.2 segue válida; PRs #17/#18 do umbra25d não
+  mergeiam como arte aprovada e servem de base empilhada do 3.3, com
+  piso de ctest de 17.359 checks.
+- O 3.3 ataca a distância de forma concreta: personagens grandes e
+  característicos com retratos dedicados dos 5 heróis e anel vazado;
+  HUD/controles no acabamento da referência; cenário em camadas com
+  arco gótico pintado e GO em chamas; animação como critério, provada
+  em sequência de capturas ou GIF/vídeo curto.
+- Só depois do novo veredito visual do autor as PRs mergeiam como base
+  e a sequência segue ao Prompt 4 (spike mobile). Nada aqui fecha
+  economia, PvP ou sistemas completos, que seguem pós-portão.
