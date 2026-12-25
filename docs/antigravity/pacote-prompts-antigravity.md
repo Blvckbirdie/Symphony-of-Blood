@@ -55,6 +55,15 @@
   base 1920×1080 responsiva com áreas seguras · arte **gótica
   desenhada à mão**, traço Demon Slayer / dark cartoon · fatia vertical =
   **fases 1–10 com Alaric**, com portão do autor antes de escalar.
+- **Critério visual de todas as superfícies** (autor, 2026-12-25, ao
+  reprovar o menu do Prompt 3): menus, HUD, configuração, edição de
+  habilidade/slots, loja, diálogos, morte/vitória e botões de toque
+  seguem a **mesma amostra de traços dos personagens** (gótico à mão,
+  Demon Slayer/dark cartoon, 2XKO/Arcane), com moldura desenhada à
+  mão, textura pictórica visível, definição de contorno e contraste
+  texto/fundo **≥ 4,5:1**; proibido painel quadrado chapado sem
+  textura. Placeholder técnico **não é arte aprovada**; aprovação
+  visual é do autor, por captura. Detalhe: ficha estética §7.1.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
   frente = investida, baixo = esmagamento. Janela de combo fixa de
   **1,6 s** (decay/anti-spam rejeitado pelo cálculo). **Slots 1–3
@@ -98,7 +107,7 @@
 7. **Não alterar cânone nem números de gameplay** para "fazer caber".
    Número errado ou ausente = reportar com arquivo:linha.
 8. **Não regredir o motor**: `ctest` sem regressão é bloqueante — total
-   de checks **≥ 10.097** (ou ≥ total real registrado no bootstrap, se
+   de checks **≥ 10.987** (piso após o Prompt 3 mergeado; ou ≥ total real registrado, se
    divergir com explicação; o piso só pode subir) e 0 falhas, em todo
    prompt que toca o motor. Toda API nova nasce com teste.
 9. **Não mover a trave dos critérios** depois de medir (vale sobretudo
@@ -592,6 +601,112 @@ Entregue: diff, saída do ctest (total antes/depois), capturas
 headless das telas acentuadas, números de custo de frame da UI,
 lista do fora de escopo e divergências. Não altere cânone nem
 números de gameplay.
+```
+
+## Prompt 3.1 — Passe de arte de UI (correção visual do Prompt 3)
+
+- **Objetivo:** corrigir o visual reprovado pelo autor no Prompt 3
+  (menu quadrado, sem textura/definição/contraste) sobre a base
+  técnica aprovada e mergeada (PR #15 do umbra25d), aplicando o
+  critério visual de todas as superfícies (ficha estética §7.1).
+- **Entrada:** ficha técnica estética §1/§7/§7.1; pilares de design;
+  `andamento/validacao-prompt3-texto-ui.md` (veredito técnico × visual).
+- **Saída esperada:** atlas de UI desenhado no traço do jogo e todas
+  as telas/HUD no critério, mais estrutura visual de edição de
+  habilidade e loja; capturas antes/depois para aprovação do autor.
+- **Critérios de aceite:** contraste texto/fundo ≥ 4,5:1 medido por
+  tela; nenhum painel quadrado chapado sem textura; estados de botão
+  distinguíveis; pseudo-locale intacto; custo de UI sem upload tela
+  cheia; **aprovação visual final é do autor** sobre as capturas.
+- **Testes:** `ctest` sem regressão **≥ 10.987 checks**, 0 falhas.
+
+```text
+Blood Song — Marco 0, Prompt 3.1: passe de arte de UI sobre a base
+técnica do Prompt 3 (Umbra25D, Blvckbirdie/umbra25d). Não implemente
+gameplay, não refaça a base técnica e não altere números de combate.
+
+Contexto e veredito que motiva este prompt: o Prompt 3 foi APROVADO
+na técnica e mergeado (PR #15 do umbra25d) — texto/UI/localização
+pt-BR em quads GPU pelo caminho do flipbook, overlay CPU eliminado,
+ctest 10.987 checks, 0 falhas. O VISUAL do menu foi REPROVADO pelo
+autor, nas palavras dele: "o menu está com um design muito quadrado,
+não tem textura, não tem definição, não tem contraste, não está da
+forma que eu quero. Ele precisa seguir essa amostra de traços em
+tudo: não só nos bonecos, não só no design dos personagens, mas
+também dos menus, das telas de configuração, das telas de edição de
+habilidade, da loja. Todo tipo de design que envolve o jogo precisa
+passar por esse critério, ele tem que ser aprovado nesse critério."
+Placeholder técnico NÃO é arte aprovada. A aprovação visual é do
+autor, por captura — nenhuma tela deste prompt é "arte final" sem o
+veredito dele.
+
+Leia antes: referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md
+§1 (2XKO/Arcane), §7 e §7.1 (critério visual de todas as superfícies)
+e docs/pilares-design.md no repo Blvckbirdie/Symphony-of-Blood; e
+andamento/validacao-prompt3-texto-ui.md (veredito técnico × visual).
+
+Critério visual obrigatório (vale para TODA superfície do jogo):
+- Mesma amostra de traços dos personagens: desenho gótico feito à
+  mão, tinta forte Demon Slayer/dark cartoon, pintura estilizada e
+  textura pictórica de 2XKO/Arcane sobre o gótico próprio — sem
+  copiar identidade, personagem, figurino ou paleta-assinatura de LoL.
+- Moldura desenhada à mão: ferro retorcido, pergaminho escuro,
+  cantos e bordas irregulares pintados; proibido painel quadrado
+  chapado, retângulo limpo de aplicativo e cor chapada sem textura.
+- Textura visível em tamanho real: pincelada/grão pictórico no
+  painel, no botão e no ícone; definição de contorno de nanquim,
+  sem borrão de upscale nem brilho plástico/vetorial.
+- Contraste: texto legível sobre qualquer fundo da tela, razão de
+  contraste texto/fundo ≥ 4,5:1 medida e reportada por tela;
+  contorno escuro em texto sobre o jogo; foco visível pela cor da
+  aura do herói + mudança de forma/luz (nunca só cor).
+- Estados distinguíveis: normal, foco, pressionado e desabilitado
+  diferentes em luz/textura/forma, legíveis em 1920×1080 e em
+  ~19,5:9 mobile, texto ≥ 20 px em 1080p, toque ≥ 64×64 px.
+
+Escopo deste passe (arte sobre a base existente, mesmo atlas/quad):
+a) Novo atlas de UI desenhado no traço do jogo substituindo o
+placeholder atual (assets/ui/ui_atlas.png 256×128): painéis e
+molduras 9-slice pintados, botões nos 4 estados, barras de
+vida/aura/chefão com textura, ícones pintados de Slots 1–4, poção,
+combo e toque (direcional, ataque, pulo, esquiva, slots, poção).
+b) Aplicar em todas as telas existentes: menu principal, pausa,
+opções/configuração, mapa/seleção, morte, vitória, caixa de
+diálogo e HUD da fatia (retrato, vida, aura, combo 10/25/50/100,
+Slots 1–4 com véu de recarga, barra do chefão 65%/35%, poções).
+c) Estrutura visual (sem gameplay nem economia) das telas que ainda
+não existem: edição de habilidade/preparação de slots e loja —
+layout, molduras, ícones e estados no mesmo traço, strings só por
+chave de localização (novas chaves no CSV, sem texto em imagem),
+para o autor aprovar a linguagem visual antes da implementação.
+d) Cor de destaque = aura do herói selecionado em foco, seleção e
+detalhes; fundo de menu com pintura/atmosfera gótica (não chapado),
+sem esconder texto nem competir com o foco.
+
+Restrições técnicas (não regredir o Prompt 3): tudo pelo mesmo quad
+texturizado do flipbook (uv_rect, vk_sprite25d, agrupamento por
+atlas); proibido voltar ao overlay RGBA8 tela cheia em CPU (custo
+de UI continua ~0,02 ms P50 e 0 B de upload tela cheia/frame, medido
+antes/depois na mesma cena); localização por chave e pseudo-locale
+intactos; navegação teclado/gamepad/toque, âncoras seguras ≥ 48 px,
+toque ≥ 64 px configurável e persistido (Save v2) intactos; fonte
+5×7 continua só em debug/editor; atlas ≤ 2048×2048.
+
+Aceite (todos, com evidência): capturas headless ANTES/DEPOIS, na
+mesma cena e resolução, de menu principal, pausa, opções, edição de
+habilidade, loja (estrutura), diálogo, morte, vitória e HUD em
+16:9 e ~19,5:9; contraste texto/fundo medido ≥ 4,5:1 por tela;
+nenhum painel quadrado chapado sem textura nas capturas; estados de
+botão distinguíveis nas capturas; pseudo-locale sem estourar layout
+com a arte nova; custo de frame da UI medido sem upload tela cheia;
+ctest SEM REGRESSÃO bloqueante: total ≥ 10.987 checks, 0 falhas
+(8.858 umbra_tests + 2.129 umbra_descent_tests), com testes novos
+para regiões/estados do atlas novo se o formato mudar.
+
+Entregue: diff, capturas antes/depois lado a lado, tabela de
+contraste por tela, saída do ctest (total antes/depois), custo de
+UI antes/depois e lista do que continua placeholder. Não declare
+arte aprovada: o veredito visual final é do autor sobre as capturas.
 ```
 
 ## Prompt 4 — Spike Android+iOS + verificação de PC jogável — caminho crítico
