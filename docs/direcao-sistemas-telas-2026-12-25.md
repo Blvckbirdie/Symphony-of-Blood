@@ -186,7 +186,9 @@ mecânica que as salas 3–4 ganham:
   Umbra25D (memória/atlas), regra de retorno à sala anterior, duração e
   skip da cinemática do chefão e costura de câmera/parallax no limiar —
   fechar no design do Marco 2 e provar na fatia (fases 1–9 e Guardião na
-  10), sem mudar números nem o Prompt 3.2.
+  10), sem mudar números. O Prompt 3.2 entrega a estrutura visual do
+  limiar/GO/cinemática e a prova estrutural mínima da travessia
+  (determinação do autor, §9); a implementação completa fica aqui.
 
 ### 7. Controle — o modelo é o das imagens
 
@@ -218,4 +220,28 @@ mecânica que as salas 3–4 ganham:
 | Seleção de personagem | Regra de desbloqueio dos heróis 2–5 | Pendência já registrada |
 
 Nada desta lista bloqueia o Marco 0 (Prompts 3.2/4) nem autoriza
-implementação: são sistemas de escala, atrás do portão da fatia vertical.
+implementação completa: são sistemas de escala, atrás do portão da fatia
+vertical. O que o Prompt 3.2 entrega deles é só a estrutura visual e de
+dados para aprovação do autor (§9).
+
+## 9. Determinação do autor: o 3.2 é para as seis propostas (2026-12-25, 17:24 -03)
+
+Nas palavras do autor: "3.2 ele tem que ser para as seis novas propostas
+que nós colocamos aqui agora." O Prompt 3.2, que era só o passe de arte
+do HUD/controles, passa a abranger também as seis propostas desta
+sequência de referências: (1) seleção de personagem; (2) equipamentos
+em 6 peças; (3) moedas e loja mística; (4) PvP; (5) runas/órbita;
+(6) salas contínuas com travessia por limiar/porta, GO e cinemática do
+chefão.
+
+Escopo honesto de Marco 0, registrado no prompt revisado: estrutura
+visual e de dados das telas/sistemas novos (esquemas versionados,
+estados, persistência das escolhas, exemplos marcados [A DETALHAR])
+para aprovação do autor por captura, sem implementar economia, PvP ou
+sistemas completos nem gameplay fora da fatia; travessia como estrutura
+visual do limiar/GO/cinemática mais prova estrutural mínima onde couber,
+com a implementação completa (pré-carregamento, câmera/parallax, sala
+limpa, retorno, skip da cinemática, salas na fatia) nos Prompts 8/9.
+As cinco correções do HUD, o critério visual §7.1–§7.6, as referências
+Shadow Hunter com tempero Demon Slayer e o piso de ctest de 10.987
+checks continuam valendo.

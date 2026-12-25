@@ -92,8 +92,12 @@
   próxima sala e cenário contextualizado com a fase (fatia 1–10 mantém
   ensino/encontros/números; estrutura interna detalhada no Marco 2);
   controle modelo das imagens (§7.2) e **tempero Demon Slayer** em
-  todas as telas. Nada disso autoriza escala antes do portão nem muda
-  o Prompt 3.2 do HUD já entregue.
+  todas as telas. Nada disso autoriza escala antes do portão. Por determinação do
+  autor em 2026-12-25, 17:24 -03 ("3.2 ele tem que ser para as seis
+  novas propostas que nós colocamos aqui agora"), o Prompt 3.2 passa
+  a entregar essas seis propostas como estrutura visual e de dados
+  para aprovação por captura, junto do HUD/controles — sem economia,
+  PvP ou sistemas completos, que seguem pós-portão.
 - **Travessia de salas — vídeo de referência do autor** (2026-12-25,
   https://www.youtube.com/watch?v=LJub8o--5as; detalhe em
   `docs/direcao-sistemas-telas-2026-12-25.md` §6.1 e ficha §7.6): a
@@ -106,7 +110,8 @@
   **HUD some para cinemática curta de apresentação** e volta com a
   barra do chefão. Ressalva: no vídeo não há porta física animada
   abrindo — a passagem é limiar/borda. Especificação de implementação
-  nos Prompts 8/9 (Marco 2); não muda o Prompt 3.2.
+  nos Prompts 8/9 (Marco 2); o Prompt 3.2 entrega a estrutura visual
+  do limiar/GO/cinemática e a prova estrutural mínima da travessia.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
   frente = investida, baixo = esmagamento. Janela de combo fixa de
   **1,6 s** (decay/anti-spam rejeitado pelo cálculo). **Slots 1–3
@@ -219,7 +224,7 @@ Motor: `Blvckbirdie/umbra25d` — código em `include/umbra/…`, `src/…`,
 Pacote 0  Consolidação (Amy/autor) → Prompt 0.2 verificação de entrada
 Marco 0   Prompt 1 bootstrap/inventário → Prompt 2 flipbook 2D
           → Prompt 3 texto/UI pt-BR → Prompt 3.1 arte de UI
-          → Prompt 3.2 HUD/controles da tela do jogo
+          → Prompt 3.2 HUD/controles + seis propostas (estrutura visual/dados)
           → Prompt 4 spike Android+iOS + PC jogável
 Marco 1   Prompt 5 Alaric jogável → Prompt 6 slots/Ultimate/poção/HUD
           → Prompt 7 arena + playtest de feel (ajuste só de números)
@@ -754,35 +759,51 @@ UI antes/depois e lista do que continua placeholder. Não declare
 arte aprovada: o veredito visual final é do autor sobre as capturas.
 ```
 
-## Prompt 3.2 — Passe de arte do HUD e dos controles da tela do jogo
+## Prompt 3.2 — HUD/controles da tela do jogo + seis propostas novas (estrutura visual e de dados)
 
-- **Objetivo:** corrigir só a tela do jogo (HUD/controles) reprovada
-  pelo autor em 2026-12-25 — textura/realismo no nível da tela de
-  controle do Shadow Hunter, centro livre de habilidades, título da
-  fase no centro no início que desaparece, HP/sangue realista e um
-  pouco menor em moldura gótica com imagem do jogador e perfil
-  escolhível, movimento por joystick/alavanca analógica (nunca
-  setas). Menus e demais telas aprovados pelo autor não são refeitos.
-- **Entrada:** ficha técnica estética §7/§7.1/§7.2/§7.3 (referência
-  visual oficial do autor: Shadow Hunter: Lost Worlds,
-  https://www.taptap.io/br/app/229743, telas a seguir com influência
-  Demon Slayer); veredito do autor registrado em
-  `andamento/veredito-hud-controles-2026-12-25.md`.
-- **Saída esperada:** HUD/controles corrigidos sobre a base técnica,
-  capturas antes/depois da tela do jogo em 16:9 e ~19,5:9 para
-  aprovação do autor.
+- **Objetivo:** por determinação do autor (2026-12-25, 17:24 -03:
+  "3.2 ele tem que ser para as seis novas propostas que nós colocamos
+  aqui agora"), o 3.2 entrega, junto da correção do HUD/controles
+  reprovados (textura/realismo tipo Shadow Hunter, centro livre,
+  título da fase que desaparece, HP realista em moldura gótica com
+  perfil escolhível, joystick analógico), a **estrutura visual e de
+  dados** das seis propostas: (1) seleção de personagem com heróis
+  bem característicos; (2) equipamentos em 6 peças com melhoria por
+  matéria-prima; (3) moedas/lojas — ouro, matéria-prima e moeda da
+  loja mística, sem pay-to-win; (4) PvP como estrutura visual;
+  (5) runas/órbita nos três focos; (6) salas 3–4 contínuas com
+  travessia por limiar/porta, GO e cinemática do chefão (estrutura
+  visual + prova estrutural mínima; implementação completa nos
+  Prompts 8/9). Menus e demais telas aprovados não são refeitos.
+- **Entrada:** ficha técnica estética §7–§7.6;
+  `docs/direcao-sistemas-telas-2026-12-25.md`; referências oficiais
+  Shadow Hunter (TapTap 229743 e 240027) e vídeo de travessia
+  (https://www.youtube.com/watch?v=LJub8o--5as), com tempero Demon
+  Slayer e sem copiar arte/layout-assinatura.
+- **Saída esperada:** HUD/controles corrigidos + telas/estruturas das
+  seis propostas sobre a base técnica, esquemas de dados versionados
+  com exemplos marcados [A DETALHAR], capturas antes/depois e das
+  telas novas em 16:9 e ~19,5:9 para aprovação do autor.
 - **Critérios de aceite:** nenhum ícone de habilidade no centro;
-  nenhum controle de setas; joystick analógico com zona morta,
-  magnitude e retorno ao centro testados; título da fase aparece e
-  desaparece sem bloquear entrada; contraste ≥ 4,5:1; custo de UI
-  sem upload tela cheia; **aprovação visual final é do autor**.
+  nenhum controle de setas; joystick analógico testado; título da
+  fase aparece e desaparece; seis propostas capturadas e navegáveis;
+  nenhum valor inventado como cânone nem efeito em combate/economia;
+  travessia sem loading/fade na prova estrutural ou fronteira
+  explícita para os Prompts 8/9; contraste ≥ 4,5:1 por tela; custo de
+  UI sem upload tela cheia; **aprovação visual final é do autor**.
 - **Testes:** `ctest` sem regressão **≥ 10.987 checks**, 0 falhas.
 
 ```text
-Blood Song — Marco 0, Prompt 3.2: passe de arte do HUD e dos controles
-da tela do jogo sobre a base técnica dos Prompts 3 e 3.1 (Umbra25D,
-Blvckbirdie/umbra25d). Não implemente gameplay, não refaça a base
-técnica, não altere números de combate e NÃO refaça as demais telas.
+Blood Song — Marco 0, Prompt 3.2: passe de arte do HUD/controles da
+tela do jogo E estrutura visual e de dados das seis propostas novas do
+autor, sobre a base técnica dos Prompts 3 e 3.1 (Umbra25D,
+Blvckbirdie/umbra25d). Não implemente gameplay completo, economia
+completa nem PvP jogável; não refaça a base técnica, não altere
+números de combate e NÃO refaça nem regrida as telas já aprovadas
+pelo autor. As telas/sistemas novos entram como ESTRUTURA para
+aprovação visual do autor por captura, com dados de exemplo marcados
+como teste/[A DETALHAR] — nenhum nome, preço, valor ou regra fina
+inventado aqui vira cânone.
 
 Contexto e veredito que motiva este prompt: o autor avaliou as telas
 do passe de arte de UI e aprovou menus e demais telas — nas palavras
@@ -802,8 +823,25 @@ Placeholder técnico NÃO é arte aprovada. A aprovação visual é do
 autor, por captura — nenhuma tela deste prompt é "arte final" sem o
 veredito dele.
 
+Determinação do autor (2026-12-25, 17:24 -03): "3.2 ele tem que ser
+para as seis novas propostas que nós colocamos aqui agora." Ou seja,
+este prompt deixa de ser só o HUD/controles e passa a entregar,
+junto dele, as seis propostas colocadas na sequência de referências:
+(1) seleção de personagem na régua da referência, personagens bem
+característicos; (2) equipamentos em 6 peças com melhoria por
+matéria-prima; (3) moedas e lojas — ouro, matéria-prima e moeda da
+loja mística de artefatos, sem pay-to-win; (4) PvP como modo previsto
+(estrutura visual); (5) runas/órbita nos três focos; (6) fases com
+3–4 salas contínuas sem carregamento, travessia por limiar/porta,
+indicador GO e cinemática de entrada do chefão. Escopo honesto de
+Marco 0: estrutura visual e de dados das telas/sistemas novos para o
+autor aprovar a linguagem antes da implementação completa; economia,
+PvP e sistemas completos ficam para os marcos próprios, pós-portão.
+
 Leia antes: referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md
-§7, §7.1 e §7.2 (regras do HUD e dos controles) no repo
+§7 a §7.6 (critério visual, HUD/controles, referências oficiais,
+sistemas/telas e travessia de salas) e
+docs/direcao-sistemas-telas-2026-12-25.md no repo
 Blvckbirdie/Symphony-of-Blood; e o critério visual geral: mesma
 amostra de traços dos personagens — desenho gótico feito à mão, tinta
 forte Demon Slayer/dark cartoon, pintura e textura pictórica de
@@ -852,7 +890,7 @@ largura/nome/leitura, não a posição). Ressalva: nenhuma captura da
 referência mostra mapa de mundo/fases — a progressão dela é em
 câmaras/estágios numerados; não invente mapa visual a partir dela.
 
-Escopo — somente a tela do jogo (HUD + controles), cinco correções:
+Escopo A — tela do jogo (HUD + controles), as cinco correções do autor:
 a) Textura e realismo no nível da tela de controle do Shadow Hunter:
    botões de ação, joystick, barras e molduras pintados com textura
    pictórica visível, volume/luz e contorno definido no traço do
@@ -888,13 +926,86 @@ e) Movimento por joystick/alavanca analógica simulada: substituir o
    gamepad continuam produzindo as mesmas ações e o joystick não
    aparece sem toque.
 
+Escopo B — as seis propostas novas: estrutura visual e de dados para
+aprovação do autor por captura. Todas no mesmo traço/critério §7.1,
+com tempero Demon Slayer (aura em chamas na cor do herói, cortes em
+fitas/arcos, sangue estilizado localizado, poses dramáticas), sem
+copiar arte, ícones ou layout-assinatura das referências. Navegação
+completa por teclado/gamepad/toque, texto só por chave de
+localização, estados distinguíveis por luz/textura/forma (nunca só
+cor) e dados de exemplo explicitamente marcados como teste. Onde o
+design ainda não fechou (nomes/fontes/preços de moedas, atributos/
+raridades/teto de melhoria, catálogo da loja mística, formato do
+PvP, pontos/valores/respec de runas), entregue o ENCAIXE — esquema de
+dados versionado, estados da tela e persistência da escolha — com
+valores de exemplo zerados ou marcados [A DETALHAR], nunca como
+cânone nem afetando números de combate/hits×HP:
+1) Seleção de personagem: lista de retratos emoldurados dos 5 heróis
+   (Alaric, Roderick, Morgana, Calenor, Borin), herói grande em
+   destaque central em pose característica — silhueta, aura na cor
+   do herói, arma e pose reconhecíveis de imediato —, atributos e
+   ícones de habilidade ao lado a partir dos dados existentes
+   (proposta calculada continua marcada como proposta), estado
+   bloqueado × liberado e aura em chamas atrás do destaque. Não
+   invente regra de desbloqueio: use o estado que os dados já
+   registram. A escolha do herói persiste na estrutura de
+   dados/config existente.
+2) Equipamentos em 6 peças: herói cercado pelos slots capacete,
+   armadura do tórax, botas, anéis, colares e espada/arma do herói;
+   grade de itens em células emolduradas com raridade por
+   luz/textura; equipar/desequipar como estado local da estrutura;
+   ação de melhoria da peça com custo em matéria-prima exibido como
+   dado de exemplo [A DETALHAR], sem aplicar atributo nem mudar
+   número de combate. Esquema de dados do item (id, slot, raridade,
+   nível de melhoria) versionado e validado por teste.
+3) Moedas e lojas: barra superior com ouro, matéria-prima e moeda
+   da loja mística (ícones pintados próprios + saldo de exemplo);
+   loja mística como tela separada de artefatos — grade em molduras
+   góticas, preço e saldo legíveis, estado comprável × sem saldo ×
+   bloqueado. Sem transação real, sem fonte/preço de cânone e sem
+   pay-to-win: é a estrutura visual e o esquema de carteira/saldos
+   para o autor aprovar; economia completa é design pós-portão.
+4) PvP (estrutura visual): tela de versus/arena com os dois heróis
+   grandes separados, retratos em moldura com nome/nível/poder de
+   exemplo, lista de oponentes e ranking como dados de teste, auras
+   em chamas opostas na apresentação. Sem rede, sem pareamento, sem
+   combate PvP e sem recompensa: formato/balanceamento são marco
+   próprio pós-portão; aqui só a linguagem visual aprovável.
+5) Runas/órbita nos três focos: órbita/árvore de nós pintados
+   ligados por linhas de tinta, painel de detalhe do nó em foco e
+   os três focos do autor — ATAQUE (escolher entre dano PvP, dano ao
+   chefão ou ataque básico), DEFESA (defesa/resistência ou outro
+   tipo de runa de defesa) e DROP (item drop rate ou sorte) — com
+   foco total num dos três permitido e comunicado na tela.
+   Selecionar foco/nó é estado local persistível da estrutura, sem
+   aplicar valor: pontos/valores/respec são [A DETALHAR].
+6) Salas contínuas e travessia (estrutura visual + prova estrutural
+   mínima): estrutura visual do limiar (arco/vão de porta como
+   moldura gótica desenhada à mão), do indicador "GO" com seta na
+   borda ao liberar a sala e da cinemática de entrada do chefão
+   (HUD some na apresentação e volta com a barra do chefão inferior
+   central 65%/35%); esquema de dados da fase em 3–4 salas
+   (grafo de salas, limiares, sala do chefão) e, onde a cena de
+   teste existente permitir sem quebrar a sequência, prova
+   estrutural mínima em headless: cruzar o limiar troca a sala ativa
+   SEM loading nem fade, preservando HUD, cronômetro e momento
+   (velocidade/direção) do personagem, e o GO some ao cruzar. A
+   implementação completa da travessia — pré-carregamento da sala
+   adjacente, costura de câmera/parallax, regra de sala limpa,
+   retorno de sala, duração/skip da cinemática e as salas dentro da
+   fatia 1–10 — pertence aos Prompts 8/9 (Marco 2) e NÃO é prometida
+   aqui; registre no relatório exatamente onde essa fronteira ficou.
+   Ressalva da referência: no vídeo não há porta física animada
+   abrindo; a "porta" é limiar/moldura que se cruza sem parar.
+
 Manter do HUD já aprovado/especificado: contador de combo pintado
 (marcos 10/25/50/100, some após a janela de combo), barra do chefão
 inferior central com nome e marcas de fase 65%/35%, indicador de
 poções junto ao retrato, cor de destaque = aura do herói, âncoras
 seguras ≥ 48 px, paisagem obrigatória no mobile, texto ≥ 20 px em
 1080p. As demais telas aprovadas pelo autor (menus e restantes) NÃO
-são refeitas nem regredidas neste prompt.
+são refeitas nem regredidas neste prompt; as telas do Escopo B são
+estruturas novas para aprovação, não redesenho do aprovado.
 
 Restrições técnicas (não regredir os Prompts 3/3.1): tudo pelo mesmo
 quad texturizado do flipbook (uv_rect, vk_sprite25d, agrupamento por
@@ -902,7 +1013,12 @@ atlas); proibido voltar ao overlay RGBA8 tela cheia em CPU (custo de
 UI continua ~0,02 ms P50 e 0 B de upload tela cheia/frame, medido
 antes/depois na mesma cena); localização por chave e pseudo-locale
 intactos — título da fase e qualquer texto novo só por chave, sem
-texto em imagem; navegação teclado/gamepad/toque intacta; toque
+texto em imagem — inclusive nas telas novas; navegação
+teclado/gamepad/toque intacta em todas as telas; esquemas de dados
+novos versionados e validados, escolhas persistidas sem quebrar o
+Save v2 (migração testada se o formato mudar); dados de exemplo
+marcados como teste/[A DETALHAR] no código, nos dados e no
+relatório, sem afetar combate, economia ou progressão reais; toque
 ≥ 64×64 px configurável e persistido (Save v2); fonte 5×7 continua
 só em debug/editor; atlas ≤ 2048×2048; contraste texto/fundo
 ≥ 4,5:1 medido e reportado.
@@ -915,19 +1031,37 @@ cena depois que ele desaparece, moldura gótica com imagem do jogador
 e barra de HP reduzida e realista, combo serifado dourado sem caixa,
 fase/cronômetro no topo central, pausa superior direita e barras
 finas sobre inimigos; nenhum ícone de habilidade no centro em
-nenhuma captura; nenhum controle de setas; contraste
-≥ 4,5:1 medido; pseudo-locale sem estourar layout; custo de frame da
-UI medido sem upload tela cheia; ctest SEM REGRESSÃO bloqueante:
-total ≥ 10.987 checks, 0 falhas (8.858 umbra_tests + 2.129
-umbra_descent_tests), com testes novos para o joystick analógico
-(zona morta, magnitude, retorno ao centro, espelhamento), para o
-título da fase (aparece no início, desaparece, não bloqueia entrada)
-e para a persistência da imagem de perfil escolhida.
+nenhuma captura; nenhum controle de setas. Capturas das seis
+propostas, nas mesmas resoluções: seleção de personagem (herói em
+destaque com aura), equipamentos com os 6 slots e a melhoria,
+barra de moedas e loja mística, versus/arena PvP, runas/órbita nos
+três focos e a sequência de travessia (sala com GO na borda, limiar,
+sala seguinte, cinemática do chefão sem HUD e luta com barra do
+chefão). Contraste texto/fundo ≥ 4,5:1 medido e reportado por tela;
+pseudo-locale sem estourar layout em nenhuma tela nova; custo de
+frame da UI medido sem upload tela cheia; ctest SEM REGRESSÃO
+bloqueante: total ≥ 10.987 checks, 0 falhas (8.858 umbra_tests +
+2.129 umbra_descent_tests), com testes novos para o joystick
+analógico (zona morta, magnitude, retorno ao centro, espelhamento),
+para o título da fase (aparece no início, desaparece, não bloqueia
+entrada), para a persistência da imagem de perfil e das escolhas
+das estruturas novas (herói, equipamento, foco/nó de runa), para a
+validação dos esquemas de dados novos (item, carteira, runas, grafo
+de salas) e para a prova estrutural da travessia (cruzar o limiar
+troca a sala sem loading/fade, preserva HUD/cronômetro/momento e
+apaga o GO), se ela couber na cena de teste — se não couber, o
+relatório diz isso explicitamente e a prova fica registrada para os
+Prompts 8/9, sem fingir entrega.
 
-Entregue: diff, capturas antes/depois lado a lado da tela do jogo,
-tabela de contraste, saída do ctest (total antes/depois), custo de
-UI antes/depois e lista do que continua placeholder. Não declare
-arte aprovada: o veredito visual final é do autor sobre as capturas.
+Entregue: diff, capturas antes/depois lado a lado da tela do jogo e
+capturas das seis propostas, tabela de contraste por tela, saída do
+ctest (total antes/depois), custo de UI antes/depois, lista do que
+continua placeholder/[A DETALHAR] (moedas, atributos, catálogo,
+formato do PvP, valores de runas) e a fronteira exata da travessia
+(o que a prova estrutural cobriu e o que fica para os Prompts 8/9).
+Não declare arte aprovada nem sistema completo: o veredito visual
+final é do autor sobre as capturas, e economia/PvP/sistemas
+completos são marcos próprios pós-portão.
 ```
 
 ## Prompt 4 — Spike Android+iOS + verificação de PC jogável — caminho crítico
