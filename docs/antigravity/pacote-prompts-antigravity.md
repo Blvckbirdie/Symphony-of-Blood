@@ -431,7 +431,12 @@ sem alocação no tick.
 c) Desenho: uv_rect no SpriteDrawCmd e UM quad texturizado por sprite
 (6 vértices) nos backends Vulkan (shader novo estilo vk_* no Forward+
 ativo, cache/agrupamento por atlas) e software. O caminho texel-a-texel fica só para sprites procedurais
-pequenos, com teto explícito de vértices e aviso em log.
+pequenos, com teto explícito de vértices e aviso em log. Medição do
+bootstrap: um sprite 512×512 a 34% de cobertura custa 22.269 quads /
+133.614 vértices e 103 ms P50 (Lavapipe) — o caminho legado NÃO serve
+para personagem/cenário nem para ghosts/afterimages (também
+texel-a-texel hoje); teto do legado deve ficar ordens abaixo disso e
+ghost/afterimage usa o quad flipbook com alpha.
 d) Conversor offline folha transparente/GIF de prévia →
 atlas+sidecar, com validador que reprova proporção destravada, quadro
 fora do atlas, duração ≤0 e clip sem control.
@@ -555,6 +560,11 @@ esquerda; ataque grande, pulo, esquiva, Slots 1–4 em arco à direita
 só aparecem com toque. Gameplay/UI nunca leem GLFW/dedo direto.
 (Multitouch do SO é provado no spike, Prompt 4; aqui toque é
 testável com ponteiro simulando dedo.)
+f) Persistência de idioma/configuração: o save v1 atual rejeita
+chave desconhecida e version != 1 (bootstrap) — implemente save v2
+com migração do v1 ou arquivo de configuração dedicado com CRC32,
+com teste de migração e de arquivo corrompido. Não force chave nova
+no v1.
 
 Fora de escopo: editor de UI, temas genéricos, loja/runas, arte
 final de molduras, gameplay. Não invente textos de história novos:
@@ -763,6 +773,12 @@ REGRA: número de gameplay vem do CSV→JSON, nunca hardcoded. Se o CSV
 divergir dos números de partida abaixo, reporte a divergência e pare
 — não escolha um lado em silêncio.
 
+Atenção do bootstrap: no demo atual o ECS é decorativo
+(apps/game/main.cpp cria entidades sem emplace de componentes
+reais). Nesta arena, Alaric e bonecos são entidades ECS de verdade,
+com componentes emplaced e sistemas rodando sobre eles — nada de
+entidade vazia com lógica fora do ECS.
+
 Implemente numa arena de teste:
 1) Movimento do Alaric pelos números do dado (partida: HP 100,
 corrida 5,2 m/s, pulo 2,4 m/ápice 0,38 s, esquiva 3,2 m em 0,28 s com
@@ -781,9 +797,9 @@ PROIBIDO decay/anti-spam de janela (rejeitado pelo cálculo
 hits×HP). Combo conta por inimigo atingido.
 4) Dano localizado legível: usar o mecanismo do Prompt 2 (região,
 força, ângulo, ponto de impacto), efeito de impacto no ponto,
-números de dano agregados por swing. Grau de sangue/ferida é decisão
-pendente do autor: efeito mínimo placeholder, nenhuma arte de
-ferida em escala.
+números de dano agregados por swing. Grau de sangue já decidido (escala S0–S4,
+docs/decisoes-2026-12-24/grau-de-sangue.md): efeito de impacto
+compatível, nenhuma arte de ferida em escala nesta etapa.
 5) Dois bonecos de combate com comportamento corrigido (retomada 04
 b.2), números do dado: Galho-Vivo (HP 32; golpe de ramo 8, investida
 10 telegrafada; cooldown 1,4 s) e Cascudo Apodrecido (HP 110;
