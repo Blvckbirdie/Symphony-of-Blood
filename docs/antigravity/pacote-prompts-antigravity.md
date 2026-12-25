@@ -98,7 +98,7 @@
 7. **Não alterar cânone nem números de gameplay** para "fazer caber".
    Número errado ou ausente = reportar com arquivo:linha.
 8. **Não regredir o motor**: `ctest` sem regressão é bloqueante — total
-   de checks **≥ 9.848** (ou ≥ total real registrado no bootstrap, se
+   de checks **≥ 10.097** (ou ≥ total real registrado no bootstrap, se
    divergir com explicação; o piso só pode subir) e 0 falhas, em todo
    prompt que toca o motor. Toda API nova nasce com teste.
 9. **Não mover a trave dos critérios** depois de medir (vale sobretudo
@@ -298,7 +298,7 @@ decidir o piso — é para isso que ele está no Marco 0.
 - **Critérios de aceite:** os 10+10+9 itens de bootstrap dos pacotes
   01/02/03 confirmados ou marcados divergentes com evidência; total real
   de checks do `ctest` registrado como piso bloqueante (esperado
-  ≥ 9.848); divergência de versão CMake 1.1.1 × cânone 1.1.0 registrada.
+  ≥ 10.097); divergência de versão CMake 1.1.1 × cânone 1.1.0 registrada.
 - **Testes:** build `release` limpo; `ctest --preset release` com total
   e falhas reportados; smoke headless dos executáveis existentes.
 
@@ -318,7 +318,7 @@ item como CONFIRMADO ou DIVERGENTE (com o fato real):
 1) Commit-base do trabalho; versão no CMake (esperado divergir:
 1.1.1 no CMake × 1.1.0 no cânone — registre, não "corrija").
 2) Build release limpo e ctest --preset release: total real de checks
-(esperado ≥9.848) e número de falhas. Esse total vira o piso
+(esperado ≥10.097) e número de falhas. Esse total vira o piso
 bloqueante de todos os prompts seguintes; ele só pode subir.
 3) Flipbook: SpriteDrawCmd (include/umbra/rhi/Rhi.hpp) e ausência de
 retângulo UV; caminho texel-a-texel no Vulkan
@@ -378,7 +378,7 @@ Sem esse relatório aprovado, nenhum prompt seguinte começa.
 - **Testes:** novos testes no `ctest` (avanço/duração irregular, modos
   de loop, eventos, `finished()`, `set_speed`, validação de sidecar,
   região de dano, vértices com `uv_rect`); **`ctest` sem regressão,
-  bloqueante: total ≥ 9.848 checks** (ou ≥ piso do Prompt 1) e 0
+  bloqueante: total ≥ 10.097 checks** (ou ≥ piso do Prompt 1) e 0
   falhas; smoke headless antes/depois.
 - **Decisão ligada:** grau de sangue fechado sob delegação (`docs/decisoes-2026-12-24/grau-de-sangue.md`) — mecanismo implementa a escala S0–S4 e o overlay de ferida
   teto visual; nenhuma arte de ferida em escala.
@@ -391,8 +391,8 @@ Leia e siga docs/umbra25d/especificacoes-motor/01-flipbook-2d.md no
 repo Blvckbirdie/Symphony-of-Blood — ela é a especificação completa
 (contrato do sidecar, API mínima, orçamento, aceite). Pré-condição:
 relatório de bootstrap do Prompt 1 aprovado (commit-base e piso do
-ctest registrados; piso bloqueante = 9.848 checks, 0 falhas —
-7.719 umbra_tests + 2.129 umbra_descent_tests). Se o código divergir
+ctest registrados; piso bloqueante = 10.097 checks, 0 falhas —
+7.968 umbra_tests + 2.129 umbra_descent_tests). Se o código divergir
 da especificação, registre e pare para reportar.
 
 Correções do bootstrap (validadas em 2026-12-24, ver
@@ -466,7 +466,7 @@ cena de referência (herói + 12 lacaios placeholder animados) a
 Testes: novos no ctest para avanço/duração irregular, modos de loop,
 eventos, finished, set_speed, validação de sidecar, região de dano e
 vértices com uv_rect. ctest SEM REGRESSÃO é bloqueante: total de
-checks ≥9.848 e 0 falhas. Smoke headless dos
+checks ≥10.097 e 0 falhas. Smoke headless dos
 executáveis existentes antes/depois.
 
 Entregue: diff da extensão, saída do ctest (total antes/depois),
@@ -499,7 +499,7 @@ números de gameplay nem o caminho legado além do teto de vértices.
   por botão próprio/tecla/gamepad; fonte 5×7 só em debug/editor.
 - **Testes:** novos no `ctest` (UTF-8 válido/acentuado/inválido,
   medida/quebra/alinhamento, tabela de strings, foco/navegação,
-  escala/âncora, persistência); **`ctest` sem regressão ≥ 9.848
+  escala/âncora, persistência); **`ctest` sem regressão ≥ 10.097
   checks**, 0 falhas; smoke headless + capturas das telas de teste.
 - **Decisão ligada:** fontes fechadas sob delegação (`docs/decisoes-2026-12-24/fontes.md`: Grenze Gotisch/Alegreya Sans/Alegreya/Inter, OFL-1.1) — sem placeholder
   licenciado pelo mesmo pipeline.
@@ -585,7 +585,7 @@ fonte 5×7 restrita a debug/editor.
 Testes: novos no ctest para UTF-8 (válido/acentuado/inválido),
 medida/quebra/alinhamento, tabela de strings, foco/navegação,
 escala/âncora e persistência de configuração. ctest SEM REGRESSÃO
-bloqueante: total ≥9.848 checks (ou ≥ piso do bootstrap), 0 falhas.
+bloqueante: total ≥10.097 checks (ou ≥ piso do bootstrap), 0 falhas.
 Smoke headless antes/depois, com capturas das telas de teste.
 
 Entregue: diff, saída do ctest (total antes/depois), capturas
@@ -622,7 +622,7 @@ números de gameplay.
   para decisão do autor antes da fatia.
 - **Testes:** roteiro repetível do recorte item a item; novos testes no
   `ctest` (mapeamento toque→ações, ciclo de vida, persistência em
-  diretório injetado); **`ctest` sem regressão no desktop ≥ 9.848
+  diretório injetado); **`ctest` sem regressão no desktop ≥ 10.097
   checks**, 0 falhas; medições sempre com aparelho/resolução/qualidade
   nomeados.
 - **Pendência ligada:** P-A1 (aparelhos Android+iOS/piso gráfico). Sem
@@ -693,7 +693,7 @@ e nível de qualidade nomeados. Roteiro repetível do recorte
 10× → save/reabrir) com resultado item a item. Testes novos no ctest
 para mapeamento toque→ações, eventos de ciclo de vida e persistência
 em diretório injetado. ctest SEM REGRESSÃO no desktop ao final: total
-≥9.848 checks (ou ≥ piso do bootstrap), 0 falhas.
+≥10.097 checks (ou ≥ piso do bootstrap), 0 falhas.
 
 Entregue: relatório de decisão (o que funcionou/quebrou nas três
 plataformas, números, pisos recomendados de aparelho e de PC, custo
@@ -748,7 +748,7 @@ reportar a divergência, não escolher um lado em silêncio.
     nenhum número de gameplay hardcoded — tudo do JSON gerado.
   - 60 fps na arena; nenhum clip órfão de controle.
 - **Testes:** testes novos no `ctest` para direcional/combo/dano a
-  partir de dados de fixture; **`ctest` sem regressão ≥ 9.848 checks**,
+  partir de dados de fixture; **`ctest` sem regressão ≥ 10.097 checks**,
   0 falhas; validador de dados exit 0; smoke headless.
 
 ```text
@@ -820,7 +820,7 @@ control; telegrafias nos tempos declarados.
 
 Testes: novos no ctest para direcional, janela de combo e dano a
 partir de fixture de dados. ctest SEM REGRESSÃO bloqueante: total
-≥9.848 checks (ou ≥ piso do bootstrap), 0 falhas. Validador de dados
+≥10.097 checks (ou ≥ piso do bootstrap), 0 falhas. Validador de dados
 (ferramentas/validar_pacote.py dados) exit 0. Smoke headless.
 
 Entregue: build da arena + como rodar, diff, saída do ctest
@@ -864,7 +864,7 @@ Slots/Ultimate/poção são o próximo prompt — não antecipe.
     fator), sem pausar o timer do combo (P-A8).
 - **Testes:** novos no `ctest` (cooldown/custo de aura, contagem
   multi-tick, poção, persistência de slots/config); **`ctest` sem
-  regressão ≥ 9.848 checks**, 0 falhas; validador exit 0.
+  regressão ≥ 10.097 checks**, 0 falhas; validador exit 0.
 
 ```text
 Blood Song — Marco 1, Prompt 6: kit completo do Alaric (Slots 1–3
@@ -930,7 +930,7 @@ proporções com capturas; save restaura configuração e slots.
 
 Testes: novos no ctest para cooldown/custo de aura, contagem
 multi-tick, poção e persistência. ctest SEM REGRESSÃO bloqueante:
-total ≥9.848 checks (ou ≥ piso do bootstrap), 0 falhas. Validador de
+total ≥10.097 checks (ou ≥ piso do bootstrap), 0 falhas. Validador de
 dados exit 0. Smoke headless.
 
 Entregue: build + como rodar, diff, saída do ctest (antes/depois),
@@ -957,7 +957,7 @@ não antecipe.
   dado editável (velocidade, gravidade, esquiva, hitstop, slow-mo),
   nenhum hardcoded; janela de combo permanece 1,6 s (só muda com ordem
   do autor).
-- **Testes:** **`ctest` sem regressão ≥ 9.848 checks**, 0 falhas;
+- **Testes:** **`ctest` sem regressão ≥ 10.097 checks**, 0 falhas;
   validador exit 0 após qualquer ajuste de número (HP travado pelo
   validador exige atualizar CSV e esquema juntos, só o HP).
 
@@ -1007,7 +1007,7 @@ Aceite: sequência da rodada 1 jogável de ponta a ponta; telemetria
 gerada e legível por sessão; nenhum parâmetro de feel hardcoded
 (prova do item 3); relatório de ajustes (quando houver) com
 valor/motivo/resultado por parâmetro. ctest SEM REGRESSÃO
-bloqueante: total ≥9.848 checks (ou ≥ piso do bootstrap), 0 falhas.
+bloqueante: total ≥10.097 checks (ou ≥ piso do bootstrap), 0 falhas.
 
 Entregue: build de playtest + como rodar, roteiro da sessão, exemplo
 de telemetria, lista dos parâmetros de feel e onde vivem nos dados,
@@ -1063,7 +1063,7 @@ no máx. 1 controle/suporte por vez; Cascudo conta 2 vagas.
     spike já julgou); zero bug de bloqueio de progresso, queda infinita
     ou checkpoint inválido em passagem completa registrada.
 - **Testes:** testes automatizados de contagem de ondas/tetos a partir
-  do JSON; **`ctest` sem regressão ≥ 9.848 checks**, 0 falhas;
+  do JSON; **`ctest` sem regressão ≥ 10.097 checks**, 0 falhas;
   validador exit 0; smoke headless; telemetria por fase ligada.
 
 ```text
@@ -1129,7 +1129,7 @@ julgou); morte devolve ao checkpoint com aura/poções conforme a
 regra do dado.
 
 Testes: automatizados de ondas/tetos/estreias a partir dos dados;
-ctest SEM REGRESSÃO bloqueante: total ≥9.848 checks (ou ≥ piso do
+ctest SEM REGRESSÃO bloqueante: total ≥10.097 checks (ou ≥ piso do
 bootstrap), 0 falhas. Validador de dados exit 0. Smoke headless.
 
 Entregue: build + como rodar, diff, saída do ctest (antes/depois),
@@ -1170,7 +1170,7 @@ telemetria, lista de placeholders e divergências. Guardião/fase 10
   - Telemetria da luta: duração, hits contados, maior combo, uptime,
     Ultimates usados, mortes por ataque, invocações enfrentadas.
 - **Testes:** testes automatizados de limiares/invocação/janelas a
-  partir de fixture; **`ctest` sem regressão ≥ 9.848 checks**, 0
+  partir de fixture; **`ctest` sem regressão ≥ 10.097 checks**, 0
   falhas; validador exit 0.
 
 ```text
@@ -1229,7 +1229,7 @@ repostas; telemetria da luta gerada.
 
 Testes: automatizados de limiares, teto de invocação e janelas a
 partir de fixture de dados. ctest SEM REGRESSÃO bloqueante: total
-≥9.848 checks (ou ≥ piso do bootstrap), 0 falhas. Validador de dados
+≥10.097 checks (ou ≥ piso do bootstrap), 0 falhas. Validador de dados
 exit 0. Smoke headless.
 
 Entregue: build + como rodar direto na fase 10, diff, saída do ctest
@@ -1271,7 +1271,7 @@ prompt.
     **não compor tema novo por conta própria**.
   - 60 fps na fatia; nenhum texto em imagem; nenhuma string literal
     nova de UI no diff.
-- **Testes:** **`ctest` sem regressão ≥ 9.848 checks**, 0 falhas;
+- **Testes:** **`ctest` sem regressão ≥ 10.097 checks**, 0 falhas;
   validador de strings e de dados exit 0; smoke headless do fluxo.
 
 ```text
@@ -1328,7 +1328,7 @@ strings conferível); ganchos de áudio disparam nos eventos certos
 (log ou teste), com a lista de arquivos P0 faltantes se for o caso;
 60 fps na fatia; nenhuma string literal nova de UI no diff.
 
-Testes: ctest SEM REGRESSÃO bloqueante: total ≥9.848 checks (ou ≥
+Testes: ctest SEM REGRESSÃO bloqueante: total ≥10.097 checks (ou ≥
 piso do bootstrap), 0 falhas; novos testes para save/progresso e
 fluxo de telas onde testável. Validadores de dados e de strings exit
 0. Smoke headless do fluxo completo.
@@ -1358,7 +1358,7 @@ O próximo passo é o playtest do portão — não escale nada.
   Ultimate e sem farm; 60 fps no aparelho de referência; zero bug de
   bloqueio. Falhou em qualquer item = ajuste + reteste do trecho,
   **não** avanço para estágios 2–5.
-- **Testes:** **`ctest` sem regressão ≥ 9.848 checks**, 0 falhas;
+- **Testes:** **`ctest` sem regressão ≥ 10.097 checks**, 0 falhas;
   validadores exit 0; build reproduzível a partir do relatório.
 
 ```text
@@ -1407,7 +1407,7 @@ de números em dado ou do trecho afetado, um parâmetro por vez com
 valor/motivo/resultado, e prepare o reteste do trecho — nunca avance
 para estágios 2–5 com o portão fechado.
 
-Testes: ctest SEM REGRESSÃO bloqueante: total ≥9.848 checks (ou ≥
+Testes: ctest SEM REGRESSÃO bloqueante: total ≥10.097 checks (ou ≥
 piso do bootstrap), 0 falhas. Validadores de dados e strings exit 0.
 
 Entregue: build(s) + como instalar/rodar, roteiro da sessão,
@@ -1435,7 +1435,7 @@ fraquezas por aura, progressão/economia).
 > **NÃO EXECUTAR** nenhum prompt desta seção antes do portão da fatia
 > vertical aberto pelo autor. Cada marco entra com pacote de design
 > fechado aqui (Amy) no mesmo formato objetivo: entrada no repo, saída
-> esperada, aceite verificável, `ctest` sem regressão ≥ 9.848 checks.
+> esperada, aceite verificável, `ctest` sem regressão ≥ 10.097 checks.
 > Dados além da fatia (`docs/propostas/dados-alem-da-fatia/`: heróis
 > 5/5, lacaios 45/45, chefões 16/16, fases 151/151 em estrutura, 135
 > ataques, 1.369 ondas) são **proposta testada** — só viram dado
@@ -1458,7 +1458,7 @@ fraquezas por aura, progressão/economia).
   tetos de pressão, telegrafias, duração por fase, chefão vencível sem
   farm, 60 fps PC + aparelho de referência); nenhum número hardcoded;
   nenhuma fraqueza por aura sem decisão do autor (P-A5).
-- **Testes:** **`ctest` sem regressão ≥ 9.848 checks**, 0 falhas;
+- **Testes:** **`ctest` sem regressão ≥ 10.097 checks**, 0 falhas;
   validadores exit 0; playtest do estágio com o autor.
 
 ```text
@@ -1492,7 +1492,7 @@ além do pacote.
 Aceite: Estágio 1 completo jogável de ponta a ponta a 60 fps (PC e
 aparelho de referência), chefão vencível sem farm, telemetria por
 fase e da luta do chefão, nenhum bug de bloqueio. ctest SEM
-REGRESSÃO bloqueante: total ≥9.848 checks (ou ≥ piso vigente), 0
+REGRESSÃO bloqueante: total ≥10.097 checks (ou ≥ piso vigente), 0
 falhas. Validadores exit 0.
 
 Entregue: build + como rodar, diff, saída do ctest (antes/depois),
@@ -1521,7 +1521,7 @@ Estágios 2–5 são o Marco 4 — não antecipe.
   da Lava, 5.100 Senhor do Submundo, 6.100 Besta Primordial — conferir
   nos dados promovidos); herói novo só entra na fase e do jeito que o
   autor aprovou.
-- **Testes:** **`ctest` sem regressão ≥ 9.848 checks**, 0 falhas, a
+- **Testes:** **`ctest` sem regressão ≥ 10.097 checks**, 0 falhas, a
   cada estágio; validadores exit 0.
 
 ```text
@@ -1557,7 +1557,7 @@ checkpoints, 60 fps PC + aparelho de referência.
 Aceite por estágio: estágio completo jogável de ponta a ponta,
 chefões vencíveis sem farm, telemetria por fase e por luta, nenhum
 bug de bloqueio, playtest do estágio com o autor antes do próximo.
-ctest SEM REGRESSÃO bloqueante a cada estágio: total ≥9.848 checks
+ctest SEM REGRESSÃO bloqueante a cada estágio: total ≥10.097 checks
 (ou ≥ piso vigente), 0 falhas. Validadores exit 0.
 
 Entregue por estágio: build + como rodar, diff, saída do ctest
@@ -1582,7 +1582,7 @@ divergências. Não antecipe o estágio seguinte nem os chefões finais.
   a regra decidida (timer pausa na transição é proposta do cálculo);
   60 fps no piso de aparelho declarado; save/configuração íntegros nas
   builds finais.
-- **Testes:** **`ctest` sem regressão ≥ 9.848 checks**, 0 falhas; QA
+- **Testes:** **`ctest` sem regressão ≥ 10.097 checks**, 0 falhas; QA
   final das 151 fases (passagem completa registrada); validadores
   exit 0.
 
@@ -1621,7 +1621,7 @@ Aceite: as duas lutas vencíveis sem farm, com telemetria completa
 por forma); nenhuma forma pulada por um Ultimate; 60 fps no piso
 declarado; save e configuração íntegros entre sessões nas builds
 finais; zero bug de bloqueio na passagem completa. ctest SEM
-REGRESSÃO bloqueante: total ≥9.848 checks (ou ≥ piso vigente), 0
+REGRESSÃO bloqueante: total ≥10.097 checks (ou ≥ piso vigente), 0
 falhas. Validadores exit 0.
 
 Entregue: builds finais + como instalar/rodar cada uma, diff, saída
@@ -1636,7 +1636,7 @@ registro) e divergências.
 
 1. Saída esperada entregue por completo? Evidência (números, capturas,
    telemetria, saída de comando) confere com os critérios de aceite?
-2. `ctest` sem regressão (≥ 9.848 checks ou piso vigente) e validadores
+2. `ctest` sem regressão (≥ 10.097 checks ou piso vigente) e validadores
    exit 0, quando aplicável?
 3. Nenhum item da seção **O QUE NÃO FAZER** violado (invenção, 8
    chefões, escala antes do portão, sprite Copilot, troca de motor,
