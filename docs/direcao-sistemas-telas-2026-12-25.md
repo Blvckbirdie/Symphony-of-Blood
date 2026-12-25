@@ -296,3 +296,22 @@ sem perder o resto do passe de aproximação:
   de aproximação com a linha "profundidade/3D".
 - Critério §7.1–§7.8, contraste ≥ 4,5:1, piso de 17.359 checks, menus
   aprovados no 3.1 sem regressão; aprovação visual final é do autor.
+
+## 12. Determinação do autor: 3.3 com o design do repositório; personagens só de teste (2026-12-25, 18:58 -03)
+
+O autor determinou mandar agora o comando 3.3 com o design do
+repositório Symphony-of-Blood, e que os personagens desse repositório
+são só de teste. Registro normativo na ficha estética §7.9. O Prompt
+3.3 foi atualizado no mesmo dia:
+
+- Fonte do design é o repositório Blvckbirdie/Symphony-of-Blood —
+  ficha estética §7–§7.9, documentos de direção, referências e dados
+  registrados; referência externa segue régua, sem copiar arte.
+- Personagens atuais são teste/placeholder para provar estrutura,
+  presença, animação e profundidade — não são arte final nem cânone
+  visual fechado e serão substituídos pela arte aprovada.
+- Retratos dedicados são estrutura de teste no traço do repositório,
+  um por herói, marcados como teste; o retorno lista cada
+  personagem/retrato usado como TESTE substituível.
+- Veredito visual do autor é sobre aproximação de design, animação e
+  profundidade, não sobre personagem final.
