@@ -25,6 +25,7 @@ Estes três pilares resumem a identidade do jogo. Eles **não substituem** o câ
 - **2XKO** (jogo de luta do League of Legends): leitura de silhueta em luta, impacto, poses-chave, pintura estilizada.
 - **Arcane** (série Netflix do League of Legends): pintura à mão sobre 2.5D, textura pictórica, iluminação dramática, personagens expressivos.
 - Ambos entram **ao lado** do já estipulado: desenho gótico feito à mão, traço Demon Slayer, dark cartoon/anime, fidelidade total à imagem aprovada, auras vibrantes por herói, dano localizado, sangue estilizado escuro.
+- **Alcance total (autor, 2026-12-25):** a amostra de traços vale para **toda superfície visual do jogo**, não só personagens e cenários — menus, HUD, telas de configuração, edição de habilidade/slots, loja, diálogos, morte/vitória e botões de toque. Ordem do autor ao reprovar o menu do Prompt 3: *"ele precisa seguir essa amostra de traços em tudo... Todo tipo de design que envolve o jogo precisa passar por esse critério, ele tem que ser aprovado nesse critério."* Moldura desenhada à mão, textura pictórica visível, definição de contorno e contraste texto/fundo ≥ 4,5:1; proibido painel quadrado chapado sem textura; placeholder técnico não é arte aprovada e a aprovação visual é do autor, por captura. Critérios objetivos na ficha técnica estética §7.1.
 - Limite: nada de identidade visual de League of Legends — nenhum personagem, figurino, arma, cenário, símbolo ou paleta-assinatura reconhecível. Se uma arte "parecer LoL", reprova como desvio de identidade. Detalhe na ficha técnica estética, §1.
 
 ## Como os pilares se combinam
@@ -34,5 +35,6 @@ Estes três pilares resumem a identidade do jogo. Eles **não substituem** o câ
 | Como o personagem se move no ar e pousa? | 1 — Gravidade Symphony of the Night |
 | Quantas variáveis de golpe e quão longo é o combo? | 2 — Jogabilidade Shadow Hunter |
 | Como o golpe, o personagem e o cenário são desenhados e pintados? | 3 — Traço 2XKO + Arcane sobre gótico à mão |
+| Como menu, HUD, configuração, edição de habilidade e loja são desenhados? | 3 — mesma amostra de traços, critério da ficha §7.1 |
 
 Em conflito entre pilares, a ordem é: cânone travado do autor > fidelidade à imagem aprovada > pilares > preferência de quem executa.
