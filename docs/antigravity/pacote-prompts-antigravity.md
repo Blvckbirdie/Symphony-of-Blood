@@ -75,6 +75,25 @@
   perfil escolhível; movimento por **joystick/alavanca analógica**
   simulada, nunca setas. Detalhe: ficha estética §7.2; correção no
   Prompt 3.2.
+- **Sistemas e telas — direção do autor** (2026-12-25, a partir das
+  imagens do Shadow Hunter; detalhe em
+  `docs/direcao-sistemas-telas-2026-12-25.md` e ficha estética §7.5):
+  seleção de personagem na régua da referência, com **personagens bem
+  característicos**; **equipamentos em 6 peças** (capacete, armadura do
+  tórax, botas, anéis, colares, espada/arma) com melhoria por
+  **matéria-prima**; **ouro** no topo e **outra moeda** para artefatos
+  numa **loja mística** separada (nomes/fontes/preços a detalhar;
+  economia **sem pay-to-win** continua travada); **PvP como modo
+  previsto** (formato a detalhar, pós-portão, fora da fatia);
+  **runas/órbita em três focos** — ataque (dano PvP × dano ao chefão ×
+  ataque básico), defesa/resistência, drop rate/sorte — podendo focar
+  tudo num deles (valores a detalhar); **cada fase com cerca de 3–4
+  salas contínuas, sem tela de carregamento**, setinha "go" para a
+  próxima sala e cenário contextualizado com a fase (fatia 1–10 mantém
+  ensino/encontros/números; estrutura interna detalhada no Marco 2);
+  controle modelo das imagens (§7.2) e **tempero Demon Slayer** em
+  todas as telas. Nada disso autoriza escala antes do portão nem muda
+  o Prompt 3.2 do HUD já entregue.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
   frente = investida, baixo = esmagamento. Janela de combo fixa de
   **1,6 s** (decay/anti-spam rejeitado pelo cálculo). **Slots 1–3

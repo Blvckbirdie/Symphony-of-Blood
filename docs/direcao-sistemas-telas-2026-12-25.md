@@ -1,0 +1,170 @@
+# Blood Song — Direção do autor: sistemas e telas (2026-12-25)
+
+> **Data:** 2026-12-25, 17:10 -03 · **Quem decidiu:** o autor, detalhando a
+> direção de design a partir das imagens do Shadow Hunter (referências
+> oficiais registradas na ficha estética §7.3/§7.4). Este documento registra
+> **só o que o autor disse**; o que é estrutura a detalhar depois está marcado
+> como **[A DETALHAR]** — nomes, valores e regras finas não são inventados
+> aqui. Régua de layout/acabamento da referência, sem copiar arte, ícones ou
+> layout-assinatura; desenho próprio gótico à mão, **com o tempero do Demon
+> Slayer** em tudo (aura em chamas na cor do herói, cortes em fitas/arcos,
+> sangue estilizado localizado, poses dramáticas).
+
+## Nas palavras do autor (resumo fiel)
+
+A primeira imagem é um vídeo; depois *Epic Boss Fights*, mostrando como é o
+controle; *character selection* são os bonecos que você pode escolher para
+jogar — "na nossa tela de menu de escolha de personagem tem que ser assim
+também, tem que seguir essa referência; por isso que eu pedi para fazer
+personagens bem característicos". Depois a tela de equipamentos, também
+dessa forma: escolher capacete, armadura do tórax, botas, anéis, colares e a
+espada; em cima, ouro e matéria-prima para fazer a melhoria dos armamentos e
+outro tipo de moeda para comprar artefatos em outra loja, uma loja mística.
+Depois batalhas em PvP. Depois a tela de runa/órbita, onde se decide focar
+tudo em ataque, tudo em defesa ou tudo em drop de item — escolher entre dano
+PvP, dano ao chefão ou ataque básico; defesa/resistência ou outro tipo de
+runa de defesa; item drop rate ou sorte. Depois uma tela de luta sem os
+controles, que exemplifica a construção do cenário/fundo contextualizado com
+a fase: dentro de cada fase cerca de 3 a 4 salas; limpou a primeira sala,
+passa para a segunda sem tela de carregamento — a setinha "go", passa para o
+lado, outra sala daquela fase. Depois a tela de controle — o modelo do
+controle é esse — e a seguinte, lutando contra uma aranha e um arqueiro,
+esse é o tipo de controle. "Você vai seguir o design dessas imagens, mas com
+o tempero do Demon Slayer."
+
+## O que vira cânone/direção
+
+### 1. Seleção de personagem
+
+- A tela de escolha de personagem segue a referência: lista de retratos,
+  herói grande em destaque central, atributos e habilidades ao lado
+  (organização da ficha §7.3/§7.4), no traço próprio e sob o critério
+  visual §7.1.
+- **Personagens bem característicos** é requisito de design do autor —
+  silhueta, aura, arma e pose reconhecíveis de imediato na tela de seleção
+  (reforça a ficha §2/§8: silhueta reconhecível em tamanho real).
+- **[A DETALHAR]** Regras de desbloqueio/entrada dos heróis 2–5 seguem a
+  pendência já registrada (fases 31/61/91/121 sob delegação); a tela não
+  inventa regra nova.
+
+### 2. Equipamentos — 6 tipos de peça
+
+O herói equipa, por slot:
+
+1. **Capacete**
+2. **Armadura do tórax**
+3. **Botas**
+4. **Anéis**
+5. **Colares**
+6. **Espada/arma** (a arma de cada herói — espada, machados, chicote, arco,
+   machado pesado — conforme a ficha de cada um)
+
+- Tela de equipamentos na forma da referência: personagem cercado pelos
+  slots, grade de itens, moedas no topo (ficha §7.3/§7.4), no traço próprio.
+- Equipamento tem **melhoria** (upgrade) usando matéria-prima (ver §3).
+- **[A DETALHAR]** Atributos por peça, raridades, conjuntos, nível máximo de
+  melhoria e impacto nos números hits×HP — estrutura a fechar em design
+  antes de qualquer prompt de implementação; nada de número inventado aqui.
+  A progressão de dano/HP calculada (×1,00 → ×3,65; HP 100 → 260) continua
+  valendo como teto a respeitar quando o mecanismo for detalhado.
+
+### 3. Moedas e lojas
+
+Três recursos, como o autor descreveu na tela de equipamentos:
+
+- **Ouro** — moeda exibida no topo da tela.
+- **Matéria-prima** — recurso para fazer a **melhoria dos armamentos**.
+- **Moeda da loja mística** — outro tipo de moeda, para comprar **artefatos**
+  em outra loja, a **loja mística** (loja separada da comum).
+
+- **[A DETALHAR]** Nomes finais das moedas/matéria-prima, fontes (drop,
+  fase, PvP), preços, taxas de melhoria e catálogo de artefatos.
+- **Trava que continua valendo:** economia **sem pay-to-win** (decisão sob
+  delegação, 2026-12-24). Nenhuma moeda compra poder que quebre a curva
+  hits×HP nem o portão da fatia; se um dia houver moeda paga, ela não pode
+  virar atalho de força — desenho a fechar com o autor antes de existir.
+
+### 4. PvP
+
+- **Batalhas PvP são modo previsto** do Blood Song (tela de versus/arena na
+  régua da referência: retratos em moldura, nível/poder, ranking).
+- **[A DETALHAR]** Formato (1×1, arena, ranking/temporada), pareamento,
+  balanceamento entre heróis, recompensas e se entra antes ou depois do
+  lançamento. PvP não entra na fatia vertical 1–10 nem bloqueia o Marco 0;
+  é estrutura de modo a detalhar em marco próprio, pós-portão.
+
+### 5. Runas/órbita — três focos
+
+Sistema de runas (tela de órbita/árvore na régua da referência) em que o
+jogador decide onde focar o build. Três focos, nas palavras do autor:
+
+- **Ataque** — escolher entre **dano PvP**, **dano ao chefão** ou **ataque
+  básico**.
+- **Defesa** — **defesa/resistência** ou outro tipo de runa de defesa.
+- **Drop de item** — **item drop rate** ou **sorte**.
+
+- O jogador pode **focar tudo** num dos três (build especializado) — a tela
+  comunica o foco e o custo de oportunidade.
+- **[A DETALHAR]** Quantidade de pontos/nós, valores por nó, se dá para
+  redistribuir (respec) e com que custo, e a interação com equipamentos e
+  com a curva hits×HP. Nenhum valor é fechado aqui.
+
+### 6. Fases com 3–4 salas contínuas, sem tela de carregamento
+
+- **Cada fase tem cerca de 3 a 4 salas.** Limpou uma sala, a **setinha
+  "go"** indica a passagem; o jogador avança para o lado e entra na próxima
+  sala da mesma fase, **sem tela de carregamento**.
+- **Cenário/fundo contextualizado com a fase:** a tela de luta sem controles
+  da referência é o exemplo de construção de fundo — cada sala é parte do
+  mesmo cenário da fase (2 cenários por estágio, variações de iluminação e
+  trevas já travadas), com continuidade visual entre salas.
+- **Reconciliação com o existente (impacto registrado, sem reescrever o
+  fechado):**
+  - A fatia vertical 1–10 mantém ordem de ensino, estreias de lacaios,
+    encontros e o Guardião na fase 10 como já fechados; o que muda é a
+    **estrutura interna de cada fase** — os encontros da fase se distribuem
+    pelas 3–4 salas em vez de um corredor único. O detalhamento sala a sala
+    da fatia entra no design do Marco 2 (fases 1–9 e fase 10), antes dos
+    prompts correspondentes, sem mudar números de HP/dano já calculados.
+  - Duração de fase de 3–5 minutos (delegação anterior) continua como
+    régua; 3–4 salas é a forma de preencher esse tempo com respiro entre
+    encontros.
+  - Checkpoint/save e título da fase que aparece e desaparece (ficha §7.2)
+    não mudam; a seta "go" é elemento de HUD/mundo no traço do jogo, não
+    ícone copiado.
+  - **[A DETALHAR]** Regra exata de "sala limpa" (todos os inimigos ×
+    objetivo), portas/trancas, retorno a sala anterior, onde o chefão mora
+    na fase de chefão e como a câmera/parallax costura as salas no motor —
+    fechar no design do Marco 2 e provar na fatia, antes de escalar.
+
+### 7. Controle — o modelo é o das imagens
+
+- O modelo de controle é o das telas de luta da referência, já registrado
+  na ficha §7.2/§7.3/§7.4: joystick/alavanca analógica à esquerda, arco de
+  botões à direita com ataque maior, centro livre, combo legível, dano
+  flutuante. Nada muda no Prompt 3.2 já entregue; esta direção confirma o
+  modelo.
+
+### 8. Tempero Demon Slayer em tudo
+
+- Seleção, equipamentos, runas, loja mística, PvP, cenário e HUD seguem o
+  design das imagens de referência **com o tempero do Demon Slayer**: aura
+  em chamas na cor do herói, cortes em fitas/arcos de cor intensa, sangue
+  estilizado localizado, poses dramáticas, tinta forte sobre o gótico à
+  mão — critério visual §7.1 valendo para todas as superfícies, aprovação
+  visual do autor por captura.
+
+## Estrutura a detalhar depois (não é cânone fechado)
+
+| Item | O que falta fechar | Quando |
+|---|---|---|
+| Moedas/matéria-prima | Nomes finais, fontes, preços, taxas | Design de economia, pós-portão |
+| Equipamentos | Atributos, raridades, conjuntos, teto de melhoria | Design de sistemas, pós-portão |
+| Loja mística | Catálogo de artefatos e regra da moeda | Design de economia, pós-portão |
+| PvP | Formato, pareamento, balanceamento, recompensas | Marco próprio, pós-portão |
+| Runas/órbita | Pontos, valores, respec, interação com curva | Design de sistemas, pós-portão |
+| Salas 3–4 por fase | Sala limpa, portas, retorno, câmera/parallax | Design do Marco 2, provar na fatia |
+| Seleção de personagem | Regra de desbloqueio dos heróis 2–5 | Pendência já registrada |
+
+Nada desta lista bloqueia o Marco 0 (Prompts 3.2/4) nem autoriza
+implementação: são sistemas de escala, atrás do portão da fatia vertical.
