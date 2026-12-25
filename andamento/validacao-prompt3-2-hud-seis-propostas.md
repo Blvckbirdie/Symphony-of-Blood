@@ -11,10 +11,12 @@ estética §7–§7.6 e `docs/direcao-sistemas-telas-2026-12-25.md`.
 - **TÉCNICA: APROVADA COM RESSALVAS** (abaixo). Diff relatado de
   16 arquivos, +2.453/−22; PR #18 aberta e limpa (`mergeable_state:
   clean` conferido), **não mergeada**.
-- **VISUAL: AGUARDANDO O AUTOR.** Nenhuma tela é declarada arte final
-  aprovada; o veredito é do autor sobre as capturas. O merge da PR #18
-  aguarda esse veredito — e, por estar empilhada, a PR #17 (3.1, menus
-  já aprovados pelo autor) mergeia antes dela.
+- **VISUAL: REPROVADO PELO AUTOR (2026-12-25, 18:06 -03)** por
+  distância da referência: o design e a animação têm que ser mais
+  próximos dos links do Shadow Hunter que ele mostrou — muito distante
+  ainda (ficha estética §7.7). Nenhuma tela é arte aprovada; as PRs
+  #17/#18 **não mergeiam como arte aprovada** e servem de base
+  empilhada para o Prompt 3.3 de aproximação visual/animação.
 - **Piso do `ctest`: 17.359 checks, 0 falhas** (15.230 `umbra_tests` +
   2.129 `umbra_descent_tests`), registrado como piso novo **a vigorar
   com o merge das PRs #17 e #18**; na `main` atual o piso mergeado
@@ -103,7 +105,12 @@ desbloqueios dos heróis 2–5 seguem `[A DETALHAR]`.
 
 ## Próximo passo
 
-Veredito visual do autor sobre as capturas (HUD antes/depois, seis
-propostas, cinemática). Aprovado o visual — com o anel do retrato
-corrigido — mergeiam-se PR #17 e depois PR #18, o piso 17.359 passa a
-vigorar na `main` e a sequência segue para o Prompt 4 (spike mobile).
+Veredito visual do autor recebido em 2026-12-25, 18:06 -03:
+**reprovado por distância da referência** (design e animação muito
+distantes dos links do Shadow Hunter). Próximo passo é o **Prompt
+3.3** — passe de aproximação visual e de animação sobre a base
+empilhada #17/#18, sem refazer os menus aprovados no 3.1 e sem
+regredir esta estrutura técnica, com prova de animação em sequência/
+GIF e piso de ctest de 17.359. Só após o novo veredito visual do autor
+mergeiam-se PR #17 e depois PR #18, o piso 17.359 passa a vigorar na
+`main` e a sequência segue para o Prompt 4 (spike mobile).

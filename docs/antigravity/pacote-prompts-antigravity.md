@@ -112,6 +112,17 @@
   abrindo — a passagem é limiar/borda. Especificação de implementação
   nos Prompts 8/9 (Marco 2); o Prompt 3.2 entrega a estrutura visual
   do limiar/GO/cinemática e a prova estrutural mínima da travessia.
+- **Veredito visual do Prompt 3.2 — distância da referência** (autor,
+  2026-12-25, 18:06 -03; detalhe na ficha estética §7.7): o design e a
+  animação do HUD/controles e das seis telas novas têm que ser **mais
+  próximos dos links do Shadow Hunter** que ele mostrou — **muito
+  distante ainda**. Visual reprovado; estrutura técnica do 3.2 válida;
+  PRs #17/#18 não mergeiam como arte aprovada. Correção no **Prompt
+  3.3** (aproximação visual/animação: personagens grandes e
+  característicos com retratos dedicados dos 5 heróis e anel vazado,
+  HUD/controles no acabamento da referência, cenário em camadas com
+  arco gótico pintado, animação provada em sequência/GIF), sem refazer
+  os menus aprovados no 3.1 e sem regredir a estrutura do 3.2.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
   frente = investida, baixo = esmagamento. Janela de combo fixa de
   **1,6 s** (decay/anti-spam rejeitado pelo cálculo). **Slots 1–3
@@ -227,6 +238,8 @@ Pacote 0  Consolidação (Amy/autor) → Prompt 0.2 verificação de entrada
 Marco 0   Prompt 1 bootstrap/inventário → Prompt 2 flipbook 2D
           → Prompt 3 texto/UI pt-BR → Prompt 3.1 arte de UI
           → Prompt 3.2 HUD/controles + seis propostas (estrutura visual/dados)
+          → Prompt 3.3 aproximação visual/animação à referência
+            (visual do 3.2 reprovado pelo autor por distância)
           → Prompt 4 spike Android+iOS + PC jogável
 Marco 1   Prompt 5 Alaric jogável → Prompt 6 slots/Ultimate/poção/HUD
           → Prompt 7 arena + playtest de feel (ajuste só de números)
@@ -238,7 +251,7 @@ Escala    Prompt 12 Marco 3 · Prompt 13 Marco 4 · Prompt 14 Marco 5
           (resumidos; só após o portão, com design de cada marco fechado)
 ```
 
-Total: **18 prompts** (0.1, 0.2, 1–14, 3.1, 3.2).
+Total: **19 prompts** (0.1, 0.2, 1–14, 3.1, 3.2, 3.3).
 
 ---
 
@@ -797,9 +810,14 @@ arte aprovada: o veredito visual final é do autor sobre as capturas.
 - **Estado (2026-12-25):** executado e **validado tecnicamente com
   ressalvas** (PR #18 do umbra25d @ `f5e3dfc`, empilhada sobre a PR #17;
   ctest 17.359/17.359, 0 falhas; contraste 11,08:1–14,72:1; custo de UI
-  0 B upload, P50 0,0146 ms). **Visual aguardando veredito do autor**;
-  merge das PRs #17/#18 e piso 17.359 aguardam esse veredito. Detalhe:
-  `andamento/validacao-prompt3-2-hud-seis-propostas.md`.
+  0 B upload, P50 0,0146 ms). **Visual REPROVADO pelo autor em
+  2026-12-25, 18:06 -03**, por distância da referência: o design e a
+  animação têm que ser mais próximos dos links do Shadow Hunter que ele
+  mostrou — está muito distante ainda. A estrutura técnica segue
+  válida; **não mergear as PRs #17/#18 como arte aprovada**. A
+  aproximação é o Prompt 3.3, construído sobre a base empilhada.
+  Detalhe: `andamento/validacao-prompt3-2-hud-seis-propostas.md` e
+  ficha estética §7.7.
 
 ```text
 Blood Song — Marco 0, Prompt 3.2: passe de arte do HUD/controles da
@@ -1070,6 +1088,212 @@ formato do PvP, valores de runas) e a fronteira exata da travessia
 Não declare arte aprovada nem sistema completo: o veredito visual
 final é do autor sobre as capturas, e economia/PvP/sistemas
 completos são marcos próprios pós-portão.
+```
+
+## Prompt 3.3 — Aproximação visual e de animação à referência (veredito do autor sobre o 3.2)
+
+- **Objetivo:** fechar a distância que o autor reprovou em 2026-12-25,
+  18:06 -03 ("o design e a animação têm que ser mais próximos daquilo
+  que eu tinha mostrado nos links do Shadow Hunter; muito distante
+  ainda") entre o HUD/controles e as seis telas novas do 3.2 e as
+  referências oficiais (Lost Worlds, Offline Premium e vídeo de
+  chefões) como régua de layout, acabamento **e animação**, com tempero
+  Demon Slayer e sem copiar arte. Personagens grandes e característicos
+  com retratos dedicados dos 5 heróis e anel do retrato vazado;
+  HUD/controles no acabamento da referência; cenário pintado em
+  camadas com arco gótico pintado e GO em chamas; animação (aura em
+  chamas, cortes em fitas, dash com rastro, hit-stop/dano, transições,
+  cinemática do chefão) provada em sequência de capturas ou GIF/vídeo
+  curto, não só imagem parada.
+- **Entrada:** ficha técnica estética §7–§7.7;
+  `docs/direcao-sistemas-telas-2026-12-25.md` §10;
+  `andamento/validacao-prompt3-2-hud-seis-propostas.md` (placeholders
+  declarados a eliminar); base empilhada PR #17 (3.1) + PR #18 (3.2) do
+  umbra25d, sem mergear nenhuma como arte aprovada.
+- **Saída esperada:** passe de arte/animação sobre a estrutura do 3.2,
+  capturas antes/depois lado a lado em 16:9 e ~19,5:9, prova animada,
+  tabela de aproximação elemento a elemento e fronteira honesta do que
+  não couber no Marco 0.
+- **Critérios de aceite:** nenhum retrato placeholder (fim do Alaric
+  escurecido e do miolo opaco), nenhum fundo chapado, limiar como arco
+  gótico pintado; centro livre e cinco correções do HUD intactos;
+  menus aprovados no 3.1 sem regressão provada por captura; animação
+  provada em sequência/GIF; contraste ≥ 4,5:1 por tela; custo de UI
+  sem upload tela cheia; **aprovação visual final é do autor** — só
+  depois dela as PRs #17/#18 mergeiam como base e a sequência segue ao
+  Prompt 4.
+- **Testes:** `ctest` sem regressão **≥ 17.359 checks**, 0 falhas (piso
+  do 3.2, com PRs #17/#18 como base empilhada).
+- **Estado (2026-12-25):** preparado após o veredito de reprovação
+  visual do 3.2; aguardando o autor colar no Antigravity.
+
+```text
+Blood Song — Marco 0, Prompt 3.3: passe de APROXIMAÇÃO VISUAL E DE
+ANIMAÇÃO à referência, sobre a estrutura técnica dos Prompts 3, 3.1 e
+3.2 (Umbra25D, Blvckbirdie/umbra25d). Base de trabalho: as PRs #17
+(3.1) e #18 (3.2) empilhadas — construa sobre a #18, sem mergear
+nenhuma das duas como arte aprovada. Não implemente gameplay
+completo, economia completa nem PvP jogável; não refaça a base
+técnica, os esquemas de dados nem os números de combate do 3.2; e
+NÃO refaça nem regrida os menus e demais telas que o autor aprovou
+no 3.1 ("as demais coisas ficaram perfeitas"). O foco deste passe é
+só o que o autor reprovou: o HUD/controles da tela do jogo e as seis
+telas novas do 3.2 (seleção de personagem, equipamentos, moedas/
+loja mística, PvP, runas/órbita e salas/travessia).
+
+Veredito do autor que motiva este prompt (2026-12-25, 18:06 -03),
+sobre as capturas do Prompt 3.2: o design e a animação têm que ser
+mais próximos daquilo que ele mostrou nos links do Shadow Hunter;
+está muito distante ainda. Ou seja: VISUAL REPROVADO por distância
+da referência. A estrutura técnica do 3.2 segue válida e não se
+joga fora; o que falta é aproximação de acabamento, presença e
+animação. Placeholder técnico NÃO é arte aprovada, e imagem parada
+sozinha não prova animação: a aprovação é do autor, por capturas em
+sequência e prova animada curta.
+
+Régua de aproximação (layout, acabamento E animação — nunca arte
+para copiar): as três referências oficiais do autor — Shadow
+Hunter: Lost Worlds (https://www.taptap.io/br/app/229743, ficha
+§7.3), Shadow Hunter: Offline Premium
+(https://www.taptap.io/br/app/240027, ficha §7.4) e o vídeo de
+chefões (https://www.youtube.com/watch?v=LJub8o--5as, ficha §7.6) —
+com o tempero Demon Slayer (aura em chamas na cor do herói, cortes
+em fitas/arcos, sangue estilizado localizado, poses dramáticas) e o
+critério §7.1–§7.6 inteiro: desenho gótico feito à mão, tinta forte,
+textura pictórica visível em tamanho real, contorno de nanquim
+definido, moldura desenhada à mão, contraste texto/fundo ≥ 4,5:1
+medido e reportado por tela. Arte que "parecer Shadow Hunter"
+(ícone, moldura, personagem ou composição reconhecível) reprova
+como desvio de identidade, do mesmo modo que arte que "parecer
+LoL". Aproximar é atingir o mesmo nível de presença, leitura,
+volume e energia — com desenho próprio.
+
+Leia antes: referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md
+§7 a §7.7 e docs/direcao-sistemas-telas-2026-12-25.md no repo
+Blvckbirdie/Symphony-of-Blood, e o relatório/validação do Prompt 3.2
+(andamento/validacao-prompt3-2-hud-seis-propostas.md), incluindo os
+placeholders declarados que este passe elimina.
+
+Escopo — atacar a distância de forma concreta e mensurável:
+
+1) Personagens grandes e característicos (seleção, equipamentos,
+   PvP): o herói em destaque ocupa a tela como na referência —
+   corpo grande, silhueta legível de imediato, pose dramática, arma
+   e aura em chamas na cor do herói atrás dele, respiro/idle sutil
+   (capa/cabelo/aura em movimento), nunca boneco pequeno perdido em
+   painel. Retratos DEDICADOS dos 5 heróis (Alaric, Roderick,
+   Morgana, Calenor, Borin), cada um reconhecível pela silhueta,
+   aura, arma e pose — fim do retrato do Alaric escurecido como
+   placeholder de Morgana/Calenor/Borin; bloqueado se comunica por
+   luz/textura/cadeado sobre o retrato próprio, nunca trocando o
+   personagem. No HUD, o retrato circular ganha ANEL VAZADO: a
+   imagem do jogador aparece dentro do anel, sem miolo opaco
+   cobrindo o rosto. Na seleção, trocar de herói anima a transição
+   (aura acende na cor nova, destaque entra com movimento), não é
+   troca seca de sprite.
+
+2) HUD/controles no acabamento da referência: botões CIRCULARES
+   escuros translúcidos com volume/luz pintados e ícones dourados
+   próprios, hierarquia clara por tamanho/cor (ataque bem maior que
+   habilidades; pulo/dash em posições fixas e distintas; suprema/
+   Slot 4 em cor própria brilhante = aura do herói em chamas; slot
+   bloqueado cinza com cadeado; poção/consumível com contador acima
+   do arco); joystick circular translúcido grande com marcações e
+   botão central, alavanca com volume acompanhando o dedo e
+   retornando ao centro com movimento; retrato circular emoldurado
+   + nome/nível + HP com número e ícones de buff pintados; combo
+   GRANDE sem caixa, crescendo/pulsando nos marcos; dano flutuante
+   com Crit destacado subindo e sumindo; indicador vermelho de
+   inimigo fora da tela na borda, pulsando na direção da ameaça;
+   barras finas sobre inimigos; barra do chefão inferior central
+   com nome e marcas 65%/35%. Centro livre, nenhuma habilidade no
+   meio, nenhum controle de setas — as cinco correções do autor
+   continuam valendo inteiras.
+
+3) Cenário/fundo com profundidade: fundo pintado em camadas com
+   parallax, silhueta escura e luz forte de fundo contextualizada
+   com a fase (catedral/floresta do Estágio 1 na cena de prova),
+   névoa/partículas e textura viva — fim do fundo chapado de painel
+   atrás das telas novas e do HUD. O limiar entre salas vira ARCO
+   GÓTICO PINTADO desenhado à mão (ferro retorcido/pedra com
+   textura, luz vazando pela abertura) — fim da coluna geométrica
+   placeholder. O indicador GO em chamas na borda pulsa/aponta com
+   movimento e some ao cruzar o limiar.
+
+4) Animação como critério de aceite, não enfeite: aura pulsando em
+   chamas ondulantes (forma de chama, não só contorno aceso);
+   cortes em fitas/arcos translúcidos seguindo a trajetória da arma
+   com rastros e partículas; dash com rastro; hit-stop e números de
+   dano no impacto; sangue estilizado localizado onde o golpe
+   acerta; transições de tela com movimento (entrada/saída dos
+   painéis, troca de herói, abertura da loja/runas); cinemática de
+   entrada do chefão com movimento (HUD some, chefão enorme entra
+   do lado oposto com apresentação, HUD volta com a barra do
+   chefão). Tempos e curvas como dado editável, sem quebrar a
+   janela de combo de 1,6 s nem os números de combate. Se algum
+   elemento de animação da referência não couber no Marco 0 (por
+   exemplo, folha completa de movimentos do herói em combate, que
+   é dos marcos de gameplay), declare a fronteira no relatório em
+   vez de fingir aproximação — o que este passe prova é a animação
+   de HUD, telas, efeitos e apresentação.
+
+Restrições técnicas (não regredir 3/3.1/3.2): tudo pelo mesmo quad
+texturizado do flipbook (uv_rect, vk_sprite25d, agrupamento por
+atlas); proibido voltar ao overlay RGBA8 tela cheia em CPU (0 B de
+upload tela cheia/frame e custo de UI medido antes/depois na mesma
+cena); localização por chave e pseudo-locale intactos, sem texto em
+imagem, inclusive nas telas refeitas; navegação
+teclado/gamepad/toque intacta; esquemas de dados e Save v2 do 3.2
+preservados (exemplos [A DETALHAR] continuam marcados e sem efeito
+em combate/economia); toque ≥ 64×64 px configurável e persistido;
+atlas ≤ 2048×2048; âncoras seguras ≥ 48 px; paisagem obrigatória no
+mobile; texto ≥ 20 px em 1080p; contraste ≥ 4,5:1 medido e
+reportado por tela. Menus aprovados no 3.1: captura de regressão
+antes/depois provando que não mudaram.
+
+Aceite (todos, com evidência):
+- Capturas ANTES (3.2) × DEPOIS (3.3) lado a lado, mesma cena e
+  resolução, em 16:9 (1920×1080) e ~19,5:9: HUD em combate com
+  joystick em repouso e acionado, título da fase no centro e depois
+  dele, retrato com anel vazado, combo grande sem caixa, dano
+  flutuante com Crit, indicador de inimigo fora da tela; seleção de
+  personagem com os 5 retratos dedicados e herói grande em destaque;
+  equipamentos com os 6 slots; barra de moedas e loja mística;
+  versus PvP com os dois heróis grandes; runas/órbita nos três
+  focos com conectores desenhados; sequência de travessia (sala com
+  GO em chamas, arco gótico pintado, sala seguinte, cinemática do
+  chefão sem HUD, luta com barra do chefão). Nenhum ícone de
+  habilidade no centro; nenhum controle de setas; nenhum retrato
+  placeholder; nenhum fundo chapado.
+- PROVA DE ANIMAÇÃO: para cada item animado (aura em chamas, corte
+  em fita, dash com rastro, hit-stop + dano, combo pulsando,
+  indicador de borda, GO, troca de herói, transições de tela,
+  cinemática do chefão), sequência de capturas numerada quadro a
+  quadro OU GIF/vídeo curto gerado do headless, com duração e
+  quadros declarados — imagem parada não conta como prova de
+  animação. Se a ferramenta de captura animada não existir ainda,
+  entregue as sequências quadro a quadro e declare a fronteira.
+- Tabela de aproximação: para cada elemento, o que a referência
+  mostra (descrito, sem copiar arte), como estava no 3.2 e como
+  ficou no 3.3 — para o autor julgar a distância restante.
+- Contraste ≥ 4,5:1 por tela; pseudo-locale sem estourar layout nas
+  telas refeitas; custo de UI antes/depois sem upload tela cheia;
+  ctest SEM REGRESSÃO bloqueante: total ≥ 17.359 checks, 0 falhas
+  (15.230 umbra_tests + 2.129 umbra_descent_tests, piso do 3.2 com
+  as PRs #17/#18 como base empilhada), com testes novos para o que
+  nascer neste passe (anel vazado, retratos dedicados por herói,
+  estados animados/tempos como dado, prova de que menus aprovados
+  não regrediram).
+
+Entregue: diff, capturas antes/depois lado a lado, sequências/GIFs
+de prova de animação, tabela de aproximação, tabela de contraste
+por tela, saída do ctest (total antes/depois), custo de UI
+antes/depois e lista honesta do que continua placeholder/[A
+DETALHAR] ou fora do Marco 0, com a fronteira declarada. Não declare
+arte aprovada nem sistema completo: quem diz se aproximou o bastante
+da referência é o autor, sobre as capturas e a prova animada; as
+PRs #17/#18 só mergeiam como base depois desse veredito, e economia/
+PvP/sistemas completos seguem marcos próprios pós-portão.
 ```
 
 ## Prompt 4 — Spike Android+iOS + verificação de PC jogável — caminho crítico
