@@ -1144,8 +1144,7 @@ completos são marcos próprios pós-portão.
 ```text
 Blood Song — Marco 0, Prompt 3.3: passe de APROXIMAÇÃO VISUAL, DE
 ANIMAÇÃO E DE PROFUNDIDADE 3D/2.5D à referência, sobre a estrutura
-técnica dos Prompts 3, 3.1 e
-3.2 (Umbra25D, Blvckbirdie/umbra25d). Base de trabalho: as PRs #17
+técnica dos Prompts 3, 3.1 e 3.2 (Umbra25D, Blvckbirdie/umbra25d). Base de trabalho: as PRs #17
 (3.1) e #18 (3.2) empilhadas — construa sobre a #18, sem mergear
 nenhuma das duas como arte aprovada. Não implemente gameplay
 completo, economia completa nem PvP jogável; não refaça a base
@@ -1292,8 +1291,7 @@ Escopo — atacar a distância de forma concreta e mensurável:
    herói, travessia de salas com o primeiro plano passando e a
    cinemática do chefão com escala/profundidade (chefão enorme
    entrando em plano próprio contra o fundo). Tempos e curvas como
-   dado editável, sem quebrar a
-   janela de combo de 1,6 s nem os números de combate. Se algum
+   dado editável, sem quebrar a janela de combo de 1,6 s nem os números de combate. Se algum
    elemento de animação da referência não couber no Marco 0 (por
    exemplo, folha completa de movimentos do herói em combate, que
    é dos marcos de gameplay), declare a fronteira no relatório em
@@ -1369,8 +1367,7 @@ antes/depois e lista honesta do que continua placeholder/[A
 DETALHAR] ou fora do Marco 0, com a fronteira declarada — incluindo
 a fronteira 3D/2.5D: o que a profundidade entregou por camadas,
 câmera, luz e escala, e o que exigiria 3D poligonal fora deste
-marco. Não declare
-arte aprovada nem sistema completo: quem diz se aproximou o bastante
+marco. Não declare arte aprovada nem sistema completo: quem diz se aproximou o bastante
 da referência é o autor, sobre as capturas e a prova animada; as
 PRs #17/#18 só mergeiam como base depois desse veredito, e economia/
 PvP/sistemas completos seguem marcos próprios pós-portão.
