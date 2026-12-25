@@ -64,6 +64,17 @@
   texto/fundo **≥ 4,5:1**; proibido painel quadrado chapado sem
   textura. Placeholder técnico **não é arte aprovada**; aprovação
   visual é do autor, por captura. Detalhe: ficha estética §7.1.
+- **Tela do jogo — HUD e controles** (autor, 2026-12-25, ao avaliar o
+  passe de arte de UI): menus e demais telas **aprovados** ("as demais
+  coisas ficaram perfeitas", não refazer); HUD/controles **reprovados**
+  por design amador sem textura/realismo. Régua de layout/acabamento =
+  tela de controle do **Shadow Hunter**, sem copiar identidade/arte.
+  Centro livre de habilidades; título da fase no centro no início e
+  desaparece quando o jogo começa; HP/sangue mais realista e um pouco
+  menor em moldura gótica com imagem do jogador/herói e imagem de
+  perfil escolhível; movimento por **joystick/alavanca analógica**
+  simulada, nunca setas. Detalhe: ficha estética §7.2; correção no
+  Prompt 3.2.
 - **Combate direcional**: neutro = 3 cortes (N-N-N), cima = lançador,
   frente = investida, baixo = esmagamento. Janela de combo fixa de
   **1,6 s** (decay/anti-spam rejeitado pelo cálculo). **Slots 1–3
@@ -175,7 +186,9 @@ Motor: `Blvckbirdie/umbra25d` — código em `include/umbra/…`, `src/…`,
 ```text
 Pacote 0  Consolidação (Amy/autor) → Prompt 0.2 verificação de entrada
 Marco 0   Prompt 1 bootstrap/inventário → Prompt 2 flipbook 2D
-          → Prompt 3 texto/UI pt-BR → Prompt 4 spike Android+iOS + PC jogável
+          → Prompt 3 texto/UI pt-BR → Prompt 3.1 arte de UI
+          → Prompt 3.2 HUD/controles da tela do jogo
+          → Prompt 4 spike Android+iOS + PC jogável
 Marco 1   Prompt 5 Alaric jogável → Prompt 6 slots/Ultimate/poção/HUD
           → Prompt 7 arena + playtest de feel (ajuste só de números)
 Marco 2   Prompt 8 fases 1–9 → Prompt 9 fase 10 / Guardião
@@ -186,7 +199,7 @@ Escala    Prompt 12 Marco 3 · Prompt 13 Marco 4 · Prompt 14 Marco 5
           (resumidos; só após o portão, com design de cada marco fechado)
 ```
 
-Total: **16 prompts** (0.1, 0.2, 1–14).
+Total: **18 prompts** (0.1, 0.2, 1–14, 3.1, 3.2).
 
 ---
 
@@ -705,6 +718,138 @@ para regiões/estados do atlas novo se o formato mudar.
 
 Entregue: diff, capturas antes/depois lado a lado, tabela de
 contraste por tela, saída do ctest (total antes/depois), custo de
+UI antes/depois e lista do que continua placeholder. Não declare
+arte aprovada: o veredito visual final é do autor sobre as capturas.
+```
+
+## Prompt 3.2 — Passe de arte do HUD e dos controles da tela do jogo
+
+- **Objetivo:** corrigir só a tela do jogo (HUD/controles) reprovada
+  pelo autor em 2026-12-25 — textura/realismo no nível da tela de
+  controle do Shadow Hunter, centro livre de habilidades, título da
+  fase no centro no início que desaparece, HP/sangue realista e um
+  pouco menor em moldura gótica com imagem do jogador e perfil
+  escolhível, movimento por joystick/alavanca analógica (nunca
+  setas). Menus e demais telas aprovados pelo autor não são refeitos.
+- **Entrada:** ficha técnica estética §7/§7.1/§7.2; veredito do autor
+  registrado em `andamento/veredito-hud-controles-2026-12-25.md`.
+- **Saída esperada:** HUD/controles corrigidos sobre a base técnica,
+  capturas antes/depois da tela do jogo em 16:9 e ~19,5:9 para
+  aprovação do autor.
+- **Critérios de aceite:** nenhum ícone de habilidade no centro;
+  nenhum controle de setas; joystick analógico com zona morta,
+  magnitude e retorno ao centro testados; título da fase aparece e
+  desaparece sem bloquear entrada; contraste ≥ 4,5:1; custo de UI
+  sem upload tela cheia; **aprovação visual final é do autor**.
+- **Testes:** `ctest` sem regressão **≥ 10.987 checks**, 0 falhas.
+
+```text
+Blood Song — Marco 0, Prompt 3.2: passe de arte do HUD e dos controles
+da tela do jogo sobre a base técnica dos Prompts 3 e 3.1 (Umbra25D,
+Blvckbirdie/umbra25d). Não implemente gameplay, não refaça a base
+técnica, não altere números de combate e NÃO refaça as demais telas.
+
+Contexto e veredito que motiva este prompt: o autor avaliou as telas
+do passe de arte de UI e aprovou menus e demais telas — nas palavras
+dele, "as demais coisas ficaram perfeitas". A correção é SÓ a tela do
+jogo, onde aparecem o HUD e os controles, que ele reprovou: "nessa
+tela o design está muito ainda amador, tem que ter essa questão das
+texturas, do realismo. Você pode seguir a tela de controle do próprio
+Shadow Hunter. Essas habilidades que você colocou no meio aqui você
+não precisa colocar. A fase ela pode aparecer no centro da tela no
+início, aí ela desaparece depois do jogo. O sangue, HP, você pode
+tirar um pouquinho ali, você pode colocar mais realista, algum tipo
+de moldura gótica mostrando a imagem do jogador ali, que se ele
+quiser escolher algum tipo de imagem para colocar no perfil. E o
+controle de seta para você andar tem que ser como se fosse um
+joystick, uma alavanca analógica. Tem que simular isso aí."
+Placeholder técnico NÃO é arte aprovada. A aprovação visual é do
+autor, por captura — nenhuma tela deste prompt é "arte final" sem o
+veredito dele.
+
+Leia antes: referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md
+§7, §7.1 e §7.2 (regras do HUD e dos controles) no repo
+Blvckbirdie/Symphony-of-Blood; e o critério visual geral: mesma
+amostra de traços dos personagens — desenho gótico feito à mão, tinta
+forte Demon Slayer/dark cartoon, pintura e textura pictórica de
+2XKO/Arcane sobre o gótico próprio, sem copiar identidade, arte,
+ícones ou layout-assinatura de Shadow Hunter ou de LoL. Shadow Hunter
+é referência de LAYOUT e ACABAMENTO de HUD de ação mobile (onde cada
+controle mora, tamanho, leitura em combate, textura/realismo dos
+botões), nunca fonte de desenho para copiar.
+
+Escopo — somente a tela do jogo (HUD + controles), cinco correções:
+a) Textura e realismo no nível da tela de controle do Shadow Hunter:
+   botões de ação, joystick, barras e molduras pintados com textura
+   pictórica visível, volume/luz e contorno definido no traço do
+   jogo; nada amador, quadrado ou chapado (§7.1 vale inteiro aqui).
+b) NENHUMA habilidade no meio da tela: retirar ícones de habilidade/
+   slots do centro; o centro fica livre para o combate. Slots 1–4 e
+   poção moram no arco de botões à direita (no mobile os ícones SÃO
+   os botões), como já especificado.
+c) Nome/número da fase no centro no início: ao entrar na fase, o
+   título da fase (string por chave de localização, fonte gótica de
+   título, moldura pintada) aparece no centro da tela e desaparece
+   sozinho quando o jogo começa (fade de saída; duração curta e
+   configurável por dado, sem bloquear entrada nem combate). Depois
+   disso, nada permanente no centro.
+d) Sangue/HP mais realista e um pouco menor: barra de vida
+   vermelho-sangue com textura/volume pintados, reduzida em relação
+   à atual sem perder leitura, dentro de moldura gótica desenhada à
+   mão junto à barra de aura na cor do herói e à imagem do
+   jogador/herói emoldurada no canto superior esquerdo. A imagem do
+   perfil é escolhível pelo jogador (retrato do herói selecionado
+   como padrão; estrutura de dados/config para imagem de perfil
+   escolhida, persistida no Save v2; sem upload de imagem neste
+   prompt — só o encaixe, a moldura e a persistência da escolha
+   entre retratos disponíveis).
+e) Movimento por joystick/alavanca analógica simulada: substituir o
+   controle de setas por joystick virtual à esquerda — base pintada
+   + alavanca que acompanha o dedo dentro do raio, com retorno ao
+   centro ao soltar, zona morta e magnitude analógica produzindo a
+   ação semântica de movimento (direção e intensidade), no mesmo
+   sistema de ações dos Prompts 3/3.1. Tamanho, opacidade e
+   espelhamento para canhotos configuráveis e persistidos; área de
+   toque maior que o desenho; só aparece com toque. No PC, teclado/
+   gamepad continuam produzindo as mesmas ações e o joystick não
+   aparece sem toque.
+
+Manter do HUD já aprovado/especificado: contador de combo pintado
+(marcos 10/25/50/100, some após a janela de combo), barra do chefão
+inferior central com nome e marcas de fase 65%/35%, indicador de
+poções junto ao retrato, cor de destaque = aura do herói, âncoras
+seguras ≥ 48 px, paisagem obrigatória no mobile, texto ≥ 20 px em
+1080p. As demais telas aprovadas pelo autor (menus e restantes) NÃO
+são refeitas nem regredidas neste prompt.
+
+Restrições técnicas (não regredir os Prompts 3/3.1): tudo pelo mesmo
+quad texturizado do flipbook (uv_rect, vk_sprite25d, agrupamento por
+atlas); proibido voltar ao overlay RGBA8 tela cheia em CPU (custo de
+UI continua ~0,02 ms P50 e 0 B de upload tela cheia/frame, medido
+antes/depois na mesma cena); localização por chave e pseudo-locale
+intactos — título da fase e qualquer texto novo só por chave, sem
+texto em imagem; navegação teclado/gamepad/toque intacta; toque
+≥ 64×64 px configurável e persistido (Save v2); fonte 5×7 continua
+só em debug/editor; atlas ≤ 2048×2048; contraste texto/fundo
+≥ 4,5:1 medido e reportado.
+
+Aceite (todos, com evidência): capturas headless ANTES/DEPOIS da tela
+do jogo, na mesma cena e resolução, em 16:9 (1920×1080) e ~19,5:9,
+mostrando: HUD completo em combate, joystick em repouso e acionado
+(alavanca deslocada), título da fase no centro no início e a mesma
+cena depois que ele desaparece, moldura gótica com imagem do jogador
+e barra de HP reduzida e realista; nenhum ícone de habilidade no
+centro em nenhuma captura; nenhum controle de setas; contraste
+≥ 4,5:1 medido; pseudo-locale sem estourar layout; custo de frame da
+UI medido sem upload tela cheia; ctest SEM REGRESSÃO bloqueante:
+total ≥ 10.987 checks, 0 falhas (8.858 umbra_tests + 2.129
+umbra_descent_tests), com testes novos para o joystick analógico
+(zona morta, magnitude, retorno ao centro, espelhamento), para o
+título da fase (aparece no início, desaparece, não bloqueia entrada)
+e para a persistência da imagem de perfil escolhida.
+
+Entregue: diff, capturas antes/depois lado a lado da tela do jogo,
+tabela de contraste, saída do ctest (total antes/depois), custo de
 UI antes/depois e lista do que continua placeholder. Não declare
 arte aprovada: o veredito visual final é do autor sobre as capturas.
 ```
