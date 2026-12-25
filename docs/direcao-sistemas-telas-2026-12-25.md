@@ -137,6 +137,57 @@ jogador decide onde focar o build. Três focos, nas palavras do autor:
     na fase de chefão e como a câmera/parallax costura as salas no motor —
     fechar no design do Marco 2 e provar na fatia, antes de escalar.
 
+### 6.1 Mecânica de travessia entre salas — vídeo de referência do autor
+
+Em 2026-12-25, 17:18 -03, o autor enviou o vídeo
+https://www.youtube.com/watch?v=LJub8o--5as ("Shadow Hunter: Lost World
+All Boss (No Death)", compilação de chefões) como **referência oficial de
+gameplay e transição**: nas palavras dele, mostra a luta com os chefões,
+interessante para entender os **combos** e a **mudança de tela** — na
+mudança para a tela do chefão ele está numa tela anterior e, quando passa
+para a seguinte, **não há tela de carregamento, ele só atravessa uma
+porta**; "isso é interessante incrementar também". Leitura do vídeo e
+mecânica que as salas 3–4 ganham:
+
+- **Troca de sala contínua pela borda/limiar arquitetônico** (arcos,
+  pilares, vão de porta como moldura visual do cenário): sem tela de
+  carregamento e **sem fade**; o jogador cruza o limiar correndo, pulando
+  ou com dash e já está na sala seguinte (no vídeo, STAGE 1/2 → 2/2 em
+  ~1 s correndo). A **sala adjacente é pré-carregada** antes da travessia
+  — o carregamento acontece nos bastidores, nunca na tela do jogador.
+- **HUD, cronômetro e momento permanecem** durante a travessia: nada de
+  HUD some, o relógio da fase não para e o **momento do salto/dash é
+  preservado** ao cruzar o limiar (sem reset de velocidade nem de estado).
+- **Indicador "GO" com seta na borda** da tela quando a sala é liberada,
+  apontando a passagem (a setinha "go" já travada ganha forma: na borda,
+  no traço do jogo, some ao cruzar).
+- **Continuidade de arquitetura e paleta** entre salas: a sala seguinte é
+  o mesmo lugar continuando (mesmos arcos/pilares/materiais, luz de fundo
+  forte e silhueta escura), não um cenário novo desconectado.
+- **Entrada na sala do chefão:** ao cruzar o limiar, o **HUD some para
+  cinemática curta de apresentação** do chefão (ele surge do lado oposto,
+  enorme contra o jogador pequeno) e depois volta, já com a **barra do
+  chefão** (inferior central, marcas 65%/35% já travadas). A cinemática
+  não é tela de carregamento: é apresentação, curta e sem quebrar o fluxo.
+- **Combos como régua de feel:** contador de combo e números de dano
+  grandes e legíveis, dash com rastro, ataques no ar e no chão com arcos
+  de luz na cor da aura, jogador pequeno contra chefões enormes,
+  cenários em silhueta escura com luz forte de fundo — reforça os pilares
+  (combos Shadow Hunter, gravidade Symphony of the Night, tempero Demon
+  Slayer) sem copiar arte, animação nem layout da referência.
+- **Ressalva honesta da porta:** nos trechos vistos **não há porta física
+  animada abrindo** — a passagem é limiar/borda arquitetônica; uma porta
+  ornamentada aparece ao fundo numa tela de conclusão, sem travessia. No
+  Blood Song, a "porta" que o autor pediu entra como **limiar/moldura
+  visual desenhada à mão** (arco/vão gótico no traço do jogo) que se
+  cruza sem parar; se um dia houver folha de porta que abre, é decisão
+  nova do autor, não algo que o vídeo mostre.
+- **[A DETALHAR]** Orçamento de pré-carregamento da sala adjacente no
+  Umbra25D (memória/atlas), regra de retorno à sala anterior, duração e
+  skip da cinemática do chefão e costura de câmera/parallax no limiar —
+  fechar no design do Marco 2 e provar na fatia (fases 1–9 e Guardião na
+  10), sem mudar números nem o Prompt 3.2.
+
 ### 7. Controle — o modelo é o das imagens
 
 - O modelo de controle é o das telas de luta da referência, já registrado
@@ -163,7 +214,7 @@ jogador decide onde focar o build. Três focos, nas palavras do autor:
 | Loja mística | Catálogo de artefatos e regra da moeda | Design de economia, pós-portão |
 | PvP | Formato, pareamento, balanceamento, recompensas | Marco próprio, pós-portão |
 | Runas/órbita | Pontos, valores, respec, interação com curva | Design de sistemas, pós-portão |
-| Salas 3–4 por fase | Sala limpa, portas, retorno, câmera/parallax | Design do Marco 2, provar na fatia |
+| Salas 3–4 por fase | Sala limpa, retorno, câmera/parallax no limiar, pré-carregamento da sala adjacente, duração/skip da cinemática do chefão (§6.1) | Design do Marco 2, provar na fatia |
 | Seleção de personagem | Regra de desbloqueio dos heróis 2–5 | Pendência já registrada |
 
 Nada desta lista bloqueia o Marco 0 (Prompts 3.2/4) nem autoriza

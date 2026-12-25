@@ -1,6 +1,6 @@
 # Blood Song — Ficha Técnica Estética
 
-**Issue:** nº 2 de `Blvckbirdie/Symphony-of-Blood` · **Versão:** 1.6 — 2026-12-25 (direção do autor a partir das imagens do Shadow Hunter: seleção de personagem, equipamentos em 6 peças, moedas e loja mística, PvP, runas/órbita em três focos, fases com 3–4 salas contínuas sem carregamento, tempero Demon Slayer, §7.5; 1.5 segunda referência oficial do autor: Shadow Hunter: Offline Premium, §7.4; 1.4 referência visual oficial do autor: Shadow Hunter: Lost Worlds, telas a seguir com influência Demon Slayer, §7.3; 1.3 veredito do autor sobre as telas do passe de UI: menus e demais telas aprovados, HUD/controles da tela do jogo reprovados com regras próprias, §7.2; 1.2 critério visual de todas as superfícies do jogo, §7.1, por ordem do autor após reprovar o menu do Prompt 3; 1.1 acrescentou 2XKO e Arcane como referência de traço, §1)
+**Issue:** nº 2 de `Blvckbirdie/Symphony-of-Blood` · **Versão:** 1.7 — 2026-12-25 (vídeo de referência de gameplay/transição do autor: travessia de salas pelo limiar sem carregamento nem fade, HUD/cronômetro/momento preservados, indicador GO, cinemática de entrada do chefão, §7.6; 1.6 direção do autor a partir das imagens do Shadow Hunter: seleção de personagem, equipamentos em 6 peças, moedas e loja mística, PvP, runas/órbita em três focos, fases com 3–4 salas contínuas sem carregamento, tempero Demon Slayer, §7.5; 1.5 segunda referência oficial do autor: Shadow Hunter: Offline Premium, §7.4; 1.4 referência visual oficial do autor: Shadow Hunter: Lost Worlds, telas a seguir com influência Demon Slayer, §7.3; 1.3 veredito do autor sobre as telas do passe de UI: menus e demais telas aprovados, HUD/controles da tela do jogo reprovados com regras próprias, §7.2; 1.2 critério visual de todas as superfícies do jogo, §7.1, por ordem do autor após reprovar o menu do Prompt 3; 1.1 acrescentou 2XKO e Arcane como referência de traço, §1)
 **Destino no repositório:** `referencias-design/ficha-tecnica/` (a PR é do coordenador; este arquivo é a entrega local)
 **Base de preenchimento:** delegação do autor em 2026-12-24 — *"a ficha estética você pode se basear nos próprios documentos já gerados do jogo"*. Nenhum conceito foi inventado fora dos documentos: cada decisão cita a fonte; divergência ou falta está marcada **PROPOSTA** com recomendação, aguardando ratificação do autor.
 **Estrutura:** segue as 9 seções de `referencias-design/ficha-tecnica/MODELO-FICHA-TECNICA.md`, precedidas de identificação/autoridade (§0) e seguidas de especificações técnicas de produção (§10), critérios de aceite e revisão de incongruência (§11) e consumo pelos agentes de design (§12) — seções acrescentadas porque sem elas a revisão não tem contra o que conferir (sugestão já registrada em `retomada/05-arte-animacao-ui.md` §b).
@@ -193,6 +193,20 @@ Em 2026-12-25, 17:10 -03, o autor detalhou a direção tela a tela a partir das 
 - **Controle:** o modelo é o das telas de luta da referência (§7.2/§7.3/§7.4) — direção confirmada pelo autor, sem mudança no Prompt 3.2 já entregue.
 
 Nada da §7.5 bloqueia o Marco 0 nem autoriza implementação de escala: equipamentos, moedas, loja mística, PvP e runas são sistemas atrás do portão da fatia vertical, com design próprio antes de qualquer prompt.
+
+### 7.6 Vídeo de referência de gameplay/transição — travessia de salas [TRAVADO — autor, 2026-12-25]
+
+Em 2026-12-25, 17:18 -03, o autor enviou o vídeo https://www.youtube.com/watch?v=LJub8o--5as ("Shadow Hunter: Lost World All Boss (No Death)") como referência de **gameplay, combos e mudança de tela**: na passagem para a tela do chefão **não há tela de carregamento — ele só atravessa uma porta**; "isso é interessante incrementar também". Registro completo em `docs/direcao-sistemas-telas-2026-12-25.md` §6.1. Resumo normativo da travessia entre as 3–4 salas da fase (§7.5):
+
+- **Limiar contínuo, sem loading nem fade:** a troca de sala acontece cruzando a borda/limiar arquitetônico (arcos, pilares, vão de porta como moldura visual desenhada à mão), correndo, pulando ou com dash; a **sala adjacente é pré-carregada** nos bastidores.
+- **HUD, cronômetro e momento preservados** na travessia — sem reset de velocidade/estado ao cruzar.
+- **Indicador "GO" com seta na borda** quando a sala libera, no traço do jogo, some ao cruzar.
+- **Continuidade de arquitetura e paleta** entre salas: mesmo lugar continuando, silhueta escura com luz forte de fundo.
+- **Sala do chefão:** HUD some para **cinemática curta de apresentação** (chefão enorme do lado oposto) e volta com a barra do chefão inferior central 65%/35%; apresentação, não carregamento.
+- **Ressalva da porta:** no vídeo não há porta física animada abrindo — a passagem é limiar/borda; porta ornamentada só aparece ao fundo em tela de conclusão, sem travessia. A "porta" do Blood Song é o limiar/moldura gótica que se cruza sem parar; folha que abre seria decisão nova do autor.
+- **Combos/feel:** contador e dano grandes, dash com rastro, arcos de luz no ar e no chão, jogador pequeno contra chefões enormes — régua de feel dos pilares, sem copiar arte/animação/layout da referência.
+
+Orçamento de pré-carregamento, retorno de sala, duração/skip da cinemática e costura de câmera/parallax no limiar **[A DETALHAR]** no Marco 2 e a provar na fatia; nada da §7.6 muda o Prompt 3.2 nem bloqueia o Marco 0.
 
 ## 8. Referências aprovadas
 
