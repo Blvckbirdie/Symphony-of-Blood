@@ -155,8 +155,10 @@
 7. **Não alterar cânone nem números de gameplay** para "fazer caber".
    Número errado ou ausente = reportar com arquivo:linha.
 8. **Não regredir o motor**: `ctest` sem regressão é bloqueante — total
-   de checks **≥ 10.987** (piso após o Prompt 3 mergeado; ou ≥ total real registrado, se
-   divergir com explicação; o piso só pode subir) e 0 falhas, em todo
+   de checks **≥ 17.359** (piso registrado na validação do Prompt 3.2,
+   `andamento/validacao-prompt3-2-hud-seis-propostas.md`, a vigorar com o
+   merge das PRs #17 e #18 do umbra25d; na `main` atual o piso mergeado é
+   10.987; o piso só pode subir) e 0 falhas, em todo
    prompt que toca o motor. Toda API nova nasce com teste.
 9. **Não mover a trave dos critérios** depois de medir (vale sobretudo
    para o spike mobile): critério escrito antes é o critério julgado.
@@ -792,6 +794,12 @@ arte aprovada: o veredito visual final é do autor sobre as capturas.
   explícita para os Prompts 8/9; contraste ≥ 4,5:1 por tela; custo de
   UI sem upload tela cheia; **aprovação visual final é do autor**.
 - **Testes:** `ctest` sem regressão **≥ 10.987 checks**, 0 falhas.
+- **Estado (2026-12-25):** executado e **validado tecnicamente com
+  ressalvas** (PR #18 do umbra25d @ `f5e3dfc`, empilhada sobre a PR #17;
+  ctest 17.359/17.359, 0 falhas; contraste 11,08:1–14,72:1; custo de UI
+  0 B upload, P50 0,0146 ms). **Visual aguardando veredito do autor**;
+  merge das PRs #17/#18 e piso 17.359 aguardam esse veredito. Detalhe:
+  `andamento/validacao-prompt3-2-hud-seis-propostas.md`.
 
 ```text
 Blood Song — Marco 0, Prompt 3.2: passe de arte do HUD/controles da
