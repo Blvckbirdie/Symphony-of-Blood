@@ -64,3 +64,37 @@ incorporadas.
   memória, grau de sangue já decidido (escala S0–S4).
 - Spike mobile (Prompt 4) ganha adendo: flag de hot-reload, SPIR-V
   embarcado, decisão de backend iOS e aparelhos de referência.
+
+
+## Adendo — relatório completo (seção 6 era a lista acima)
+
+Dados novos conferidos e incorporados:
+
+- **Commit-base `044e40db`**, árvore limpa, nenhuma linha alterada,
+  build release 73/73 sem warnings, `ctest` 9.848 checks, 0 falhas,
+  8,36 s. Bootstrap executado como mandado: só leitura e medição.
+- **Texel-a-texel quantificado:** sprite 512×512 a 34% de cobertura
+  = 22.269 quads / 133.614 vértices/frame e 103 ms P50 para UM
+  sprite (Lavapipe); opaco total = 393.216 vértices. Ghosts/
+  afterimages também são texel-a-texel. Consequência: flipbook é a
+  lacuna bloqueante nº 1 com número, e o teto do caminho legado no
+  Prompt 2 fica ordens abaixo disso; ghost usa quad flipbook.
+- **Overlay HUD em CPU:** 8,66 ms P50 / 10,08 ms P95 em 1920×1080
+  (~60% do orçamento de frame). Consequência registrada no Prompt 3:
+  eliminar o overlay tela cheia do HUD é critério central, com
+  custo antes/depois medido.
+- **ECS decorativo no demo:** entidades sem `emplace` de componentes
+  reais. Registrado no Prompt 5: arena com ECS de verdade.
+- **Save v1 fechado:** rejeita chave desconhecida e `version != 1`.
+  Prompt 3 implementa save v2 com migração ou config dedicado com
+  CRC32, com testes.
+- **`SdlGpuBackend` é stub confirmado**, não aproveitável como RHI —
+  não entra como atalho para iOS/mobile.
+- **Piso bloqueante adotado como proposto pelo Antigravity:**
+  `umbra_tests` ≥ 7.719 **e** total ≥ 9.848 enquanto
+  `umbra_descent_tests` estiver no build padrão; se o demo sair do
+  build, o piso passa a ser `umbra_tests` ≥ 7.719 mais os testes
+  novos do jogo, registrado em relatório. Justificativa: protege a
+  suíte do motor sem amarrar o projeto ao demo para sempre.
+- **SPIR-V:** 21 shaders compilados, 10 `vk_*` ativos lidos soltos;
+  embarque obrigatório no APK/bundle iOS já está no adendo do spike.
