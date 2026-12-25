@@ -267,3 +267,32 @@ ficha estética) — muito distante ainda. Registro normativo na ficha
 - Só depois do novo veredito visual do autor as PRs mergeiam como base
   e a sequência segue ao Prompt 4 (spike mobile). Nada aqui fecha
   economia, PvP ou sistemas completos, que seguem pós-portão.
+
+## 11. Observação do autor: visto de forma 3D, nada estático (2026-12-25, 18:08 -03)
+
+Nas palavras do autor: "não tem que estar estático igual está ali no
+exemplo que você deu no 3.2, ele tem que ser visto de forma 3D igual no
+Shadow Hunter, entendeu? Essa é outra observação também a ser feita.
+Você pode alterar o comando para a gente consertar isso lá no
+Antigravity, por favor."
+
+Registro normativo na ficha estética §7.8. O Prompt 3.3 foi alterado no
+mesmo dia para incluir a apresentação 3D/2.5D como requisito explícito,
+sem perder o resto do passe de aproximação:
+
+- Cena vista com profundidade: camadas em parallax real com a câmera se
+  movendo (primeiro plano/meio/fundo), chão com perspectiva, luz e
+  sombra dando volume, personagens com presença tridimensional na
+  leitura (escala, sombra no chão, iluminação) mesmo com arte 2D à mão,
+  usando a Camera25D e o pipeline 2.5D do Umbra25D — sem prometer 3D
+  poligonal completo se o motor não o entrega neste marco, com a
+  fronteira declarada no retorno.
+- Seleção/equipamentos/PvP: herói grande com profundidade — fundo em
+  camadas, aura e partículas em planos distintos, leve movimento de
+  câmera/respiro; nunca boneco colado em painel estático.
+- HUD/controles legíveis sobre a cena com profundidade, centro livre.
+- Prova em sequências animadas de câmera/parallax, travessia com
+  profundidade e cinemática do chefão com escala/profundidade; tabela
+  de aproximação com a linha "profundidade/3D".
+- Critério §7.1–§7.8, contraste ≥ 4,5:1, piso de 17.359 checks, menus
+  aprovados no 3.1 sem regressão; aprovação visual final é do autor.

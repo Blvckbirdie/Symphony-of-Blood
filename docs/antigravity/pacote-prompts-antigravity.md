@@ -1090,32 +1090,44 @@ final é do autor sobre as capturas, e economia/PvP/sistemas
 completos são marcos próprios pós-portão.
 ```
 
-## Prompt 3.3 — Aproximação visual e de animação à referência (veredito do autor sobre o 3.2)
+## Prompt 3.3 — Aproximação visual, de animação e de profundidade 3D/2.5D à referência (veredito do autor sobre o 3.2)
 
 - **Objetivo:** fechar a distância que o autor reprovou em 2026-12-25,
   18:06 -03 ("o design e a animação têm que ser mais próximos daquilo
   que eu tinha mostrado nos links do Shadow Hunter; muito distante
   ainda") entre o HUD/controles e as seis telas novas do 3.2 e as
   referências oficiais (Lost Worlds, Offline Premium e vídeo de
-  chefões) como régua de layout, acabamento **e animação**, com tempero
+  chefões) como régua de layout, acabamento, **animação e profundidade**
+  — observação do autor em 2026-12-25, 18:08 -03: "não tem que estar
+  estático igual está ali no exemplo que você deu no 3.2, ele tem que
+  ser visto de forma 3D igual no Shadow Hunter" (ficha §7.8) — com tempero
   Demon Slayer e sem copiar arte. Personagens grandes e característicos
   com retratos dedicados dos 5 heróis e anel do retrato vazado;
-  HUD/controles no acabamento da referência; cenário pintado em
-  camadas com arco gótico pintado e GO em chamas; animação (aura em
+  HUD/controles no acabamento da referência; cena vista de forma
+  3D/2.5D — parallax real com câmera se movendo (primeiro plano/meio/
+  fundo), chão com perspectiva, luz/sombra com volume, personagens com
+  presença tridimensional na leitura (escala, sombra no chão,
+  iluminação) sobre a Camera25D/pipeline 2.5D, sem prometer 3D
+  poligonal completo fora do motor; arco gótico pintado com espessura
+  e GO em chamas; animação (aura em
   chamas, cortes em fitas, dash com rastro, hit-stop/dano, transições,
   cinemática do chefão) provada em sequência de capturas ou GIF/vídeo
   curto, não só imagem parada.
-- **Entrada:** ficha técnica estética §7–§7.7;
-  `docs/direcao-sistemas-telas-2026-12-25.md` §10;
+- **Entrada:** ficha técnica estética §7–§7.8;
+  `docs/direcao-sistemas-telas-2026-12-25.md` §10–§11;
   `andamento/validacao-prompt3-2-hud-seis-propostas.md` (placeholders
   declarados a eliminar); base empilhada PR #17 (3.1) + PR #18 (3.2) do
   umbra25d, sem mergear nenhuma como arte aprovada.
-- **Saída esperada:** passe de arte/animação sobre a estrutura do 3.2,
-  capturas antes/depois lado a lado em 16:9 e ~19,5:9, prova animada,
-  tabela de aproximação elemento a elemento e fronteira honesta do que
-  não couber no Marco 0.
+- **Saída esperada:** passe de arte/animação/profundidade sobre a
+  estrutura do 3.2, capturas antes/depois lado a lado em 16:9 e
+  ~19,5:9, prova animada (incluindo câmera/parallax em movimento,
+  travessia com profundidade e cinemática do chefão com escala/
+  profundidade), tabela de aproximação elemento a elemento com a
+  linha "profundidade/3D" e fronteira honesta do que não couber no
+  Marco 0, incluindo a fronteira 3D/2.5D.
 - **Critérios de aceite:** nenhum retrato placeholder (fim do Alaric
-  escurecido e do miolo opaco), nenhum fundo chapado, limiar como arco
+  escurecido e do miolo opaco), nenhum fundo chapado, nenhuma cena
+  estática — profundidade provada em sequência animada; limiar como arco
   gótico pintado; centro livre e cinco correções do HUD intactos;
   menus aprovados no 3.1 sem regressão provada por captura; animação
   provada em sequência/GIF; contraste ≥ 4,5:1 por tela; custo de UI
@@ -1125,11 +1137,14 @@ completos são marcos próprios pós-portão.
 - **Testes:** `ctest` sem regressão **≥ 17.359 checks**, 0 falhas (piso
   do 3.2, com PRs #17/#18 como base empilhada).
 - **Estado (2026-12-25):** preparado após o veredito de reprovação
-  visual do 3.2; aguardando o autor colar no Antigravity.
+  visual do 3.2 e alterado no mesmo dia com a observação de
+  profundidade 3D/2.5D do autor (18:08 -03, ficha §7.8); aguardando o
+  autor colar no Antigravity.
 
 ```text
-Blood Song — Marco 0, Prompt 3.3: passe de APROXIMAÇÃO VISUAL E DE
-ANIMAÇÃO à referência, sobre a estrutura técnica dos Prompts 3, 3.1 e
+Blood Song — Marco 0, Prompt 3.3: passe de APROXIMAÇÃO VISUAL, DE
+ANIMAÇÃO E DE PROFUNDIDADE 3D/2.5D à referência, sobre a estrutura
+técnica dos Prompts 3, 3.1 e
 3.2 (Umbra25D, Blvckbirdie/umbra25d). Base de trabalho: as PRs #17
 (3.1) e #18 (3.2) empilhadas — construa sobre a #18, sem mergear
 nenhuma das duas como arte aprovada. Não implemente gameplay
@@ -1151,6 +1166,23 @@ animação. Placeholder técnico NÃO é arte aprovada, e imagem parada
 sozinha não prova animação: a aprovação é do autor, por capturas em
 sequência e prova animada curta.
 
+Observação adicional do autor (2026-12-25, 18:08 -03), parte deste
+prompt: "não tem que estar estático igual está ali no exemplo que
+você deu no 3.2, ele tem que ser visto de forma 3D igual no Shadow
+Hunter, entendeu? Essa é outra observação também a ser feita."
+Ou seja: além de design e animação próximos da referência, a cena
+tem que ser VISTA COM PROFUNDIDADE — apresentação 3D/2.5D, nada
+estático nem chapado como nas capturas do 3.2. O Umbra25D nasceu
+para isso (jogo 2D com visuais 3D): use a Camera25D e o pipeline
+2.5D existentes para entregar profundidade real de leitura —
+camadas em parallax com a câmera se movendo, primeiro plano, meio
+e fundo, chão com perspectiva, luz e sombra dando volume e
+personagens com presença tridimensional na leitura (escala, sombra
+no chão, iluminação) mesmo com a arte 2D desenhada à mão. Não
+prometa 3D poligonal completo se o motor não o entrega neste marco:
+o requisito é a leitura de profundidade da referência; onde o
+motor limitar, declare a fronteira no relatório em vez de fingir.
+
 Régua de aproximação (layout, acabamento E animação — nunca arte
 para copiar): as três referências oficiais do autor — Shadow
 Hunter: Lost Worlds (https://www.taptap.io/br/app/229743, ficha
@@ -1159,17 +1191,17 @@ Hunter: Lost Worlds (https://www.taptap.io/br/app/229743, ficha
 chefões (https://www.youtube.com/watch?v=LJub8o--5as, ficha §7.6) —
 com o tempero Demon Slayer (aura em chamas na cor do herói, cortes
 em fitas/arcos, sangue estilizado localizado, poses dramáticas) e o
-critério §7.1–§7.6 inteiro: desenho gótico feito à mão, tinta forte,
+critério §7.1–§7.8 inteiro: desenho gótico feito à mão, tinta forte,
 textura pictórica visível em tamanho real, contorno de nanquim
 definido, moldura desenhada à mão, contraste texto/fundo ≥ 4,5:1
 medido e reportado por tela. Arte que "parecer Shadow Hunter"
 (ícone, moldura, personagem ou composição reconhecível) reprova
 como desvio de identidade, do mesmo modo que arte que "parecer
 LoL". Aproximar é atingir o mesmo nível de presença, leitura,
-volume e energia — com desenho próprio.
+volume, profundidade e energia — com desenho próprio.
 
 Leia antes: referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md
-§7 a §7.7 e docs/direcao-sistemas-telas-2026-12-25.md no repo
+§7 a §7.8 e docs/direcao-sistemas-telas-2026-12-25.md no repo
 Blvckbirdie/Symphony-of-Blood, e o relatório/validação do Prompt 3.2
 (andamento/validacao-prompt3-2-hud-seis-propostas.md), incluindo os
 placeholders declarados que este passe elimina.
@@ -1190,7 +1222,12 @@ Escopo — atacar a distância de forma concreta e mensurável:
    imagem do jogador aparece dentro do anel, sem miolo opaco
    cobrindo o rosto. Na seleção, trocar de herói anima a transição
    (aura acende na cor nova, destaque entra com movimento), não é
-   troca seca de sprite.
+   troca seca de sprite. Nas telas de seleção, equipamentos e PvP o
+   herói grande tem PROFUNDIDADE: fundo em camadas (primeiro plano,
+   meio e fundo em planos distintos), aura e partículas em planos
+   separados do corpo, sombra no chão e leve movimento de
+   câmera/respiro deslocando os planos entre si — nunca boneco
+   colado em painel estático.
 
 2) HUD/controles no acabamento da referência: botões CIRCULARES
    escuros translúcidos com volume/luz pintados e ícones dourados
@@ -1208,17 +1245,38 @@ Escopo — atacar a distância de forma concreta e mensurável:
    barras finas sobre inimigos; barra do chefão inferior central
    com nome e marcas 65%/35%. Centro livre, nenhuma habilidade no
    meio, nenhum controle de setas — as cinco correções do autor
-   continuam valendo inteiras.
+   continuam valendo inteiras. O HUD e os controles continuam
+   legíveis SOBRE a cena com profundidade: translucidez e contraste
+   medidos contra o fundo em movimento, sem o cenário roubar a
+   leitura dos botões nem os botões taparem o centro livre.
 
-3) Cenário/fundo com profundidade: fundo pintado em camadas com
-   parallax, silhueta escura e luz forte de fundo contextualizada
-   com a fase (catedral/floresta do Estágio 1 na cena de prova),
-   névoa/partículas e textura viva — fim do fundo chapado de painel
-   atrás das telas novas e do HUD. O limiar entre salas vira ARCO
-   GÓTICO PINTADO desenhado à mão (ferro retorcido/pedra com
-   textura, luz vazando pela abertura) — fim da coluna geométrica
-   placeholder. O indicador GO em chamas na borda pulsa/aponta com
-   movimento e some ao cruzar o limiar.
+3) Cena vista de forma 3D/2.5D — nada estático, nada chapado
+   (observação do autor, 18:08 -03): a cena de jogo e as telas novas
+   são apresentadas com PROFUNDIDADE, como na referência. Fundo
+   pintado em camadas com parallax REAL — primeiro plano, plano de
+   jogo/meio e fundo se deslocando em velocidades distintas com a
+   câmera se movendo (Camera25D), não camadas coladas numa imagem
+   única; chão com perspectiva e leitura de piso onde o personagem
+   pisa; silhueta escura e luz forte de fundo contextualizada com a
+   fase (catedral/floresta do Estágio 1 na cena de prova), névoa e
+   partículas em planos distintos e textura viva — fim do fundo
+   chapado de painel atrás das telas novas e do HUD. Personagens
+   com presença tridimensional na leitura mesmo com arte 2D à mão:
+   escala coerente com o plano, sombra projetada no chão que
+   acompanha pulo/dash, iluminação e luz de recorte separando o
+   corpo do fundo, chefão enorme ganhando escala e profundidade na
+   arena. O limiar entre salas vira ARCO GÓTICO PINTADO desenhado à
+   mão (ferro retorcido/pedra com textura, luz vazando pela
+   abertura) com espessura e planos — primeiro plano do arco
+   passando à frente da câmera na travessia — fim da coluna
+   geométrica placeholder. O indicador GO em chamas na borda
+   pulsa/aponta com movimento e some ao cruzar o limiar. Fronteira
+   honesta: profundidade de leitura 2.5D sobre o pipeline existente
+   (Camera25D, flipbook, quad texturizado); se algum elemento da
+   referência exigir 3D poligonal que o motor não entrega neste
+   marco, declare no relatório o que foi aproximado por camadas/
+   luz/escala e o que fica para marco próprio — sem fingir 3D
+   completo nem entregar cena estática disfarçada.
 
 4) Animação como critério de aceite, não enfeite: aura pulsando em
    chamas ondulantes (forma de chama, não só contorno aceso);
@@ -1229,7 +1287,12 @@ Escopo — atacar a distância de forma concreta e mensurável:
    painéis, troca de herói, abertura da loja/runas); cinemática de
    entrada do chefão com movimento (HUD some, chefão enorme entra
    do lado oposto com apresentação, HUD volta com a barra do
-   chefão). Tempos e curvas como dado editável, sem quebrar a
+   chefão); e a CÂMERA em movimento como parte da animação —
+   parallax deslocando os planos, leve respiro/deriva nas telas de
+   herói, travessia de salas com o primeiro plano passando e a
+   cinemática do chefão com escala/profundidade (chefão enorme
+   entrando em plano próprio contra o fundo). Tempos e curvas como
+   dado editável, sem quebrar a
    janela de combo de 1,6 s nem os números de combate. Se algum
    elemento de animação da referência não couber no Marco 0 (por
    exemplo, folha completa de movimentos do herói em combate, que
@@ -1248,7 +1311,10 @@ preservados (exemplos [A DETALHAR] continuam marcados e sem efeito
 em combate/economia); toque ≥ 64×64 px configurável e persistido;
 atlas ≤ 2048×2048; âncoras seguras ≥ 48 px; paisagem obrigatória no
 mobile; texto ≥ 20 px em 1080p; contraste ≥ 4,5:1 medido e
-reportado por tela. Menus aprovados no 3.1: captura de regressão
+reportado por tela. A profundidade não pode quebrar o orçamento:
+custo das camadas/parallax/partículas medido antes/depois na mesma
+cena e declarado; se estourar, reduza camada/partícula antes de
+achatar a cena. Menus aprovados no 3.1: captura de regressão
 antes/depois provando que não mudaram.
 
 Aceite (todos, com evidência):
@@ -1261,35 +1327,49 @@ Aceite (todos, com evidência):
   equipamentos com os 6 slots; barra de moedas e loja mística;
   versus PvP com os dois heróis grandes; runas/órbita nos três
   focos com conectores desenhados; sequência de travessia (sala com
-  GO em chamas, arco gótico pintado, sala seguinte, cinemática do
-  chefão sem HUD, luta com barra do chefão). Nenhum ícone de
-  habilidade no centro; nenhum controle de setas; nenhum retrato
-  placeholder; nenhum fundo chapado.
-- PROVA DE ANIMAÇÃO: para cada item animado (aura em chamas, corte
-  em fita, dash com rastro, hit-stop + dano, combo pulsando,
-  indicador de borda, GO, troca de herói, transições de tela,
-  cinemática do chefão), sequência de capturas numerada quadro a
+  GO em chamas, arco gótico pintado com espessura/planos, sala
+  seguinte, cinemática do chefão sem HUD com escala/profundidade,
+  luta com barra do chefão); e capturas da cena em dois pontos de
+  câmera distintos provando os planos (primeiro plano/meio/fundo,
+  chão com perspectiva, sombra do personagem no chão). Nenhum ícone
+  de habilidade no centro; nenhum controle de setas; nenhum retrato
+  placeholder; nenhum fundo chapado; nenhuma cena estática.
+- PROVA DE ANIMAÇÃO E PROFUNDIDADE: para cada item animado (aura em
+  chamas, corte em fita, dash com rastro, hit-stop + dano, combo
+  pulsando, indicador de borda, GO, troca de herói, transições de
+  tela, cinemática do chefão) E para a profundidade (câmera/
+  parallax em movimento deslocando primeiro plano/meio/fundo,
+  respiro de câmera nas telas de herói, travessia de salas com o
+  primeiro plano do arco passando, cinemática do chefão com
+  escala/profundidade, sombra do personagem acompanhando pulo/
+  dash), sequência de capturas numerada quadro a
   quadro OU GIF/vídeo curto gerado do headless, com duração e
   quadros declarados — imagem parada não conta como prova de
   animação. Se a ferramenta de captura animada não existir ainda,
   entregue as sequências quadro a quadro e declare a fronteira.
 - Tabela de aproximação: para cada elemento, o que a referência
   mostra (descrito, sem copiar arte), como estava no 3.2 e como
-  ficou no 3.3 — para o autor julgar a distância restante.
+  ficou no 3.3 — incluindo a linha "profundidade/3D" (cena estática
+  do 3.2 × apresentação 2.5D com parallax/câmera/planos do 3.3) —
+  para o autor julgar a distância restante.
 - Contraste ≥ 4,5:1 por tela; pseudo-locale sem estourar layout nas
   telas refeitas; custo de UI antes/depois sem upload tela cheia;
   ctest SEM REGRESSÃO bloqueante: total ≥ 17.359 checks, 0 falhas
   (15.230 umbra_tests + 2.129 umbra_descent_tests, piso do 3.2 com
   as PRs #17/#18 como base empilhada), com testes novos para o que
   nascer neste passe (anel vazado, retratos dedicados por herói,
-  estados animados/tempos como dado, prova de que menus aprovados
-  não regrediram).
+  estados animados/tempos como dado, fatores de parallax/ordenação
+  de planos e sombra no chão como dado, prova de que menus
+  aprovados não regrediram).
 
 Entregue: diff, capturas antes/depois lado a lado, sequências/GIFs
 de prova de animação, tabela de aproximação, tabela de contraste
 por tela, saída do ctest (total antes/depois), custo de UI
 antes/depois e lista honesta do que continua placeholder/[A
-DETALHAR] ou fora do Marco 0, com a fronteira declarada. Não declare
+DETALHAR] ou fora do Marco 0, com a fronteira declarada — incluindo
+a fronteira 3D/2.5D: o que a profundidade entregou por camadas,
+câmera, luz e escala, e o que exigiria 3D poligonal fora deste
+marco. Não declare
 arte aprovada nem sistema completo: quem diz se aproximou o bastante
 da referência é o autor, sobre as capturas e a prova animada; as
 PRs #17/#18 só mergeiam como base depois desse veredito, e economia/
