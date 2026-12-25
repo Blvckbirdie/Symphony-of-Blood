@@ -2,7 +2,7 @@
 
 **Objetivo:** arte gótica desenhada à mão animada em tela a 60 fps, orientada a dados (atlas + sidecar), sem tocar no gameplay. É a lacuna bloqueante nº 1: hoje `flipbook` tem 0 ocorrências e o Vulkan desenha sprite como um quad por texel em CPU.
 
-**Cânone de animação que o formato precisa servir:** 1 GIF por movimento casado ao controle que o dispara; folha de **12 quadros** por movimento; **proporção travada** (mesmo tamanho do personagem em todos os quadros); micromovimentos entre poses-chave; hierarquia de **517 GIFs** (9 principais × 20+ = 180; 14 chefões × ~8 = ~112; 45 lacaios × 5 = 225); GIF é prévia de timing, **folha transparente é a fonte** para o motor; cadências irregulares por movimento (idle ~8 fps, andar ~10, correr ~14, esquiva/golpes 16–18, Ultimate ~14 — reprodução, não desenhos únicos obrigatórios); dano localizado (região/ferida conforme força, ângulo e ponto de impacto); 60 fps, 1920×1080 responsivo, PC + mobile.
+**Cânone de animação que o formato precisa servir:** 1 GIF por movimento casado ao controle que o dispara; folha de **12 quadros** por movimento; **proporção travada** (mesmo tamanho do personagem em todos os quadros); micromovimentos entre poses-chave; hierarquia de **517 GIFs** (9 principais × 20+ = 180; 14 chefões × ~8 = ~112; 45 lacaios × 5 = 225); GIF é prévia de timing, **folha transparente é a fonte** para o motor; cadências irregulares por movimento (idle ~8 fps, andar ~10, correr ~14, esquiva/golpes 16–18, Ultimate ~14 — reprodução, não desenhos únicos obrigatórios); dano localizado (região/ferida conforme força, ângulo e ponto de impacto); 60 fps, 1920×1080 responsivo, Android, iOS e PC jogáveis.
 
 ---
 
@@ -11,7 +11,7 @@
 Confirmar no código atual do `Blvckbirdie/umbra25d` e registrar em relatório curto (arquivo:linha), corrigindo o inventário se divergir:
 
 1. Commit-base e versão: CMake declara 1.1.1 × cânone 1.1.0 (`CMakeLists.txt:4`, `CHANGELOG.md:7-9`) — fixar o commit-base do trabalho e registrar a divergência, sem "corrigir" em silêncio.
-2. Build limpo (`release`) e `ctest --preset release`: total real de checks (esperado ≥7.625) — esse total vira o piso bloqueante deste pacote.
+2. Build limpo (`release`) e `ctest --preset release`: total real de checks (esperado ≥9.848) — esse total vira o piso bloqueante deste pacote.
 3. `SpriteDrawCmd` (`include/umbra/rhi/Rhi.hpp:36-46`): campos reais (posição/tamanho/z/flip/alpha/ghost) e confirmar ausência de retângulo UV.
 4. Caminho texel-a-texel no Vulkan (`src/rhi/VulkanSwapchain.cpp:2091-2163`; idem `VulkanBackend.cpp:1879+`): passo 2 se ≥48×48, descarte alpha<0,35, mesmo vertex buffer da geometria. Medir vértices/frame de um sprite 512×512 de teste.
 5. Shader texturizado dormente `shaders/gbuffer_sprite25d.vert` (`uUvRect`): compila para SPIR-V mas nunca é carregado (`VulkanBackend.cpp:1369-1376`) — confirmar se é reaproveitável ou se o passe atual (5 passes, HDR RGBA16F) pede shader novo no mesmo estilo.
@@ -29,7 +29,7 @@ Quatro peças, nada além:
 
 1. **Dados de clip (arquivo, não código):** atlas PNG (albedo; normal/DRMO/emissive opcionais, via `PngCodec`) + sidecar JSON versionado com quadros, pivô, timing, loop e eventos (§3). Atlas ≤2048×2048 (orçamento mobile já registrado), por grupo (herói, inimigos do estágio, chefão, cenário, UI).
 2. **Tipos mínimos** em `include/umbra/art/Flipbook.hpp` (ou equivalente na costura `art`): `FlipbookClip` + `FlipbookPlayer` determinístico em ticks de 120 Hz, componente ECS registrável, **sem alocação no tick**.
-3. **Desenho texturizado de verdade:** `uv_rect` (offset+escala) no `SpriteDrawCmd` e **um quad texturizado por sprite** nos backends Vulkan (ativando/adaptando o `gbuffer_sprite25d` com cache de textura por atlas) e software (amostrar sub-retângulo). O caminho texel-a-texel fica só para sprites procedurais pequenos/legado, com teto explícito de vértices e aviso em log quando excedido.
+3. **Desenho texturizado de verdade:** `uv_rect` (offset+escala) no `SpriteDrawCmd` e **um quad texturizado por sprite** nos backends Vulkan e software (amostrar sub-retângulo). **Correção do bootstrap (2026-12-24):** o `gbuffer_sprite25d` NÃO é drop-in — espera 3 MRTs deferred e o pipeline ativo é Forward+ HDR single-attachment; o shader de flipbook é novo, no estilo `vk_*`, reaproveitando só o conceito de `uUvRect`, com cache de textura por atlas. O caminho texel-a-texel fica só para sprites procedurais pequenos/legado, com teto explícito de vértices e aviso em log quando excedido.
 4. **Conversor GIF/folha → atlas+sidecar** como ferramenta offline (não runtime): recebe a folha transparente de 12 quadros (fonte) ou o GIF de prévia (timing), valida proporção travada/canvas/pivô contra o manifesto e emite atlas+sidecar. Runtime nunca decodifica GIF.
 
 Fora do escopo mínimo: blend entre clips, IK 2D, editor de animação, crossfade (se um dia necessário, é troca de alpha entre dois quads — depois).
@@ -95,7 +95,7 @@ O cânone pede o boneco mostrando onde tomou o dano (região, ferida e sangramen
 
 1. Cada quadro declara `hurt_regions` (§3.1). Ao registrar um hit, o combate resolve o ponto de impacto (mundo → canvas do quadro atual, respeitando flip/pivô) para uma região nomeada e emite evento de dano com `{regiao, forca, angulo, ponto}`.
 2. A reação visual mínima desta extensão: trocar para o clip de dano correspondente e posicionar efeito de impacto (flash/partícula pintada) no ponto/região — sem exigir arte de ferida por região nesta etapa.
-3. Arte de ferida por região (overlay por região × severidade) é camada posterior sobre o mesmo dado; o **grau de sangue/ferida em tela é decisão pendente do autor** — o mecanismo não presume o teto visual.
+3. Arte de ferida por região (overlay por região × severidade) é camada posterior sobre o mesmo dado; o **grau de sangue já está decidido** (`docs/decisoes-2026-12-24/grau-de-sangue.md`, escala S0–S4, overlay sobre sprite limpo) — o mecanismo nasce compatível com essa escala.
 4. Teste: hit sintético em ponto conhecido de quadro conhecido resolve para a região esperada, inclusive espelhado.
 
 ### 3.4 Orçamento 60 fps (o número que reprova)
@@ -103,7 +103,7 @@ O cânone pede o boneco mostrando onde tomou o dano (região, ferida e sangramen
 - **Vértices:** 6 por sprite flipbook (contra ~157 mil do caminho texel-a-texel para um 512×512). Cena de referência da fatia: herói + até 12 lacaios + chefão + projéteis/VFX — teto proposto: ≤ 2.000 sprites flipbook/frame (12 mil vértices), folga enorme; o gargalo passa a ser fill-rate de overdraw, medido no spike mobile (pacote 03).
 - **Draw calls:** agrupar por atlas (1 bind por atlas por passe); teto proposto ≤ 32 binds de atlas/frame na cena de referência.
 - **CPU:** avanço de players sem alocação; nenhum decode de PNG/GIF em runtime de gameplay (atlas carregado na entrada da fase/área).
-- **Memória:** atlas ≤2048×2048 RGBA8 = 16 MB descomprimido por atlas; orçamento da fatia: herói + estágio 1 + chefão + UI ≤ 4 atlas residentes (64 MB) — compressão de textura (ASTC/BC) é decisão posterior medida no spike, não presumida.
+- **Memória:** atlas ≤2048×2048 RGBA8 = 16 MB descomprimido por atlas, carregado como textura RGBA8 direto — **nunca** via `load_multilayer_sprite_png`, que expande para 56 B/px (~234,9 MB num atlas 2048×2048, validado no bootstrap); orçamento da fatia: herói + estágio 1 + chefão + UI ≤ 4 atlas residentes (64 MB) — compressão de textura (ASTC/BC) é decisão posterior medida no spike, não presumida.
 - **Frame:** P95 ≤ 16,7 ms na cena de referência desktop; o mesmo recorte é medido em aparelho no pacote 03.
 
 ## 4. Critérios de aceite testáveis
@@ -119,7 +119,7 @@ O cânone pede o boneco mostrando onde tomou o dano (região, ferida e sangramen
 ## 5. Testes exigidos
 
 - Novos testes em `ctest` para: avanço de quadro/duração irregular, loop/once/ping-pong, eventos por tick, `finished()`, velocidade (slow-mo), validação de sidecar (casos bons e ruins), resolução de região de dano (normal e espelhado), contagem de vértices do comando com `uv_rect`.
-- **`ctest` sem regressão, bloqueante: total de checks ≥ 7.625** (ou ≥ total real registrado no bootstrap, se maior/divergente com explicação) e 0 falhas, nos presets que a CI já cobre (Linux GCC/Clang/ASan, Windows MSVC, sem editor).
+- **`ctest` sem regressão, bloqueante: total de checks ≥ 9.848** (ou ≥ total real registrado no bootstrap, se maior/divergente com explicação) e 0 falhas, nos presets que a CI já cobre (Linux GCC/Clang/ASan, Windows MSVC, sem editor).
 - Smoke headless dos executáveis existentes antes/depois.
 
 ## 6. Prompt pronto para colar no Google Antigravity
@@ -132,7 +132,7 @@ jogo Blood Song. Não implemente gameplay. Siga exatamente esta ordem:
 1) BOOTSTRAP PRIMEIRO, sem codar: confirme no código e reporte com
 arquivo:linha — commit-base e divergência de versão (CMake 1.1.1 × cânone
 1.1.0); build release limpo; total real de checks do ctest (esperado
-≥7.625, esse total vira piso bloqueante); campos reais de SpriteDrawCmd
+≥9.848, esse total vira piso bloqueante); campos reais de SpriteDrawCmd
 (include/umbra/rhi/Rhi.hpp) e ausência de retângulo UV; caminho de desenho
 de sprite texel-a-texel no Vulkan (src/rhi/VulkanSwapchain.cpp) com
 vértices/frame medidos para um sprite 512×512; estado do shader dormente
@@ -182,7 +182,7 @@ frame ≤16,7 ms no desktop, com números no relatório.
 4) TESTES: testes novos no ctest para avanço/duração irregular, modos de
 loop, eventos, finished, set_speed, validação de sidecar, região de dano
 e vértices com uv_rect. ctest SEM REGRESSÃO é bloqueante: total de checks
-≥7.625 (ou ≥ total real do bootstrap) e 0 falhas. Smoke headless dos
+≥9.848 (ou ≥ total real do bootstrap) e 0 falhas. Smoke headless dos
 executáveis existentes antes/depois.
 
 Entregue: relatório do bootstrap, diff da extensão, saída do ctest

@@ -14,7 +14,7 @@
 
 Confirmar no código atual do `Blvckbirdie/umbra25d` e registrar (arquivo:linha):
 
-1. Commit-base, divergência 1.1.1 × 1.1.0, build `release` desktop limpo e total real do `ctest` (piso ≥7.625 checks) — o spike não pode regredir o PC; esse é o antes.
+1. Commit-base, divergência 1.1.1 × 1.1.0, build `release` desktop limpo e total real do `ctest` (piso ≥9.848 checks) — o spike não pode regredir o PC; esse é o antes.
 2. Janela/plataforma: `IWindow` + `GlfwWindow` (teclado/mouse/gamepad, superfície Vulkan via GLFW) e `HeadlessWindow` (`include/umbra/platform/Window.hpp:21-102`; `src/platform/Window.cpp:128-362`) — confirmar ausência de eventos de ciclo de vida, área segura/notch, orientação e diretórios do app.
 3. Entrada: `CharacterInput` (`include/umbra/physics/Physics2D.hpp:41-49`) e onde GLFW é lido (`Window.cpp:198-251`) — o spike alimenta **ações semânticas** (pacote 02), nunca dedo/tecla direto no gameplay.
 4. Vulkan: requisitos exatos e onde são exigidos — 1.3 obrigatório, `dynamicRendering`, `synchronization2`, HDR RGBA16F + D32, 5 passes, present FIFO/Mailbox/Immediate, `preTransform = caps.currentTransform` (`src/rhi/VulkanSwapchain.cpp:248-258,374-380,845,1296,1468,1547-1548`; `src/rhi/VulkanBackend.cpp:145-158,1054`); recriação de swapchain em resize (`VulkanSwapchain.cpp:1170-1443`) como base p/ perda/recriação de superfície.
@@ -71,7 +71,7 @@ Fracasso do spike **não mata o projeto — mata a hipótese** e força decisão
 
 - Roteiro repetível do recorte (instalar → jogar → 3 toques → poção → gamepad → suspender/retomar 10× → save/reabrir) executável por outra pessoa no aparelho de referência, com resultado registrado item a item contra a §4.
 - Testes novos em `ctest` para o que é testável fora do aparelho: mapeamento toque→ações semânticas (sequências sintéticas de dedos), eventos de ciclo de vida na costura de plataforma (desktop/headless), persistência de configuração/save no diretório injetado.
-- **`ctest` sem regressão, bloqueante: total de checks ≥ 7.625** (ou ≥ total real do bootstrap) e 0 falhas no desktop ao final do spike — spike não regride o PC.
+- **`ctest` sem regressão, bloqueante: total de checks ≥ 9.848** (ou ≥ total real do bootstrap) e 0 falhas no desktop ao final do spike — spike não regride o PC.
 - Números de medição arquivados com aparelho, resolução e nível de qualidade nomeados; nenhum número sem contexto.
 
 ## 6. Prompt pronto para colar no Google Antigravity
@@ -92,7 +92,7 @@ valida GPU/térmica/toque.
 
 1) BOOTSTRAP PRIMEIRO, sem codar: confirme no código e reporte com
 arquivo:linha — commit-base/divergência de versão (1.1.1 × 1.1.0), build
-release desktop e total real do ctest (piso bloqueante ≥7.625 checks);
+release desktop e total real do ctest (piso bloqueante ≥9.848 checks);
 IWindow/GlfwWindow e ausência de ciclo de vida/área segura/orientação/
 diretórios do app; onde GLFW é lido e o CharacterInput atual; requisitos
 Vulkan exatos (1.3, dynamicRendering, synchronization2, HDR RGBA16F,
@@ -142,7 +142,7 @@ projeto — reporte para decisão do autor antes da fatia vertical.
 suspend, vídeo curto do recorte — sempre com aparelho, resolução e nível
 de qualidade nomeados. Testes novos no ctest p/ mapeamento toque→ações,
 eventos de ciclo de vida e persistência em diretório injetado. ctest SEM
-REGRESSÃO no desktop ao final: total ≥7.625 checks (ou ≥ total real do
+REGRESSÃO no desktop ao final: total ≥9.848 checks (ou ≥ total real do
 bootstrap), 0 falhas.
 
 Entregue: relatório do bootstrap, relatório de decisão (o que funcionou/
@@ -159,3 +159,31 @@ não escale para fases antes da decisão do autor.
 - Piso mínimo aceitável se Vulkan 1.3 excluir aparelhos fracos (decisão com os números do spike na mão).
 - ~~iOS no lançamento ou Android primeiro~~ — **decidido**: Android, iOS e PC jogáveis no lançamento (autor, 2026-12-24 17:44 -03).
 - Quem opera o Antigravity com acesso ao repo do motor e ao aparelho.
+
+## Adendo do bootstrap (validação 2026-12-24)
+
+Divergências confirmadas no Prompt 1 que entram neste spike como
+trabalho explícito, não como surpresa:
+
+1. **Flags de desligamento:** criar `UMBRA_ENABLE_HOT_RELOAD=OFF`
+   (hoje `umbra_sample_module` e `ScriptHost.cpp`/`dlopen` não têm
+   flag) e garantir editor/baker/GLFW/ALSA/WinMM fora dos builds
+   Android/iOS. Leitura direta de GLFW existe também em
+   `apps/editor/main.cpp` (desktop/editor, fora do mobile — registrar,
+   não bloquear).
+2. **SPIR-V embarcado:** os 10 `.spv` ativos hoje são arquivos soltos
+   lidos via `std::ifstream`/`UMBRA_SHADER_SPV_DIR`; no mobile eles
+   embarcam no binário/pacote do app (APK/AAB e bundle iOS), sem
+   depender de diretório externo.
+3. **iOS sem Metal/MoltenVK (0 ocorrências):** backend a definir
+   antes do spike iOS. Proposta fundamentada para aprovação do autor:
+   **MoltenVK** primeiro — reaproveita o pipeline Vulkan 1.3 e os
+   shaders SPIR-V existentes, menor retrabalho; Metal nativo só se o
+   spike provar limite concreto (desempenho/recursos) no iPhone de
+   referência. Nada disso presume capacidade não medida: o spike
+   valida nos aparelhos de referência já calculados
+   (`docs/decisoes-2026-12-24/pendencias-resolvidas/01-aparelhos-referencia.md`:
+   Android piso Galaxy A34 5G, referência A54/Pixel 7a; iPhone piso
+   12, referência 13; PC mínimo GTX 1050 Ti/RX 560).
+4. **Piso do ctest:** 9.848 checks (0 falhas), registrado no
+   bootstrap; só pode subir.
