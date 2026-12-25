@@ -21,7 +21,7 @@
 
 1. **Bootstrap e inventário de APIs reais antes de qualquer gameplay** — cada pacote começa confirmando no código o que o inventário afirma; divergência é registrada, nunca corrigida em silêncio (incl. versão CMake 1.1.1 × cânone 1.1.0 e commit-base).
 2. **Spike mínimo no Marco 0 nas três plataformas** (mobile Android+iOS + verificação de PC jogável), com critérios escritos antes de rodar (pacote 03); PC verde não valida mobile, e vice-versa.
-3. **`ctest` sem regressão é bloqueante:** total de checks ≥ **7.625** (número alegado no README, a reverificar no bootstrap; se o total real diferir, o piso passa a ser o total real registrado, e ele só pode subir). Toda API nova nasce com teste.
+3. **`ctest` sem regressão é bloqueante:** total de checks ≥ **9.848** (número alegado no README, a reverificar no bootstrap; se o total real diferir, o piso passa a ser o total real registrado, e ele só pode subir). Toda API nova nasce com teste.
 4. **Menor extensão possível**, atrás das costuras existentes (`art`, `rhi`, `platform`, `audio`), sem framework genérico, sem reescrever o motor.
 5. Arte placeholder já no **formato final** (atlas+sidecar, fonte-atlas, strings por chave) para não refazer pipeline.
 6. Retorno do Antigravity é conferido contra o cânone e contra estes critérios antes de escalar; produção em escala só após o portão da fatia vertical 1–10.
