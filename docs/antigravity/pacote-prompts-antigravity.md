@@ -801,6 +801,25 @@ acabamento: preto/azul-petróleo/marrom/dourado envelhecido com
 acentos saturados, no traço gótico à mão do Blood Song — referência
 é régua de layout/acabamento, nunca arte para copiar.
 
+Adendo da segunda referência do autor (2026-12-25, 17:03 -03 — parte
+deste prompt): Shadow Hunter: Offline Premium
+(https://www.taptap.io/br/app/240027), ficha estética §7.4. Refinos
+de HUD que não contradizem as cinco correções nem o centro livre:
+retrato CIRCULAR emoldurado com nome/nível, HP com número e ícones
+de buff pintados junto ao HP; cronômetro/pausa/fase no superior
+direito; combo grande amarelo no meio-direita sem caixa; indicador
+vermelho de inimigo fora da tela na borda; dano flutuante com Crit
+destacado; joystick circular translúcido grande com marcações e
+botão central; arco com hierarquia por tamanho/cor — ataque bem
+maior, habilidades menores, pulo/dash em posições fixas, suprema
+(Slot 4) em cor própria brilhante (a cor da aura do herói), slot
+bloqueado cinza com cadeado e poção/consumível com contador acima
+do arco. A barra do chefão continua inferior central com nome e
+marcas 65%/35% (a referência a põe larga no topo-centro; aproveita-se
+largura/nome/leitura, não a posição). Ressalva: nenhuma captura da
+referência mostra mapa de mundo/fases — a progressão dela é em
+câmaras/estágios numerados; não invente mapa visual a partir dela.
+
 Escopo — somente a tela do jogo (HUD + controles), cinco correções:
 a) Textura e realismo no nível da tela de controle do Shadow Hunter:
    botões de ação, joystick, barras e molduras pintados com textura
