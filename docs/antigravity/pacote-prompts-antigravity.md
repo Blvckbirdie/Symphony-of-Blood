@@ -1100,9 +1100,11 @@ completos são marcos próprios pós-portão.
   chefões) como régua de layout, acabamento, **animação e profundidade**
   — observação do autor em 2026-12-25, 18:08 -03: "não tem que estar
   estático igual está ali no exemplo que você deu no 3.2, ele tem que
-  ser visto de forma 3D igual no Shadow Hunter" (ficha §7.8) — com tempero
+  ser visto de forma 3D igual no Shadow Hunter" (ficha §7.8) — e determinação do autor em 2026-12-25, 18:58 -03: mandar o 3.3 com o design do repositório Symphony-of-Blood como fonte, com os personagens atuais só de teste (ficha §7.9) — com tempero
   Demon Slayer e sem copiar arte. Personagens grandes e característicos
-  com retratos dedicados dos 5 heróis e anel do retrato vazado;
+  de TESTE, com retratos dedicados de teste dos 5 heróis no traço do
+  repositório e anel do retrato vazado — nenhum personagem de teste é
+  arte final nem cânone visual fechado;
   HUD/controles no acabamento da referência; cena vista de forma
   3D/2.5D — parallax real com câmera se movendo (primeiro plano/meio/
   fundo), chão com perspectiva, luz/sombra com volume, personagens com
@@ -1113,8 +1115,9 @@ completos são marcos próprios pós-portão.
   chamas, cortes em fitas, dash com rastro, hit-stop/dano, transições,
   cinemática do chefão) provada em sequência de capturas ou GIF/vídeo
   curto, não só imagem parada.
-- **Entrada:** ficha técnica estética §7–§7.8;
-  `docs/direcao-sistemas-telas-2026-12-25.md` §10–§11;
+- **Entrada:** design do repositório Blvckbirdie/Symphony-of-Blood
+  como fonte — ficha técnica estética §7–§7.9, referências e dados
+  registrados; `docs/direcao-sistemas-telas-2026-12-25.md` §10–§12;
   `andamento/validacao-prompt3-2-hud-seis-propostas.md` (placeholders
   declarados a eliminar); base empilhada PR #17 (3.1) + PR #18 (3.2) do
   umbra25d, sem mergear nenhuma como arte aprovada.
@@ -1123,10 +1126,13 @@ completos são marcos próprios pós-portão.
   ~19,5:9, prova animada (incluindo câmera/parallax em movimento,
   travessia com profundidade e cinemática do chefão com escala/
   profundidade), tabela de aproximação elemento a elemento com a
-  linha "profundidade/3D" e fronteira honesta do que não couber no
+  linha "profundidade/3D", lista de personagens/retratos marcados
+  como TESTE substituível e fronteira honesta do que não couber no
   Marco 0, incluindo a fronteira 3D/2.5D.
-- **Critérios de aceite:** nenhum retrato placeholder (fim do Alaric
-  escurecido e do miolo opaco), nenhum fundo chapado, nenhuma cena
+- **Critérios de aceite:** nenhum retrato reaproveitado de outro herói
+  (fim do Alaric escurecido e do miolo opaco; retratos dedicados são
+  de teste e marcados assim, nenhum personagem de teste apresentado
+  como arte final), nenhum fundo chapado, nenhuma cena
   estática — profundidade provada em sequência animada; limiar como arco
   gótico pintado; centro livre e cinco correções do HUD intactos;
   menus aprovados no 3.1 sem regressão provada por captura; animação
@@ -1137,9 +1143,11 @@ completos são marcos próprios pós-portão.
 - **Testes:** `ctest` sem regressão **≥ 17.359 checks**, 0 falhas (piso
   do 3.2, com PRs #17/#18 como base empilhada).
 - **Estado (2026-12-25):** preparado após o veredito de reprovação
-  visual do 3.2 e alterado no mesmo dia com a observação de
-  profundidade 3D/2.5D do autor (18:08 -03, ficha §7.8); aguardando o
-  autor colar no Antigravity.
+  visual do 3.2, alterado no mesmo dia com a observação de
+  profundidade 3D/2.5D do autor (18:08 -03, ficha §7.8) e com a
+  determinação de mandar o comando com o design do repositório e os
+  personagens atuais só de teste (18:58 -03, ficha §7.9); pronto para
+  o autor colar no Antigravity.
 
 ```text
 Blood Song — Marco 0, Prompt 3.3: passe de APROXIMAÇÃO VISUAL, DE
@@ -1182,6 +1190,23 @@ prometa 3D poligonal completo se o motor não o entrega neste marco:
 o requisito é a leitura de profundidade da referência; onde o
 motor limitar, declare a fronteira no relatório em vez de fingir.
 
+Determinação adicional do autor (2026-12-25, 18:58 -03), parte deste
+prompt: mandar agora este comando 3.3 COM O DESIGN DO REPOSITÓRIO, e
+os personagens desse repositório são SÓ DE TESTE. Ou seja: a fonte do
+design é o repositório Blvckbirdie/Symphony-of-Blood — ficha estética
+§7 a §7.9, documentos de direção, referências e dados registrados lá —
+e não invenção solta nem cópia da referência externa. Os personagens
+atuais (heróis, retratos e destaques usados nas telas e na cena de
+prova) são TESTE/placeholder: servem para provar estrutura, presença,
+animação e profundidade, NÃO são arte final nem cânone visual
+fechado, e serão substituídos pela arte aprovada. Nenhum personagem
+de teste vira arte aprovada por aparecer neste passe; retratos
+dedicados pedidos abaixo são estrutura de teste no traço do
+repositório, um por herói, para o autor julgar aproximação de
+design, animação e profundidade — não o personagem final. No
+relatório, liste cada personagem/retrato de teste usado e marque-o
+explicitamente como TESTE, substituível pela arte aprovada.
+
 Régua de aproximação (layout, acabamento E animação — nunca arte
 para copiar): as três referências oficiais do autor — Shadow
 Hunter: Lost Worlds (https://www.taptap.io/br/app/229743, ficha
@@ -1190,7 +1215,7 @@ Hunter: Lost Worlds (https://www.taptap.io/br/app/229743, ficha
 chefões (https://www.youtube.com/watch?v=LJub8o--5as, ficha §7.6) —
 com o tempero Demon Slayer (aura em chamas na cor do herói, cortes
 em fitas/arcos, sangue estilizado localizado, poses dramáticas) e o
-critério §7.1–§7.8 inteiro: desenho gótico feito à mão, tinta forte,
+critério §7.1–§7.9 inteiro: desenho gótico feito à mão, tinta forte,
 textura pictórica visível em tamanho real, contorno de nanquim
 definido, moldura desenhada à mão, contraste texto/fundo ≥ 4,5:1
 medido e reportado por tela. Arte que "parecer Shadow Hunter"
@@ -1199,9 +1224,11 @@ como desvio de identidade, do mesmo modo que arte que "parecer
 LoL". Aproximar é atingir o mesmo nível de presença, leitura,
 volume, profundidade e energia — com desenho próprio.
 
-Leia antes: referencias-design/ficha-tecnica/FICHA-TECNICA-ESTETICA.md
-§7 a §7.8 e docs/direcao-sistemas-telas-2026-12-25.md no repo
-Blvckbirdie/Symphony-of-Blood, e o relatório/validação do Prompt 3.2
+Leia antes, no repo Blvckbirdie/Symphony-of-Blood — que é a FONTE do
+design deste passe: referencias-design/ficha-tecnica/
+FICHA-TECNICA-ESTETICA.md §7 a §7.9, docs/direcao-sistemas-telas-
+2026-12-25.md, as referências e os dados registrados no repositório,
+e o relatório/validação do Prompt 3.2
 (andamento/validacao-prompt3-2-hud-seis-propostas.md), incluindo os
 placeholders declarados que este passe elimina.
 
@@ -1212,13 +1239,16 @@ Escopo — atacar a distância de forma concreta e mensurável:
    corpo grande, silhueta legível de imediato, pose dramática, arma
    e aura em chamas na cor do herói atrás dele, respiro/idle sutil
    (capa/cabelo/aura em movimento), nunca boneco pequeno perdido em
-   painel. Retratos DEDICADOS dos 5 heróis (Alaric, Roderick,
-   Morgana, Calenor, Borin), cada um reconhecível pela silhueta,
+   painel. Retratos DEDICADOS DE TESTE dos 5 heróis (Alaric,
+   Roderick, Morgana, Calenor, Borin), no traço do repositório e
+   marcados como TESTE substituível — estrutura para provar
+   presença/animação/profundidade, não arte final nem cânone visual
+   fechado —, cada um reconhecível pela silhueta,
    aura, arma e pose — fim do retrato do Alaric escurecido como
    placeholder de Morgana/Calenor/Borin; bloqueado se comunica por
    luz/textura/cadeado sobre o retrato próprio, nunca trocando o
-   personagem. No HUD, o retrato circular ganha ANEL VAZADO: a
-   imagem do jogador aparece dentro do anel, sem miolo opaco
+   personagem. No HUD, o retrato circular (também de teste) ganha
+   ANEL VAZADO: a imagem do jogador aparece dentro do anel, sem miolo opaco
    cobrindo o rosto. Na seleção, trocar de herói anima a transição
    (aura acende na cor nova, destaque entra com movimento), não é
    troca seca de sprite. Nas telas de seleção, equipamentos e PvP o
@@ -1321,7 +1351,8 @@ Aceite (todos, com evidência):
   joystick em repouso e acionado, título da fase no centro e depois
   dele, retrato com anel vazado, combo grande sem caixa, dano
   flutuante com Crit, indicador de inimigo fora da tela; seleção de
-  personagem com os 5 retratos dedicados e herói grande em destaque;
+  personagem com os 5 retratos dedicados DE TESTE (marcados como
+  teste, substituíveis) e herói grande em destaque;
   equipamentos com os 6 slots; barra de moedas e loja mística;
   versus PvP com os dois heróis grandes; runas/órbita nos três
   focos com conectores desenhados; sequência de travessia (sala com
@@ -1355,7 +1386,7 @@ Aceite (todos, com evidência):
   ctest SEM REGRESSÃO bloqueante: total ≥ 17.359 checks, 0 falhas
   (15.230 umbra_tests + 2.129 umbra_descent_tests, piso do 3.2 com
   as PRs #17/#18 como base empilhada), com testes novos para o que
-  nascer neste passe (anel vazado, retratos dedicados por herói,
+  nascer neste passe (anel vazado, retratos dedicados de teste por herói,
   estados animados/tempos como dado, fatores de parallax/ordenação
   de planos e sombra no chão como dado, prova de que menus
   aprovados não regrediram).
@@ -1363,12 +1394,16 @@ Aceite (todos, com evidência):
 Entregue: diff, capturas antes/depois lado a lado, sequências/GIFs
 de prova de animação, tabela de aproximação, tabela de contraste
 por tela, saída do ctest (total antes/depois), custo de UI
-antes/depois e lista honesta do que continua placeholder/[A
-DETALHAR] ou fora do Marco 0, com a fronteira declarada — incluindo
+antes/depois, lista de cada personagem/retrato usado marcado como
+TESTE substituível pela arte aprovada, e lista honesta do que
+continua placeholder/[A DETALHAR] ou fora do Marco 0, com a
+fronteira declarada — incluindo
 a fronteira 3D/2.5D: o que a profundidade entregou por camadas,
 câmera, luz e escala, e o que exigiria 3D poligonal fora deste
-marco. Não declare arte aprovada nem sistema completo: quem diz se aproximou o bastante
-da referência é o autor, sobre as capturas e a prova animada; as
+marco. Não declare arte aprovada, personagem final nem sistema
+completo: quem diz se aproximou o bastante da referência — em
+design, animação e profundidade, não sobre personagem final — é o
+autor, sobre as capturas e a prova animada; as
 PRs #17/#18 só mergeiam como base depois desse veredito, e economia/
 PvP/sistemas completos seguem marcos próprios pós-portão.
 ```
